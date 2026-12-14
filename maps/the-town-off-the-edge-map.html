@@ -264,6 +264,17 @@
              the in-between was always the city that leans. the pencil
              stays where it was; the town still gets a napkin of its own.
              v0.9.32.
+  dec 14     rooms open big. flor, looking at the napkin a month on: "it's
+             just there. the bones are pretty. you click the map. what i
+             want to happen is you click it and the place gets bigger and
+             you're able to read the description and interact with the
+             clickables." and: "could you take your time and really make
+             it pretty?" so on a desk, a click leans the napkin in toward
+             the place, and a place with an inside opens where the napkin
+             was, as big as the napkin, lit from above, with its words
+             beside it at a size you can read. nothing redrawn, nothing
+             renamed; every room is the room it was, only no longer handed
+             through a mail slot. a phone keeps its tall sheet. v0.9.33.
 
 ───────────────────────────────────────────────────────────────────────────
   STILL OPEN · still hers
@@ -1679,6 +1690,80 @@
     .panel::-webkit-scrollbar{width:7px;} .panel::-webkit-scrollbar-thumb{background:rgba(60,77,88,.3);border-radius:4px;border:2px solid transparent;background-clip:padding-box;}
     .panel::-webkit-scrollbar-track{background:transparent;}
   }
+
+  /* ── v0.9.33, december 14: rooms open big ───────────────────────────────────────────────────────────
+     flor: "you click it and the place gets bigger and you're able to read the description and interact with the clickables."
+     on a desk (881px and up, never the pocket): a click leans the napkin in toward the place. a place with an inside
+     (a .scene, the museum, the compass) opens over the napkin, the size of the napkin, and its words sit beside it, larger.
+     the rooms themselves are untouched: the same svg, the same hands on it, moved whole so nothing they listen for is lost. */
+  .stage{position:relative;}
+  .br-out{display:none;}
+  @media(min-width:1180px){ html:not(.pocket) .stage{grid-template-columns:minmax(0,1fr) 384px;} }
+  @media(min-width:881px){
+    html:not(.pocket) .stage.big .panel{position:static;}
+    html:not(.pocket) .stage.big #panelBody{animation:none;transform:none;}   /* a filled transform animation would make the legend the room's frame; the room is framed by the table */
+    html:not(.pocket) .stage.big .panel .eyebrow{font-size:10px;margin-bottom:12px;}
+    html:not(.pocket) .stage.big .panel h2{font-size:36px;line-height:1.06;margin-bottom:7px;letter-spacing:.2px;text-wrap:balance;}
+    html:not(.pocket) .stage.big .panel .kind{font-size:16.5px;margin-bottom:18px;}
+    html:not(.pocket) .stage.big .panel .lore{font-size:15.5px;line-height:1.84;text-wrap:pretty;}
+    html:not(.pocket) .stage.big .panel .inside{display:none;}
+    html:not(.pocket) .stage.big .panel .lore > .rule:last-child{display:none;}
+
+    /* the napkin leans in: a way back out, pinned to its corner */
+    html:not(.pocket) .stage.big:not(.inroom) .br-out{display:inline-flex;}
+    .br-out,.br-back{align-items:center;gap:7px;font-family:'Share Tech Mono',monospace;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;
+      border-radius:3px;padding:7px 11px 6px;cursor:pointer;min-height:30px;line-height:1;}
+    .br-out{position:absolute;left:12px;top:12px;z-index:5;color:var(--sepia);background:rgba(248,242,226,.9);border:1px solid rgba(60,77,88,.38);
+      box-shadow:0 8px 18px -12px rgba(40,30,18,.7);animation:brChip .4s ease .35s both;}
+    .br-out:hover,.br-out:focus-visible{background:#f3d488;border-color:#8a6a34;outline:none;}
+    @keyframes brChip{from{opacity:0;transform:translateY(-4px);}to{opacity:1;transform:none;}}
+
+    /* the room, where the napkin was */
+    .bigroom{position:absolute;left:var(--bx,0px);top:var(--by,0px);width:var(--bw,62%);height:var(--bh,70vh);z-index:6;
+      display:grid;grid-template-rows:auto minmax(0,1fr);border-radius:6px;overflow:hidden;color:#eadfc4;
+      background:radial-gradient(92% 72% at 50% 26%,#2d404c 0%,#1b2a33 52%,#0e171d 100%);
+      border:1px solid #121c22;
+      box-shadow:0 0 0 1px rgba(243,212,136,.17) inset,0 34px 64px -36px rgba(20,14,6,.8);
+      animation:brIn .62s cubic-bezier(.2,.75,.2,1) .2s backwards;transition:opacity .28s ease;}
+    @keyframes brIn{from{opacity:0;transform:scale(.95);}to{opacity:1;transform:none;}}
+    .bigroom:focus{outline:none;}
+    .bigroom::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;   /* a lamp, somewhere above the room */
+      background:radial-gradient(58% 44% at 50% -4%,rgba(243,212,136,.24),rgba(243,212,136,.06) 46%,rgba(243,212,136,0) 72%);}
+    .bigroom::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;border-radius:inherit;   /* and the corners go to payne's grey */
+      box-shadow:inset 0 0 110px 26px rgba(6,10,13,.5);
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");}
+    .stage.walking .bigroom{opacity:0;pointer-events:none;}
+
+    .br-top{position:relative;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 14px 4px 18px;min-height:46px;}
+    .br-top .crumbs{margin:0;font-size:10.5px;letter-spacing:2.2px;color:#b9ad8c;}
+    .br-top .crumbs button,.br-top .crumbs a{color:#e8cf86;border-color:rgba(232,207,134,.5);}
+    .br-top .crumbs button:hover,.br-top .crumbs button:focus-visible{color:#fff3c9;}
+    .br-where{font-family:'IM Fell English',serif;font-style:italic;font-size:17px;color:#d8caa4;letter-spacing:.2px;}
+    .br-back{display:inline-flex;margin-left:auto;color:#e8cf86;background:rgba(14,23,29,.55);border:1px solid rgba(232,207,134,.36);}
+    .br-back:hover,.br-back:focus-visible{color:#1b2833;background:#f3d488;border-color:#f3d488;outline:none;}
+
+    .br-room{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:6px 18px 22px;min-height:0;}
+    .br-room .scene{margin:0;width:var(--rw,100%);max-width:100%;flex:0 0 auto;border-radius:5px;
+      box-shadow:0 30px 54px -30px rgba(0,0,0,.9),0 0 0 1px rgba(243,212,136,.16),0 0 60px -10px rgba(243,212,136,.10);}
+    .br-room .scene .cap{font-size:10.5px;letter-spacing:2.2px;padding-top:9px;padding-bottom:9px;}
+    .br-room .scene.lake iframe{aspect-ratio:380/430;}
+    .br-room .mu,.br-room .cmp-panel{margin:0;width:min(100%,820px);max-height:100%;overflow:auto;color:#4d3e30;
+      background:linear-gradient(180deg,#f8f1de,#efe3c6);border-radius:5px;padding:18px 20px;
+      box-shadow:0 30px 54px -30px rgba(0,0,0,.9),0 0 0 1px rgba(243,212,136,.16);scrollbar-width:thin;}
+    .br-room .cmp-panel{justify-content:center;gap:22px 34px;padding:26px 28px;}
+    .br-room .cmp-panel .cmp-big{width:min(250px,38%);height:auto;aspect-ratio:1;}
+    .br-top .crumbs .here{color:#f0a089;}
+
+    /* what you touched in the room reads beside it, under the place's name, at the size of a sentence you'd want to read */
+    .br-found{margin:2px 0 20px;}
+    .br-found .found{margin:0;font-size:15.5px;line-height:1.74;background:rgba(255,250,235,.72);border-left-width:4px;
+      box-shadow:0 12px 26px -22px rgba(40,30,18,.8);transition:background .5s ease;}
+    .br-found .found + .found{margin-top:10px;}
+    .br-found .found.just{background:#fbefc4;}
+    .br-found .found .dim{font-size:14px;}
+    .br-found .found:empty{display:none;}
+  }
+  @media(prefers-reduced-motion:reduce){ .bigroom,.br-out{animation:none!important;transition:none!important;} }
   /* v0.9.16: the first tea o, part of the lake */
   .loc[data-loc="lake"] .tea-o{transition:opacity .2s ease;}
   .loc[data-loc="lake"]:hover .tea-o,.loc[data-loc="lake"]:focus-visible .tea-o{opacity:.95;}
@@ -1728,7 +1813,7 @@
       <h1>the town off the edge</h1>
       <div class="sub">a map drawn on napkins, passed back and forth <span class="sg-sub">· soft country, everywhere: lie down anywhere</span></div>
     </div>
-    <div class="stamp">napkin no. 18<br><b>v0.9.32</b> · flor &amp; grey<br>open / curious</div>
+    <div class="stamp">napkin no. 18<br><b>v0.9.33</b> · flor &amp; grey<br>open / curious</div>
   </header>
 
   <div class="stage">
@@ -2845,6 +2930,7 @@
             <li>the letters in the cabinet are <b>desked</b> now, just for us: sealed october 29, and on november 3 flor's word for it. every one, hers and grey's, is a label and a rest; nothing is owed. her ink stays on the walls.</li>
             <li>easier to play, november 6: every place is listed under <b>where to?</b>, and a pencil note under the napkin turns the <b>names</b> on. every room has a <b>step inside</b> at the top. the napkin remembers the place you had open, and what you've found in its rooms. the arrow keys wander; esc steps back.</li>
             <li>the <b>festival of loose threads</b> is strung in the lane between the space bar and the textile shop: lanterns, unfinished things on a line, and one grey coat. flor and pip, november 10, with real dice. the coat went home to rindu, and the bar's bell has an inscription now.</li>
+            <li><b>rooms open big</b> now, on a desk: click a place and the napkin leans in toward it; if it has an inside, the room opens where the napkin was, as big as the napkin, with its words beside it. flor asked, december 14: <em>the place gets bigger.</em> esc, or <b>&#9003; the napkin</b>, steps back out.</li>
           </ul>
         </div>
       </div>
@@ -5351,6 +5437,7 @@ ${tins}
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if(!a || !b || !walker || reduce){ select(to, el); return; }
     walking = true;
+    stageWalk(a, b);   // v0.9.33: the room lifts off the napkin for the walk
     panelBody.querySelectorAll('.road').forEach(r => r.disabled = true);
     const dx = b[0]-a[0], dy = b[1]-a[1], dist = Math.hypot(dx,dy), fold = dist > 380;
     const ease = t => t<.5 ? 2*t*t : 1-Math.pow(-2*t+2,2)/2;
@@ -8205,7 +8292,7 @@ ${grass}
     if(lk) body = body.replace('{{lake}}', lakeScene());
     const way = lk ? 'down the stairs &darr;' : (scene||room||home||tea||stall||booth||mu||jw||tx||hn||bk) ? 'step inside &darr;' : (rv||cmp||wm) ? 'look closer &darr;' : '';   // v0.9.28; v0.9.30: under the bar, the stairs go down
     panelBody.innerHTML =
-      '<div class="body">'+
+      '<div class="body" data-place="'+id+'">'+   // v0.9.33: the stage reads which place this is
         '<div class="eyebrow">'+(d.eyebrow || 'a place in the town')+'</div>'+
         '<h2>'+d.name+'</h2>'+
         '<div class="kind">'+d.kind+'</div>'+
@@ -8232,6 +8319,7 @@ ${grass}
     if(rv) mountRiver();
     compassAim(id);
     if(window.matchMedia('(min-width:881px)').matches){ const p = document.getElementById('panel'); if(p) p.scrollTop = 0; }
+    stageSync();   // v0.9.33: rooms open big
   }
 
   function select(id, el){
@@ -8244,6 +8332,140 @@ ${grass}
       document.getElementById('panel').scrollIntoView({behavior:'smooth', block:'nearest'});
     }
   }
+
+
+  /* ── v0.9.33, december 14: rooms open big ─────────────────────────────────────────────────────────────
+     flor: "what i want to happen is you click it and the place gets bigger and you're able to read the description
+     and interact with the clickables." and: "could you take your time and really make it pretty?"
+     three things, desk only: (1) the napkin leans in toward the place you opened (the viewBox, eased);
+     (2) a place with an inside opens over the napkin, the napkin's own size; the room's nodes are moved, never
+     rebuilt, and stay inside #panelBody, so every listener they had still hears them; (3) a road lifts the room
+     for the walk. esc, the chip, and the legend all step back out. the pocket never runs any of it. */
+  const bigMQ = window.matchMedia('(min-width:881px)');
+  const stageEl = document.querySelector('.stage'), cardEl = document.querySelector('.map-card');
+  const VB0 = [0, 0, 1240, 720];
+  const WIDE = {soft:780, coast:760, edge:640, creek:640, alleys:580, lake:540, field:520, market:520, pier:520};   // country, not a doorstep: how much napkin stays in view
+  let vbNow = VB0.slice(), vbRaf = 0, fitRaf = 0, bigRO = null, bigMO = null;
+  const bigOK = () => !!(stageEl && cardEl && mapSvg && bigMQ.matches && !document.documentElement.classList.contains('pocket'));
+  const noMotion = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches);
+  function setVB(v){ vbNow = v; mapSvg.setAttribute('viewBox', v.map(n => (+n).toFixed(2)).join(' ')); }
+  function flyTo(v, ms){
+    cancelAnimationFrame(vbRaf);
+    if(!ms || noMotion() || vbNow.every((x,i) => Math.abs(x - v[i]) < .5)){ setVB(v.slice()); return; }
+    const a = vbNow.slice(), ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3)/2;
+    let t0 = null;
+    const step = ts => { if(t0 === null) t0 = ts; const t = Math.min(1, (ts - t0)/ms), e = ease(t);
+      setVB(a.map((x,i) => x + (v[i] - x)*e)); if(t < 1) vbRaf = requestAnimationFrame(step); };
+    vbRaf = requestAnimationFrame(step);
+  }
+  function frame(cx, cy, w){               // a window on the napkin, its own shape, kept on the paper
+    w = Math.max(330, Math.min(1240, w)); const h = w*720/1240;
+    return [Math.max(0, Math.min(1240 - w, cx - w/2)), Math.max(0, Math.min(720 - h, cy - h/2)), w, h];
+  }
+  function cropFor(id){
+    const h = document.querySelector('.loc[data-loc="'+id+'"] .halo'); if(!h) return VB0.slice();
+    const cx = +h.getAttribute('cx'), cy = +h.getAttribute('cy'), r = +h.getAttribute('r') || 30;
+    return frame(cx, cy, WIDE[id] || Math.max(420, r*7.2));     // small places lean in close; the wide ones barely
+  }
+  function cardBox(){                      // the room takes the napkin's place, to the pixel
+    if(!stageEl || !cardEl) return;
+    stageEl.style.setProperty('--bx', cardEl.offsetLeft + 'px'); stageEl.style.setProperty('--by', cardEl.offsetTop + 'px');
+    stageEl.style.setProperty('--bw', cardEl.offsetWidth + 'px'); stageEl.style.setProperty('--bh', cardEl.offsetHeight + 'px');
+  }
+  function fitRoom(){                      // as big as the room can be with its caption and its found note still in view
+    const br = panelBody.querySelector(':scope > .bigroom'); if(!br) return;
+    const top = br.querySelector('.br-top'), room = br.querySelector('.br-room');
+    const availW = Math.max(240, br.clientWidth - 36), availH = Math.max(160, br.clientHeight - top.offsetHeight - 30);
+    let rw = availW;
+    room.querySelectorAll(':scope > .scene').forEach(sc => {
+      const svg = Array.from(sc.querySelectorAll(':scope > svg[viewBox]')).find(v => v.getClientRects().length) || sc.querySelector('svg[viewBox]');   // a room can hold two drawings and show one (the bar and its wing)
+      const fr = sc.querySelector('iframe'), cap = sc.querySelector('.cap');
+      let ar = 380/240;
+      if(svg){ const vb = svg.getAttribute('viewBox').split(/[\s,]+/).map(Number); if(vb[2] > 0 && vb[3] > 0) ar = vb[2]/vb[3]; }
+      else if(fr) ar = 380/430;
+      const pad = sc.classList.contains('room') ? 0 : 18;
+      const w = Math.min(availW, (availH - (cap ? cap.offsetHeight : 0) - pad)*ar + pad);
+      rw = Math.min(rw, Math.max(Math.min(availW, 300), w));
+    });
+    br.style.setProperty('--rw', Math.round(rw) + 'px');
+  }
+  const fitSoon = () => { cancelAnimationFrame(fitRaf); fitRaf = requestAnimationFrame(() => { cardBox(); fitRoom(); }); };
+  function stageDrop(){ if(bigRO){ bigRO.disconnect(); bigRO = null; } if(bigMO){ bigMO.disconnect(); bigMO = null; } }
+  function leaveBig(){
+    stageDrop();
+    if(!stageEl) return;
+    const was = stageEl.classList.contains('big');
+    stageEl.classList.remove('big', 'inroom', 'walking');
+    if(cardEl) cardEl.inert = false;
+    const old = panelBody.querySelector(':scope > .bigroom'); if(old) old.remove();
+    if(mapSvg && (was || vbNow[2] < 1239)) flyTo(VB0.slice(), 560);
+  }
+  function stageSync(){
+    const body = panelBody.querySelector(':scope > .body[data-place]'), id = body && body.dataset.place;
+    if(!id || !bigOK()){ leaveBig(); return; }
+    stageDrop();
+    const loreEl = body.querySelector('.lore');
+    const parts = loreEl ? Array.from(loreEl.querySelectorAll(':scope > .crumbs, :scope > .scene, :scope > .found, :scope > .mu, :scope > .cmp-panel')) : [];
+    const inside = parts.some(p => !p.classList.contains('crumbs') && !p.classList.contains('found'));
+    stageEl.classList.remove('walking'); stageEl.classList.add('big'); stageEl.classList.toggle('inroom', inside);
+    if(!inside && cardEl) cardEl.inert = false;
+    cardBox();
+    flyTo(cropFor(id), 640);
+    if(!inside) return;
+    const br = document.createElement('div'); br.className = 'bigroom';
+    br.innerHTML = '<div class="br-top"><button class="br-back" type="button" data-big-back aria-label="back to the napkin">&#9003; the napkin</button></div><div class="br-room"></div>';
+    const top = br.querySelector('.br-top'), room = br.querySelector('.br-room'), back = br.querySelector('.br-back');
+    const said = document.createElement('div'); said.className = 'br-found'; said.setAttribute('aria-live', 'polite');
+    let crumbed = false;
+    parts.forEach(p => {                 // moved whole, in the order she wrote them
+      if(p.classList.contains('crumbs')){ top.insertBefore(p, back); crumbed = true; }
+      else if(p.classList.contains('found')) said.appendChild(p);      // what you touch reads beside the room, under its name
+      else room.appendChild(p);
+    });
+    if(said.firstChild) body.insertBefore(said, loreEl);
+    if(!crumbed){ const w = document.createElement('span'); w.className = 'br-where'; w.innerHTML = (lore[id] && lore[id].name) || ''; /* her own names; some carry an ampersand */ top.insertBefore(w, back); }
+    br.tabIndex = -1; br.setAttribute('role', 'group'); br.setAttribute('aria-label', ((lore[id] && lore[id].name) || 'a place').replace(/<[^>]*>|&amp;/g, ' ') + ', opened big');
+    panelBody.appendChild(br);
+    cardEl.inert = true;                 // the napkin is under the room now; tab goes to the room's things, not to places you can't see
+    if(cardEl.contains(document.activeElement) || document.activeElement === document.body){ try{ br.focus({preventScroll:true}); }catch(e){} }
+    fitRoom();
+    if(window.ResizeObserver){ bigRO = new ResizeObserver(fitSoon); bigRO.observe(cardEl); bigRO.observe(top); }
+    if(window.MutationObserver){
+      bigMO = new MutationObserver(muts => {
+        fitSoon();
+        if(muts.some(m => said.contains(m.target))){        // you touched something: bring its words up where you can read them
+          const p = document.getElementById('panel'); if(p && p.scrollTop > 0){ if(p.scrollTo && !noMotion()) p.scrollTo({top:0, behavior:'smooth'}); else p.scrollTop = 0; }
+          said.querySelectorAll('.found').forEach(f => { f.classList.add('just'); setTimeout(() => f.classList.remove('just'), 700); });
+        }
+      });
+      bigMO.observe(room, {childList:true, subtree:true, attributes:true, attributeFilter:['viewBox', 'hidden', 'style', 'class']});
+      bigMO.observe(said, {childList:true, subtree:true, characterData:true});
+    }
+  }
+  function stageWalk(a, b){               // the two of you, seen leaving: frame both ends of the road
+    if(!bigOK() || !stageEl.classList.contains('big')) return;
+    stageEl.classList.add('walking'); if(cardEl) cardEl.inert = false;
+    const dx = Math.abs(a[0] - b[0]), dy = Math.abs(a[1] - b[1]);
+    flyTo(frame((a[0] + b[0])/2, (a[1] + b[1])/2 + 10, Math.max(dx*1.7 + 220, (dy*1.7 + 200)*1240/720, 460)), 420);
+  }
+  if(cardEl){                              // the way back out of a lean, pinned to the napkin's corner
+    const out = document.createElement('button'); out.type = 'button'; out.className = 'br-out'; out.innerHTML = '&#9003; the whole napkin';
+    out.setAttribute('aria-label', 'back to the whole napkin'); cardEl.appendChild(out);
+    out.addEventListener('click', () => { const id = currentPlace; stepBack(); refocus(id); });
+  }
+  panelBody.addEventListener('click', e => { if(e.target.closest('[data-big-back]')){ const id = currentPlace; stepBack(); refocus(id); } });
+  if(window.MutationObserver) new MutationObserver(() => {       // the legend, a layer's card, anything that isn't a place: step back out
+    if(!panelBody.querySelector(':scope > .body[data-place]')) leaveBig();
+  }).observe(panelBody, {childList:true});
+  const bigFlip = () => { if(bigOK()) stageSync(); else leaveBig(); };
+  if(bigMQ.addEventListener) bigMQ.addEventListener('change', bigFlip); else if(bigMQ.addListener) bigMQ.addListener(bigFlip);
+  window.addEventListener('resize', fitSoon);
+  if(mapSvg) mapSvg.addEventListener('focusin', e => {            // arrows wander: a place outside the lean brings the whole napkin back
+    const l = e.target.closest && e.target.closest('.loc'), h = l && l.querySelector('.halo');
+    if(!h || !stageEl.classList.contains('big') || stageEl.classList.contains('inroom') || vbNow[2] > 1239) return;
+    const x = +h.getAttribute('cx'), y = +h.getAttribute('cy');
+    if(x < vbNow[0] + 16 || x > vbNow[0] + vbNow[2] - 16 || y < vbNow[1] + 16 || y > vbNow[1] + vbNow[3] - 16) flyTo(VB0.slice(), 420);
+  });
 
   locs.forEach(el=>{
     const id = el.getAttribute('data-loc');
@@ -8278,6 +8500,7 @@ ${grass}
     Sound.stop();
     if(tour){ tour = null; hideWalker(); }
     backToLayer();
+    if(!panelBody.querySelector(':scope > .body[data-place]')) leaveBig();   // v0.9.33: the room folds before the napkin is handed the focus back
   }
   window.townStepBack = stepBack;   // the pocket's sheet calls it when it folds
 
