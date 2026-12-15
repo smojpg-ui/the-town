@@ -198,7 +198,7 @@ Every creative call made while setting the stage, so none of them sneaks into ca
    - **the house:** papered wall, tiled hearth, shingles, roses, a meadow, a new hammock cloth. The dance floor folds out past the wall with an inlay in every tile; it is still the same 16-step floor.
    - **checked:** every piece answers, all 38 places open, no errors, no doubled ids. Looked at on a desk and a phone size. The sounds were not listened to.
 
-48. **v0.9.38: wabi-sabi.** Flor, december 15: *"Go live and go wabi sabi on EVERYTHING."* The go-live was for v0.9.37. This one is on a local branch (`napkin-0.9.38-wabi-sabi`). Not live until she has seen it and says.
+48. **v0.9.38: wabi-sabi.** Flor, december 15: *"Go live and go wabi sabi on EVERYTHING."* That go-live was for v0.9.37. This one went live the same night, after she saw it: *"Go live, awwwwwwwww."*
    - **nothing is square:** the ruled lines in every drawn room, and on the map, lean by hand. Same bend across a room, so corners still meet.
    - **worn and mended:** chipped doors, polished counters, odd floorboards, patches, twine, tape, moss. Gold is used twice: a tear in the napkin, and grey's cup in the east room. All of it is grey's, and hers to move.
    - **rooms remember:** what a visitor touches gets a little polish that stays, in that visitor's own browser only. Nothing is sent anywhere.
