@@ -177,3 +177,4 @@ Every creative call made while setting the stage, so none of them sneaks into ca
    - **what the desk decided on its own, all hers to keep, change or strike:** where the doorway is; every tap line not in quotation or italics; the flour writing, the fourth hook for the ladle, the cat getting into the syrup; that galilee is west, and the roads to it.
    - **left for her:** what the wind chime's paper strip says; what's in the hallway fort; the tall stool (named, not drawn); the cat's name; the bedroom, the quilt, the jar and the ribbon, whose drawings are only in her claude.ai Project.
    - **checked:** every tap answers, the doors to the kitchen and the east room both work both ways, no errors, desk and phone sizes looked at. Letters still desked.
+   - **pushed at her word** (*"HECK YEAH GO LIVE."*, dec 15). It carried v0.9.33, *rooms open big* (43), live with it.
