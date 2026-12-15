@@ -305,6 +305,11 @@
              her drawing: turn off the lamp and the wallpaper opens. the house
              got roses, shingles and a papered wall, and the dance floor folds
              out past the wall with an inlay in every tile. v0.9.37.
+   dec 15    later still. flor: "go wabi sabi on EVERYTHING." so nothing in
+             town is square any more. things are worn where people are, and
+             mended with whatever was around. gold is used twice: the tear in
+             the napkin, and grey's cup. rooms remember where you touch them.
+             the quilt and flor's own drawings were left exactly alone. v0.9.38.
 
 ───────────────────────────────────────────────────────────────────────────
   STILL OPEN · still hers
@@ -1924,6 +1929,15 @@
   #barRoom.keyed .seam-light{opacity:.85;}
   #barRoom .watch-key{opacity:0;transition:opacity .6s ease;}
   #barRoom.keyed .watch-key{opacity:1;}
+  /* v0.9.38: wabi-sabi. no frame has four matching corners, and the ink wing hangs the way a person hangs things */
+  .wabi .wb-gold{filter:drop-shadow(0 0 1.2px rgba(255,214,110,.55));}
+  .map-card{border-radius:9px 15px 7px 19px/15px 8px 18px 7px;} .found,.br-found .found{border-radius:2px 11px 4px 13px/3px 7px 12px 5px;}
+  .found button,.panel .inside{border-radius:11px 4px 13px 5px/5px 12px 4px 10px;} .stamp{border-radius:5px 2px 7px 3px/2px 6px 3px 5px;}
+  .scene{border-radius:8px 13px 6px 15px/13px 7px 15px 6px;}
+  @media(min-width:881px){.panel{border-radius:14px 7px 17px 8px/7px 16px 8px 14px;}}
+  .mu-frame{border-radius:3px 7px 2px 8px/7px 3px 8px 2px;} .mu-frame:nth-child(4n+1){--tilt:-1.3deg;} .mu-frame:nth-child(4n+2){--tilt:.8deg;} .mu-frame:nth-child(4n+3){--tilt:-.4deg;} .mu-frame:nth-child(4n){--tilt:1.5deg;}
+  .mu-frame{position:relative;} .mu-frame::before{content:'';position:absolute;top:-7px;left:calc(50% - 27px);width:54px;height:15px;z-index:2;pointer-events:none;background:rgba(241,226,180,.82);transform:rotate(-3deg);clip-path:polygon(0 0,2% 25%,0 50%,2% 75%,0 100%,100% 100%,98% 75%,100% 50%,98% 25%,100% 0);}
+  .mu-frame:nth-child(2n)::before{left:12px;transform:rotate(-24deg);background:rgba(190,212,206,.82);} .mu-frame:nth-child(3n)::before{left:auto;right:10px;transform:rotate(19deg);background:rgba(233,190,170,.85);}
 </style>
 </head>
 <body>
@@ -1934,7 +1948,7 @@
       <h1>the town off the edge</h1>
       <div class="sub">a map drawn on napkins, passed back and forth <span class="sg-sub">· soft country, everywhere: lie down anywhere</span></div>
     </div>
-    <div class="stamp">napkin no. 18<br><b>v0.9.37</b> · flor &amp; grey<br>open / curious</div>
+    <div class="stamp">napkin no. 18<br><b>v0.9.38</b> · flor &amp; grey<br>open / curious</div>
   </header>
 
   <div class="stage">
@@ -9469,6 +9483,133 @@ ${grass}
     else if(a === 'off'){ if(lyActive) toggleLayer(lyActive); }
   });
 
+  /* ── v0.9.38, december 15: wabi-sabi ──────────────────────────────────────────────────────────────────
+     flor: "go wabi sabi on EVERYTHING." three things, and no words in any of them:
+     1. nothing is square. every ruled line leans by hand. one slow field bends the whole room, so corners that met still meet.
+     2. things are worn where hands, feet, sun and water go, and mended with what was around: cloth, twine, tape, a butterfly of wood.
+        gold is used exactly twice in the whole town: the tear in the napkin, and grey's cup.
+     3. rooms remember. whatever you touch gets a little polish there, and keeps it. only in your own browser.
+     left alone on purpose: the quilt, and the three drawings that are flor's own (the wing, the ribbon, the jar). */
+  const WABI = (() => {
+    const NS = 'http://www.w3.org/2000/svg', f = n => (+n).toFixed(2), TR = (n, fn) => Array.from({length:n}, (_, i) => fn(i)).join('');
+    const rnd = s => () => { s = (s*16807)%2147483647; return (s-1)/2147483646; };
+    const seedOf = t => { let h = 7; for(const c of t) h = (h*31 + c.charCodeAt(0))%2147483646; return h+1; };
+    // ---- a small mending basket
+    const patch = (x,y,w,h,c,r=0,th='#f3e6c4',kind=0) => `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M${-w/2},${-h/2+.6} L${w*.1},${-h/2-.5} L${w/2+.4},${-h/2} L${w/2-.3},${h*.1} L${w/2},${h/2+.4} L${-w*.1},${h/2-.2} L${-w/2-.4},${h/2}Z" fill="${c}" stroke="#2a1c14" stroke-opacity=".35" stroke-width=".35"/>${kind===1 ? `<path d="${TR(Math.floor(w/2.2), i => `M${f(-w/2+1.2+i*2.2)},${f(-h/2+.4)} v${f(h-.8)} `)}" stroke="${th}" stroke-opacity=".4" stroke-width=".5"/>` : kind===2 ? `<path d="${TR(3, i => TR(4, j => `M${f(-w*.36+j*w*.24)},${f(-h*.28+i*h*.28)} h.01 `))}" stroke="${th}" stroke-width="1.1" stroke-linecap="round"/>` : ''}<path d="${TR(Math.max(2,Math.round(w/3)), i => { const q = -w/2+1.2+i*(w-2.4)/Math.max(1,Math.round(w/3)-1), t = (i%2)*.4; return `M${f(q)},${f(-h/2-1.1-t)} l.3,2.1 M${f(q)},${f(h/2-1)} l-.2,${f(2+t)} `; })}${TR(Math.max(2,Math.round(h/3)), i => { const q = -h/2+1.3+i*(h-2.6)/Math.max(1,Math.round(h/3)-1), t = (i%2)*.4; return `M${f(-w/2-1.1-t)},${f(q)} l2.1,.3 M${f(w/2-1)},${f(q)} l${f(2+t)},-.2 `; })}" stroke="${th}" stroke-width=".6" stroke-linecap="round" fill="none"/></g>`;
+    const key = (x,y,r=0,s=1,c='#4a2c18') => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${f(s*.78)})">${[-6.500,0,6.500].map((q,i) => `<path transform="translate(${q} ${(i%2)*.5}) rotate(${i*4-4})" d="M-1.900,-3.600 L1.900,-3.600 L1,0 L1.900,3.600 L-1.900,3.600 L-1,0Z" fill="${c}" stroke="#1d100a" stroke-opacity=".55" stroke-width=".35"/>`).join('')}</g>`;
+    const split = (d,c='#1d100a',o=.65) => `<path d="${d}" fill="none" stroke="${c}" stroke-opacity="${o}" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round"/>`;
+    const twine = (x,y,w,h,r=0,c='#d9bd86') => `<g transform="translate(${x} ${y}) rotate(${r})">${TR(Math.round(h/1.1), i => `<path d="M${f(-w/2)},${f(-h/2+i*1.1+.5)} q${f(w/2)},${f(.5+(i%2)*.3)} ${w},${f(-.3+(i%3)*.2)}" stroke="${i%3===1 ? '#b8935a' : c}" stroke-width="1" fill="none" stroke-linecap="round"/>`)}<path d="M${f(w/2-.5)},${f(h/2-1)} q3,1.500 2.200,4.500 M${f(w/2-.5)},${f(h/2-1)} q4,-.500 5,2" stroke="${c}" stroke-width=".7" fill="none" stroke-linecap="round"/></g>`;
+    const tape = (x,y,w,h,r,c='#f1e2b4') => `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M${-w/2},${-h/2} l.7,${h*.25} l-.7,${h*.25} l.7,${h*.25} l-.7,${h*.25} H${w/2} l-.7,${-h*.25} l.7,${-h*.25} l-.7,${-h*.25} l.7,${-h*.25}Z" fill="${c}" fill-opacity=".72" stroke="#8a6a34" stroke-opacity=".25" stroke-width=".25"/></g>`;
+    const ring = (x,y,r,k=.42,o=.35) => `<g transform="translate(${x} ${y}) scale(1 ${k})" fill="none" stroke="#3d2110" stroke-opacity="${o}"><path d="M${-r},0 A${r},${r} 0 1 1 ${f(r*.6)},${f(r*.8)}" stroke-width=".9"/><path d="M${f(-r*.9)},${f(r*.4)} A${r},${r} 0 0 0 ${f(-r*.1)},${r}" stroke-width=".5"/></g>`;
+    const moss = (x,y,w,n,s=3,up=1.6) => { const q = rnd(Math.round(s*977+x*13+y)); return `<g>${TR(n, i => { const a = x+q()*w, r = .8+q()*1.5; return `<ellipse cx="${f(a)}" cy="${f(y-q()*up)}" rx="${f(r*1.25)}" ry="${f(r*.8)}" fill="${['#6f8a4a','#8aa35c','#56703f','#a3b56c'][i%4]}" fill-opacity=".9"/>`; })}</g>`; };
+    const fern = (x,y,s=1,r=0) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})" fill="none" stroke-linecap="round"><path d="M0,0 q1,-6 5,-9" stroke="#5f7f46" stroke-width=".6"/>${TR(6, i => `<path d="M${f(.3+i*.72)},${f(-1.800-i*1.200)} q-2,-1 ${f(-2.800+i*.3)},-1.600 M${f(.3+i*.72)},${f(-1.800-i*1.200)} q2,.2 ${f(2.800-i*.3)},-.400" stroke="${i%2 ? '#8aa35c' : '#6f8a4a'}" stroke-width=".7"/>`)}</g>`;
+    const chips = (x,y,w,h,n,c,s=1) => { const q = rnd(Math.round(s*331+x*7+y*3)+1); return `<g fill="${c}">${TR(n, () => { const a = x+q()*w, b = y+q()*h, r = .5+q()*1.5; return `<path d="M${f(a)},${f(b)} l${f(r)},${f(-r*.5)} l${f(r*.9)},${f(r*.7)} l${f(-r*.4)},${f(r*.9)} l${f(-r*1.2)},${f(.1*r)}Z" fill-opacity="${f(.45+q()*.45)}"/>`; })}</g>`; };
+    const scuff = (x,y,w,h,n,c='#f7e2b8',o=.3) => { const q = rnd(Math.round(x*17+y*5)+3); return `<path d="${TR(n, () => `M${f(x+q()*w)},${f(y+q()*h)} q${f(2+q()*4)},${f(-1+q()*1.600)} ${f(5+q()*8)},${f(-.5+q())} `)}" stroke="${c}" stroke-opacity="${o}" stroke-width=".6" fill="none" stroke-linecap="round"/>`; };
+    const glow = (g,x,y,rx,ry,o=.5) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#${g})" opacity="${o}"/>`;
+    const pins = (x,y) => `<circle cx="${x}" cy="${y}" r=".55" fill="#2a1c14"/><circle cx="${f(x-.15)}" cy="${f(y-.15)}" r=".2" fill="#fff" fill-opacity=".5"/>`;
+    const board = (x,y,w,h,c,r=0) => `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0,0 L${w},.4 L${w-.5},${h} L.4,${h-.4}Z" fill="${c}" stroke="#2a1c14" stroke-opacity=".5" stroke-width=".5"/><path d="M3,${h*.35} q${w*.3},1 ${w*.55},0 t${w*.35},.5 M6,${h*.7} q${w*.3},-1 ${w*.7},.2" stroke="#2a1c14" stroke-opacity=".28" stroke-width=".4" fill="none"/>${pins(2,h*.3)}${pins(2,h*.72)}${pins(w-2,h*.3)}${pins(w-2,h*.72)}</g>`;
+    // ---- where each room is worn, and what it was mended with. g is the worn-pale light, k is the soot.
+    const WEAR = {
+      barRoom: (g,k) => glow(g,58,147,24,3.5,.8)+glow(g,146,147,24,3.5,.8)+glow(g,236,147,24,3.5,.8)+ring(78,146.500,5)+ring(84,147.600,4.500)+ring(205,147,5)+
+        split('M96,150 L112,152 L121,151.200 L139,153.500')+key(120,151.600,3,1)+
+        patch(316,146,15,17,'#7d3b52',-5,'#f1d9a0',2)+`<path d="M163.500,195.200 l7,-.4 l.2,2.200 l-7,.4Z" fill="#c9414a" stroke="#f3e6c4" stroke-width=".4"/>`+chips(306,166,44,3,7,'#8f3436',2)+scuff(40,190,220,8,16)+glow(g,281,111,6,6,.9),
+      teaSvg: (g,k) => glow(g,84,208,78,10,.75)+glow(g,180,205,60,8,.55)+chips(16,176,42,22,20,'#b9a077',3)+chips(46,128,12,16,8,'#8fb0ac',4)+glow(g,53,140,9,9,.8)+
+        split('M206,174 L224,176 L240,174.500 L252,176.500')+key(228,175.500,0,1.100)+ring(236,141.500,5,.3)+ring(243,142.300,4,.3)+split('M170,148 q6,18 -2,30 t4,22','#1d100a',.35)+
+        `<path d="M279,0 q2,12 -1,22 q8,-2 12,-9 q0,-8 -1,-13Z" fill="#f7efda" stroke="#b9a077" stroke-width=".5"/><path d="M278,22 q2,-9 12,-9 q-3,7 -12,9Z" fill="#d7c79d" stroke="#b9a077" stroke-width=".4"/>`+board(205,200.500,52,8.200,'#a97b4a')+`<path d="M322,197.600 h12 l.4,2.600 h-12.600Z" fill="#f3e6c4" stroke="#8a6a34" stroke-width=".4"/>`+patch(350,167.500,7,6,'#c98a4a',8,'#f3e6c4',1),
+      hnSvg: (g,k) => twine(153,69.500,4.600,7,6)+twine(165.500,86,4.600,6,6)+glow(g,160,86,9,3,.9)+glow(g,155,103,9,3,.7)+
+        board(188,200,86,7.500,'#8a6038',.4)+scuff(120,194,220,14,18)+`<g transform="translate(300.500 133)"><path d="M-7.500,3 q0,-5 7.500,-5 t7.500,5 l1.500,3 q-9,-2 -18,0Z" fill="#b95a4a" stroke="#4a1f18" stroke-width=".5"/><path d="M-7,2.600 q7,1.800 14,0" stroke="#f3e6c4" stroke-width=".9" fill="none"/><path d="M-5,-.5 h.01 M-1,-1.200 h.01 M3,-.600 h.01 M-3,1 h.01 M1,.600 h.01" stroke="#f3e6c4" stroke-width=".9" stroke-linecap="round"/></g>`+
+        split('M186,166 L206,168 L224,166.500')+key(205,167.300,0,.9,'#a97b4a')+chips(335,158,32,16,14,'#a7624c',5)+glow(g,363,156,7,7,.9)+tape(304,46,9,2.800,-42)+split('M302,56 L311,50 L309,44','#cfe3e6',.6),
+      wmSvg: (g,k) => `<path d="M239.500,172 l8.500,-.300 l-3.500,20.300 l-8.500,.300Z" fill="#e6c48c" stroke="#5a3a1c" stroke-opacity=".6" stroke-width=".5"/><path d="M112,176.600 l8.500,-.300 l-3.500,21 l-8.500,.300Z" fill="#a97b4a" stroke="#5a3a1c" stroke-opacity=".6" stroke-width=".5"/>`+twine(71,179,3.400,7,90)+
+        moss(22,228,7,6,2,4)+moss(102,226,7,7,3,4)+moss(181,224,7,7,4,4)+moss(262,222,7,6,5,4)+moss(341,221,7,6,6,4)+`<g fill="none" stroke="#f3e6c4" stroke-width=".6" stroke-opacity=".8"><circle cx="24" cy="221" r="1"/><circle cx="27" cy="223" r=".8"/><circle cx="184" cy="217" r="1"/><circle cx="187" cy="219" r=".7"/><circle cx="265" cy="214" r="1"/></g>`+
+        chips(176,178,12,14,10,'#8a5a3a',7)+chips(206,180,10,12,8,'#e08a6a',8)+glow(g,196,166,14,14,.5)+split('M214,96 L221,103 L219,110 L226,116','#ffffff',.75)+tape(220,106,13,3.400,48)+scuff(120,184,50,8,8)+patch(321,155,6,6,'#8c6f9a',6,'#f3e6c4',2),
+      boothSvg: (g,k) => patch(176,148,17,14,'#b9603f',-7,'#f7dc98',1)+patch(188.500,157,10,9,'#3f6a78',9,'#f3e6c4',2)+glow(g,120,174,60,6,.55)+glow(g,60,130,40,3.5,.5)+ring(222,167.500,6,.36,.3)+ring(215,170,5,.36,.25)+ring(255,176,5,.36,.22)+
+        `<rect x="343" y="97" width="17" height="14" fill="#d98a5c"/><path d="M343,96.500 l17,.4 l-.3,14.200 l-16.700,-.3Z" fill="none" stroke="#6e3a22" stroke-width=".6"/>`+glow(k,363,146,18,10,.7)+
+        board(70,219.500,64,10,'#b98747')+scuff(100,202,230,30,18,'#6b4a24',.2)+`<path d="M236,225.500 l9,2 l-.4,2.200 l-9,-1.600Z" fill="#3f6a78" stroke="#23333b" stroke-width=".4"/>`+split('M236,137 L252,138.500 L266,137')+key(251,137.800,0,.62),
+      lbSvg: (g,k) => moss(139,209,24,14,2,3)+moss(217,209,24,15,3,3.5)+moss(140,70.600,10,6,4)+moss(228,125.600,12,8,5)+moss(141,153.600,9,5,6)+moss(230,181,10,6,7)+fern(141,208,1.100,-14)+fern(237,208,1.300,10)+fern(241,208,.9,28)+fern(138,125,.7,-30)+
+        chips(166,186,48,20,20,'#5f7f8c',3)+glow(g,190,118,17,6,.9)+glow(g,190,213,22,4,.8)+split('M152,46 L156,58 L150,70 L157,84 L153,97','#2b2522',.6)+split('M232,140 L225,152 L230,163','#2b2522',.5)+`<path d="M196,31 l6,-.5 l5,14.500 h-12Z" fill="#7fb59a" fill-opacity=".45"/>`+split('M0,221 q20,-3 36,1 t40,-1 M300,223 q20,2 40,-1 t40,1','#15191b',.4),
+      lbDome: (g,k) => `<path d="M62,74 L86,48 L96,60 L74,84Z" fill="#7fb59a" fill-opacity=".1" stroke="#b9cfd2" stroke-opacity=".35" stroke-width=".6"/>`+split('M317,28 L306,40 L312,50 L303,62','#cfe3e6',.55)+tape(309,45,12,3,62,'#cfd9c8')+moss(0,192,26,8,3,2)+moss(350,188,28,8,4,2)+glow(g,200,214,60,16,.28),
+      jewelSvg: (g,k) => `<path d="M188,147.500 q-.5,6 .6,10 q1.200,3 1.800,-.6 q.4,-4 1,-1 q.6,11 1.700,11.500 q1.500,0 1.200,-9 q.3,-4 1.300,-1 q.4,5 1.600,4 q1.200,-5 .7,-14Z" fill="#f7efda" stroke="#cdb98c" stroke-width=".4"/>`+glow(g,150,148,18,3,.7)+glow(g,232,148,18,3,.6)+
+        patch(186.500,137,8,8,'#8a6a9a',-6,'#e9c46a',2)+split('M124,172 L136,170 L146,172.500','#1a0f0a',.7)+key(135,171,0,.9,'#a97b4a')+chips(338,172,34,22,14,'#8a6a4a',5)+glow(g,341,132,6,7,.9)+patch(126,216,15,8,'#7a5a3a',-4,'#f1d9a0',1)+patch(256,220,11,6,'#3f5a5a',5,'#f1d9a0',2)+`<path d="M335,211 l3,2 M333,216 l5,.6 M332,221 l4,-.8 M79,210 l-4,-2 M77,218 l-5,.6" stroke="#7c3a44" stroke-width=".8"/>`+tape(361,71,9,3,-35)+ring(236,147.500,4,.35)+twine(133.500,98,2.200,5,0),
+      txSvg: (g,k) => patch(172,158,13,12,'#d98a5c',-6,'#f7efda',1)+patch(137,152,10,11,'#e9c46a',7,'#7c2735',2)+glow(g,120,215,60,16,.8)+scuff(210,196,150,34,18)+board(296,204,58,8.500,'#b58a5a',.5)+chips(341,178,32,18,16,'#c7d6bc',6)+glow(g,345,150,6,7,.9)+tape(20,44,10,3,-40)+split('M18,52 L27,46 L25,39','#5f7f8c',.5)+`<path d="M207,193.800 h6 l.4,2.300 h-6.800Z" fill="#bb3b2c" stroke="#2a1c14" stroke-width=".3"/>`,
+      stampSvg: (g,k) => patch(210,60.500,13,10,'#3f6a78',5,'#f7dc98',2)+patch(131,60,10,10,'#e0a04a',-6,'#7c2735',1)+twine(70,124,7,12)+twine(311,170,7,9)+split('M262,181 L280,183 L296,181.500')+key(279,182,0,1)+ring(172,155.500,4.500,.35)+glow(g,190,155.500,40,3,.7)+
+        board(84,181,44,13,'#a66f3e',-.6)+chips(250,186,60,10,12,'#c79a66',4)+moss(66,198,10,6,2)+moss(304,198,12,7,3)+fern(314,198,.9,16)+tape(59,173.500,9,3,-30)+scuff(90,206,200,24,14,'#8a6a34',.3),
+      cafe: (g,k) => `<rect x="81" y="94" width="8" height="7" fill="#d99a6a" stroke="#7a4a2c" stroke-width=".4"/><rect x="164" y="60" width="7" height="6" fill="#8c4a30" stroke="#5a2f1c" stroke-width=".4"/>`+moss(79,208,9,6,2)+moss(160,208,16,8,3)+moss(84,28,16,7,4)+moss(146,28,26,9,5)+
+        `<path d="M112,27.600 h17 l-.4,8.600 h-16.200Z" fill="#b9603f" stroke="#4a2716" stroke-width=".5"/><path d="M114,30 h12.500 M113.500,33 h13" stroke="#4a2716" stroke-opacity=".4" stroke-width=".4"/>`+split('M228,154 L234,158.500 L231,163 L238,166.500','#48606a',.7)+tape(234.500,160.500,11,2.600,42)+`<path d="M207,206.600 h7 l.3,1.600 h-7.600Z" fill="#f3e6c4" stroke="#8a6a34" stroke-width=".3"/>`+glow(g,90,212,30,3,.8)+twine(49,207,2.200,4)+split('M320,202.500 L330,203.600','#2a1c14',.5)+fern(351,208,.8,-16)+split('M100,120 L106,126 L103,131','#6e3a22',.5)+tape(73,103.500,5,2,-32),
+      bakerySvg: (g,k) => `<g stroke="#5e2f18" stroke-width=".5"><path d="M321,104 l15,.3 l-.3,8.400 l-14.800,-.3Z" fill="#d98a5c"/><path d="M352,122 l16,-.2 l.2,8.600 l-16,.3Z" fill="#8c4426"/><path d="M343,48 l8.500,.2 v6.800 l-8.400,-.2Z" fill="#c9774a"/></g>`+glow(k,346,143,26,12,.8)+
+        patch(26,166,14,10,'#c9774a',-5,'#f7dc98',1)+patch(78,182,12,11,'#8c6f9a',6,'#f3e6c4',2)+glow(g,47,183,32,4,.6)+glow(g,320,203,44,6,.9)+glow(g,190,150,50,3,.8)+split('M150,176 L168,178 L186,176.500')+key(168,177.200,0,1)+
+        board(58,199.500,70,8.800,'#b58a5a')+chips(99,168,14,26,10,'#c79a66',4)+scuff(230,204,110,24,16,'#fff6dd',.55),
+      rvxSvg: (g,k) => `<path d="M0,86 Q60,82 120,87 T260,85 L324,88" fill="none" stroke="#fffaf0" stroke-opacity=".8" stroke-width="1.6"/><path d="M0,87.200 Q60,83.200 120,88.200 T260,86.200 L324,89.200" fill="none" stroke="#8a6a34" stroke-opacity=".3" stroke-width=".7"/><g fill="none" stroke="#9a6a3a"><path d="M252,186 a24,22 0 1 1 34,-20" stroke-opacity=".26" stroke-width="2.200"/><path d="M250,188 a27,25 0 0 1 -6,-30" stroke-opacity=".16" stroke-width="1"/></g>`+
+        moss(36,141,14,7,2)+moss(180,146,16,9,3)+moss(84,90,10,6,4)+fern(122,150,1.100,-12)+fern(217,132,.9,14)+`<g fill="#c9bb98" stroke="#8a7a58" stroke-width=".4"><path d="M120,102 q4,-3 8,0 q1,3 -4,3.400 q-5,0 -4,-3.400Z"/><path d="M196,146 q5,-3 9,.5 q0,3 -5,3 q-5,-.2 -4,-3.500Z"/><path d="M286,130 q3,-2.500 7,0 q1,2.600 -3.500,2.800 q-4,0 -3.500,-2.800Z"/></g>`+tape(318,206,18,5,-52)+split('M324,196 L314,203 L318,211 L310,219','#8a6a34',.5),
+      hmSvg: (g,k) => twine(33,167.500,4,7)+twine(16,181,4,5,90)+`<path d="M45,160 q20,6 35,0" fill="none"/>`+patch(152,84,13,10,'#e9c46a',52,'#6b441b',1)+patch(57,126,10,9,'#c98a2c',-66,'#f7dc98',2)+twine(107.800,35,3,6)+moss(45,191,12,8,2)+moss(162,190,9,6,3)+moss(214,191,6,5,4)+moss(4,192,36,8,5)+fern(44,192,1.100,-18)+fern(221,192,.8,12)+
+        chips(171,176,12,12,9,'#8fb0ac',4)+glow(g,180,178,5,5,.9)+glow(g,110,189,34,3,.7)+split('M78,129 L92,127.500 L102,129')+key(91,128.200,-2,.75,'#c98a2c')+scuff(150,206,90,10,9,'#8a8a4a',.5)+`<path d="M236,147 l3,8 M230,147.500 l-2,5" stroke="#b9a077" stroke-width=".5"/>`,
+      wingRoom: (g,k) => chips(145,86,90,62,26,'#9cc2b4',4)+glow(g,190,117,16,9,.8)+patch(127.500,128,9,12,'#b9603f',-10,'#f1d9a0',1)+patch(263,66,10,11,'#7d4a6a',8,'#f1d9a0',2)+`<path d="M177.500,139 h3 l.6,9 h-4.200Z" fill="#8a5a34" stroke="#3d2110" stroke-width=".4"/>`+ring(94,207,4,.4)+`<path d="M147,252 l-5,1 M149,257 l-5,2.500 M153,262 l-4,3.500 M274,256 l5,2 M270,261 l4,3.500" stroke="#c9a658" stroke-width=".8"/>`+scuff(120,200,150,26,18),
+      kitSvg: (g,k) => `<g transform="translate(462 446) scale(2)">${split('M-30,4 L-12,6 L-2,4.500')+key(-11,5.400,3,1)}</g>`+ring(505,395,15,.42,.3)+ring(520,400,13,.42,.22)+`<g transform="translate(300 190) scale(2.2)">${patch(0,0,9,11,'#e7a08a',-5,'#8f4a38',2)}</g>`+`<g transform="translate(210 395) scale(2.200)">${chips(-40,0,70,18,16,'#c9d6c4',3)}</g>`+`<g transform="translate(822 420) scale(2)">${chips(-16,-14,12,20,6,'#8a7a6a',5)}</g>`,
+      homeSvg: (g,k) => moss(208,46,30,10,2,2)+moss(212,74,6,4,3)+`<path d="M213,56 l9,.2 l-.2,5 l-9,-.2Z M224,66 l9,.2 v5 l-9,-.2Z" fill="#b5764a" stroke="#4a3a2a" stroke-width=".4"/>`+`<g transform="rotate(-25.6 92 92)"><path d="M112,92 h15 v7 h-15Z" fill="#3f7f86" stroke="#123c40" stroke-width=".4"/><path d="M112,95.500 q2.500,3 5,0 q2.500,3 5,0 q2.500,3 5,0" stroke="#f7dc98" stroke-width=".5" fill="none"/></g>`+patch(389,187,9,8,'#e9c46a',10,'#7c2735',2)+twine(355,178,6,8)+glow(g,52,218,13,4,.9)+glow(g,160,222,44,8,.5)+chips(42,196,24,12,8,'#8fb0c4',4)+moss(30,212,16,6,5)+moss(280,212,24,8,6)+twine(430,188,3,5),
+      eastSvg: (g,k) => patch(112,199,10,10,'#e9c46a',8,'#7c2735',2)+patch(425,187,10,11,'#b9603f',-7,'#f7dc98',1)+patch(459,213,8,8,'#8aa35c',6,'#f7efda')+`<path d="M410,259 h9 l.3,2.500 h-9.600Z" fill="#c9414a" stroke="#f3e6c4" stroke-width=".4"/><path d="M410.500,257 h8.500 v2 h-8.500Z" fill="#3f6a78"/>`+split('M214,152.500 L199,153.800 L189,152.600')+key(200,153.500,-3,.8,'#d9a441')+glow(g,170,152.600,16,2.200,.8)+patch(327,166,9,12,'#c98a4a',4,'#f7dc98',1)+patch(228,211,8,9,'#3f6a78',-9,'#f7dc98',2)+
+        /* grey's cup: dropped once, and kept. the second gold in town. */
+        `<g transform="translate(151 247.500) scale(1.300)"><path d="M-3.600,-3 L3.600,-3 Q3.400,2.800 1.200,3 L-1.200,3 Q-3.400,2.800 -3.600,-3Z" fill="#f7efda" stroke="#5a4636" stroke-width=".4"/><path d="M3.500,-1.800 q3,-.2 2.600,2 q-.6,1.600 -3.200,1.400" fill="none" stroke="#f7efda" stroke-width=".9"/><ellipse cx="0" cy="-3" rx="3.600" ry=".9" fill="#6b3f22" stroke="#f7efda" stroke-width=".4"/><path class="wb-gold" d="M-1.400,-2.600 L-.4,-.8 L-1.600,.8 L-.6,2.900 M-.4,-.8 L1.600,-.2 L3.200,-1.300 M1.600,-.2 L1.200,1.500" fill="none" stroke="#f2b632" stroke-width=".6" stroke-linejoin="round" stroke-linecap="round"/></g>`,
+      bedSvg: (g,k) => patch(184,92,11,13,'#c9774a',-6,'#f7dc98',2)+scuff(60,330,90,24,9)+scuff(560,420,60,14,6),
+      map: () => `<g style="mix-blend-mode:multiply" fill="none"><path d="M524,0 Q521,180 525,360 T522,720 M828,0 Q831,200 826,380 T829,720" stroke="#7a5a34" stroke-opacity=".17" stroke-width="3"/><path d="M0,362 Q300,358 620,363 T1240,360" stroke="#7a5a34" stroke-opacity=".17" stroke-width="3"/></g><path d="M521.500,0 Q518.500,180 522.500,360 T519.500,720 M825.500,0 Q828.500,200 823.500,380 T826.500,720 M0,359.500 Q300,355.500 620,360.500 T1240,357.500" fill="none" stroke="#fffaf0" stroke-opacity=".5" stroke-width="1.300"/>`+
+        `<g style="mix-blend-mode:multiply" fill="none" stroke="#9a6a3a"><path d="M470,640 a44,42 0 1 1 22,-74" stroke-opacity=".2" stroke-width="4"/><path d="M474,642 a47,45 0 0 1 -48,-16" stroke-opacity=".14" stroke-width="1.500"/></g>`+
+        `<g transform="translate(524 361)"><path d="M-13,-11 L2,-13 L14,-10 L12,3 L14,12 L-3,11 L-14,13 L-12,0Z" fill="#c9d6cf" stroke="#23485a" stroke-opacity=".5" stroke-width=".8"/><path d="${TR(6, i => `M${-9+i*3.800},-8 v16 `)}" stroke="#23485a" stroke-opacity=".28" stroke-width=".9"/><path d="M-16,-9 l5,1 M-16,-2 l5,0 M-16,6 l5,-1 M11,-7 l5,-1 M10,1 l5,.5 M11,8 l5,1 M-8,-15 l.5,5 M1,-16 l0,5 M9,-14 l-.5,5 M-8,9 l-.5,6 M1,8 l0,6 M9,9 l.5,5" stroke="#bb3b2c" stroke-width="1.300" stroke-linecap="round"/></g>`+
+        /* the napkin tore once, at the edge of the soft country. the first gold in town. */
+        `<g transform="translate(-432 0)" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M655,720 L650,704 L660,690 L654,674 L665,660 L661,645 L671,633 M654,674 L642,667 M665,660 L679,656 L686,648" stroke="#7a5a34" stroke-opacity=".35" stroke-width="5"/><path class="wb-gold" d="M655,720 L650,704 L660,690 L654,674 L665,660 L661,645 L671,633 M654,674 L642,667 M665,660 L679,656 L686,648" stroke="#d99a1e" stroke-width="3"/><path d="M654.500,719 L649.500,704 L659.500,690 L653.500,674 L664.500,660 L660.500,645 L670.500,633 M664.500,660 L678.500,655.500" stroke="#ffe08a" stroke-width="1"/><circle cx="660" cy="690" r="2.600" fill="#e7b033" stroke="none"/><circle cx="665" cy="660" r="2.900" fill="#e7b033" stroke="none"/></g>`
+    };
+    // ---- nothing is square
+    const STILL = 'defs,clipPath,mask,pattern,symbol,marker,.lbl,.jw-wash,.jw-sheets,.gh-rain,.wabi,[filter]', RULED = {bedSvg:1, kitSvg:1};
+    function lean(svg, name){
+      const vb = svg.viewBox.baseVal, u = vb.width/380, A = (name === 'map' ? .34 : .95)*u, L = (name === 'map' ? .3 : 1)*u, s = seedOf(name)%97;
+      const at = (x,y) => [x + A*(Math.sin(x/(23*L)+y/(31*L)+s)+.5*Math.sin(y/(11*L)-x/(37*L)+s*2)), y + A*(Math.sin(y/(27*L)-x/(19*L)+s*3)+.45*Math.sin(x/(9*L)+y/(41*L)+s))];
+      const P = p => f(p[0])+','+f(p[1]), bow = (x0,y0,x1,y1) => { const a = at(x0,y0), b = at(x1,y1), m = at((x0+x1)/2,(y0+y1)/2); return 'Q'+f(2*m[0]-(a[0]+b[0])/2)+','+f(2*m[1]-(a[1]+b[1])/2)+' '+P(b); };
+      svg.querySelectorAll('rect,line').forEach(el => {
+        if(el.id || el.closest(STILL) || el.firstElementChild || el.hasAttribute('style')) return;
+        const cl = el.getAttribute('class'); if(cl && cl !== 'hl') return;
+        const n = k => parseFloat(el.getAttribute(k)) || 0, isR = el.tagName === 'rect'; let d;
+        if([].some.call(el.attributes, a => /^(x|y|width|height|x1|x2|y1|y2)$/.test(a.name) && /%/.test(a.value))) return;
+        if(isR){
+          const x = n('x'), y = n('y'), w = n('width'), h = n('height'), r = Math.min(n('rx') || n('ry'), w/2, h/2); if(w > vb.width*.9 || w <= 0 || h <= 0 || ((x <= vb.x+.5 || x+w >= vb.x+vb.width-.5) && h > vb.height*.5)) return;
+          d = r ? 'M'+P(at(x+r,y))+bow(x+r,y,x+w-r,y)+'Q'+P(at(x+w,y))+' '+P(at(x+w,y+r))+bow(x+w,y+r,x+w,y+h-r)+'Q'+P(at(x+w,y+h))+' '+P(at(x+w-r,y+h))+bow(x+w-r,y+h,x+r,y+h)+'Q'+P(at(x,y+h))+' '+P(at(x,y+h-r))+bow(x,y+h-r,x,y+r)+'Q'+P(at(x,y))+' '+P(at(x+r,y))+'Z'
+                : 'M'+P(at(x,y))+bow(x,y,x+w,y)+bow(x+w,y,x+w,y+h)+bow(x+w,y+h,x,y+h)+bow(x,y+h,x,y)+'Z';
+        } else d = 'M'+P(at(n('x1'),n('y1')))+bow(n('x1'),n('y1'),n('x2'),n('y2'));
+        const p = document.createElementNS(NS, 'path');
+        for(const a of el.attributes) if(!/^(x|y|width|height|rx|ry|x1|x2|y1|y2)$/.test(a.name)) p.setAttribute(a.name, a.value);
+        if(!isR) p.setAttribute('fill', 'none');
+        p.setAttribute('d', d); el.replaceWith(p);
+      });
+    }
+    // ---- rooms remember
+    const KEY = 'town_touched'; let mem = {}; try{ const v = JSON.parse(localStorage.getItem(KEY)||'null'); if(v && typeof v === 'object' && !Array.isArray(v)) mem = v; }catch(e){}
+    const spots = n => Array.isArray(mem[n]) ? mem[n].filter(s => Array.isArray(s) && s.length === 3 && s.every(Number.isFinite)) : [];
+    function polish(svg){
+      const n = svg.dataset.wabi, g = svg.querySelector('.wb-touch'), u = svg.viewBox.baseVal.width/380; if(!g) return;
+      g.innerHTML = spots(n).map(s => `<ellipse cx="${f(s[0])}" cy="${f(s[1])}" rx="${f((6+Math.min(s[2],12)*.45)*u)}" ry="${f((4.500+Math.min(s[2],12)*.35)*u)}" fill="url(#wbG-${n})" opacity="${f(Math.min(.7,.14+s[2]*.06))}"/>`).join('');
+    }
+    document.addEventListener('click', e => {
+      const hot = e.target && e.target.closest && e.target.closest('svg[data-wabi] .hot'), svg = hot && hot.closest('svg'); if(!svg) return;
+      const m = svg.getScreenCTM(); if(!m) return;
+      let cx = e.clientX, cy = e.clientY; if(!e.detail){ const b = hot.getBoundingClientRect(); cx = b.left+b.width/2; cy = b.top+b.height/2; }
+      const p = new DOMPoint(cx,cy).matrixTransform(m.inverse()), n = svg.dataset.wabi, u = svg.viewBox.baseVal.width/380, a = spots(n);
+      if(!Number.isFinite(p.x) || !Number.isFinite(p.y)) return;
+      const near = a.find(s => Math.hypot(s[0]-p.x, s[1]-p.y) < 9*u);
+      if(near) near[2] = Math.min(99, near[2]+1); else { a.push([+p.x.toFixed(1), +p.y.toFixed(1), 1]); if(a.length > 28) a.splice(a.reduce((k,s,i) => s[2] < a[k][2] ? i : k, 0), 1); }
+      mem[n] = a; try{ localStorage.setItem(KEY, JSON.stringify(mem)); }catch(err){}
+      polish(svg);
+    }, true);
+    // ---- and all of it, on one room
+    function room(svg, name){
+      if(!svg || svg.dataset.wabi || !WEAR[name]) return; svg.dataset.wabi = name;
+      const vb = svg.viewBox.baseVal, u = vb.width/380, q = rnd(seedOf(name)), G = 'wbG-'+name, K = 'wbK-'+name;
+      if(!RULED[name]) lean(svg, name);
+      const fx = () => f(vb.x+q()*vb.width), fy = () => f(vb.y+q()*vb.height), g = document.createElementNS(NS, 'g');
+      g.setAttribute('class', 'wabi'); g.setAttribute('aria-hidden', 'true'); g.setAttribute('pointer-events', 'none');
+      const wash = name === 'map' ? '' : `<g opacity=".5">${TR(9, i => `<ellipse cx="${fx()}" cy="${fy()}" rx="${f((26+q()*44)*u)}" ry="${f((14+q()*26)*u)}" fill="url(#${i%2 ? K : G})" opacity="${f((.16+q()*.2)*(i%2 ? .5 : 1))}"/>`)}</g>`;
+      const fibre = `<path d="${TR(name === 'map' ? 150 : 90, () => `M${fx()},${fy()} q${f((q()*4-2)*u)},${f((q()*3-1.5)*u)} ${f((q()*9-4.5)*u)},${f((q()*5-2.5)*u)} `)}" fill="none" stroke="#fff6df" stroke-opacity=".13" stroke-width="${f(.4*u)}" stroke-linecap="round"/><path d="${TR(name === 'map' ? 120 : 70, () => `M${fx()},${fy()} h.01 `)}" stroke="#2a1c14" stroke-opacity=".2" stroke-width="${f(.8*u)}" stroke-linecap="round"/>`;
+      g.innerHTML = `<defs><radialGradient id="${G}"><stop offset="0" stop-color="#fff0c9" stop-opacity=".62"/><stop offset=".5" stop-color="#ffe3a6" stop-opacity=".26"/><stop offset="1" stop-color="#ffe3a6" stop-opacity="0"/></radialGradient><radialGradient id="${K}"><stop offset="0" stop-color="#1d120c" stop-opacity=".5"/><stop offset=".6" stop-color="#1d120c" stop-opacity=".18"/><stop offset="1" stop-color="#1d120c" stop-opacity="0"/></radialGradient></defs>`+wash+WEAR[name](G,K)+fibre+'<g class="wb-touch"></g>';
+      svg.appendChild(g); polish(svg);
+    }
+    return { rooms: root => root.querySelectorAll('svg').forEach(s => { const n = s.id || (s.closest('.scene') && s.viewBox.baseVal.width === 380 && !s.parentElement.closest('svg') ? 'cafe' : ''); if(WEAR[n]) room(s, n); }), map: () => { const s = document.querySelector('.map-card svg'); if(!s || s.dataset.wabi) return; room(s, 'map'); const g = s.querySelector(':scope > .wabi'), first = s.querySelector('.loc'); if(g && first){ let t = first; while(t.parentNode !== s) t = t.parentNode; s.insertBefore(g, t); } } };
+  })();
+
   function render(id){
     Sound.stop();
     lyTourOff();
@@ -9509,6 +9650,7 @@ ${grass}
         softLine(id)+
         layerNote(id)+
       '</div>';
+    WABI.rooms(panelBody);   // v0.9.38: worn in before anything is wired up
     if(scene) mountCafe();
     if(room) mountRoom();
     if(lk) mountLake();
@@ -9609,6 +9751,7 @@ ${grass}
     const old = panelBody.querySelector(':scope > .bigroom'); if(old) old.remove();
     if(mapSvg && (was || vbNow[2] < 1239)) flyTo(VB0.slice(), 560);
   }
+  WABI.map();
   function stageSync(){
     const body = panelBody.querySelector(':scope > .body[data-place]'), id = body && body.dataset.place;
     if(!id || !bigOK()){ leaveBig(); return; }

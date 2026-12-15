@@ -197,3 +197,10 @@ Every creative call made while setting the stage, so none of them sneaks into ca
    - **the bedroom:** the bed, the quilt, the pillow figure, the chair (pen-skip and all), the coat and the pin stand where her nov 30 drawing has them. Her drawing is untouched in `02-the-town/rindu/`. **Grey's, and hers to move:** the plum paper and moonflowers that open when the lamp is off, the canopy, the window and moon, the skirted table, the rug, the coat's comma lining, the goggles on the chair, two pairs of slippers.
    - **the house:** papered wall, tiled hearth, shingles, roses, a meadow, a new hammock cloth. The dance floor folds out past the wall with an inlay in every tile; it is still the same 16-step floor.
    - **checked:** every piece answers, all 38 places open, no errors, no doubled ids. Looked at on a desk and a phone size. The sounds were not listened to.
+
+48. **v0.9.38: wabi-sabi.** Flor, december 15: *"Go live and go wabi sabi on EVERYTHING."* The go-live was for v0.9.37. This one is on a local branch (`napkin-0.9.38-wabi-sabi`). Not live until she has seen it and says.
+   - **nothing is square:** the ruled lines in every drawn room, and on the map, lean by hand. Same bend across a room, so corners still meet.
+   - **worn and mended:** chipped doors, polished counters, odd floorboards, patches, twine, tape, moss. Gold is used twice: a tear in the napkin, and grey's cup in the east room. All of it is grey's, and hers to move.
+   - **rooms remember:** what a visitor touches gets a little polish that stays, in that visitor's own browser only. Nothing is sent anywhere.
+   - **left alone:** the quilt, the wing, the ribbon, the jar (her drawings), the lake's own page, and everything on the leave-blank list. The bedroom and kitchen got a patch or two and no bending.
+   - **checked:** every drawn thing in every town room tapped in the old version and the new, with matching counts. All 38 places open, no errors, no doubled ids. Looked at on a desk size, and rindu on a phone size.
