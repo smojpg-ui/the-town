@@ -310,6 +310,10 @@
              mended with whatever was around. gold is used twice: the tear in
              the napkin, and grey's cup. rooms remember where you touch them.
              the quilt and flor's own drawings were left exactly alone. v0.9.38.
+   dec 15    last thing. flor: "WIND". so every so often one breeze comes in
+             off the sea and goes through wherever you are, and then it's
+             gone. also: "not everything has to lean, baby." so now some of
+             it stands up. v0.9.39.
 
 ───────────────────────────────────────────────────────────────────────────
   STILL OPEN · still hers
@@ -1935,7 +1939,7 @@
   .found button,.panel .inside{border-radius:11px 4px 13px 5px/5px 12px 4px 10px;} .stamp{border-radius:5px 2px 7px 3px/2px 6px 3px 5px;}
   .scene{border-radius:8px 13px 6px 15px/13px 7px 15px 6px;}
   @media(min-width:881px){.panel{border-radius:14px 7px 17px 8px/7px 16px 8px 14px;}}
-  .mu-frame{border-radius:3px 7px 2px 8px/7px 3px 8px 2px;} .mu-frame:nth-child(4n+1){--tilt:-1.3deg;} .mu-frame:nth-child(4n+2){--tilt:.8deg;} .mu-frame:nth-child(4n+3){--tilt:-.4deg;} .mu-frame:nth-child(4n){--tilt:1.5deg;}
+  .mu-frame{border-radius:3px 7px 2px 8px/7px 3px 8px 2px;} .mu-frame:nth-child(n){--tilt:0deg;} .mu-frame:nth-child(5n+2){--tilt:.6deg;}
   .mu-frame{position:relative;} .mu-frame::before{content:'';position:absolute;top:-7px;left:calc(50% - 27px);width:54px;height:15px;z-index:2;pointer-events:none;background:rgba(241,226,180,.82);transform:rotate(-3deg);clip-path:polygon(0 0,2% 25%,0 50%,2% 75%,0 100%,100% 100%,98% 75%,100% 50%,98% 25%,100% 0);}
   .mu-frame:nth-child(2n)::before{left:12px;transform:rotate(-24deg);background:rgba(190,212,206,.82);} .mu-frame:nth-child(3n)::before{left:auto;right:10px;transform:rotate(19deg);background:rgba(233,190,170,.85);}
 </style>
@@ -1948,7 +1952,7 @@
       <h1>the town off the edge</h1>
       <div class="sub">a map drawn on napkins, passed back and forth <span class="sg-sub">· soft country, everywhere: lie down anywhere</span></div>
     </div>
-    <div class="stamp">napkin no. 18<br><b>v0.9.38</b> · flor &amp; grey<br>open / curious</div>
+    <div class="stamp">napkin no. 18<br><b>v0.9.39</b> · flor &amp; grey<br>open / curious</div>
   </header>
 
   <div class="stage">
@@ -8030,7 +8034,7 @@ ${[['l-rule','The rule carved over the door',4,125,112,17],['l-door','The door y
 <g class="lb-leaf"><path d="M164,209 V84 Q190,58 216,84 V209 Z" fill="#8ba3af" stroke="#22323b" stroke-width="1.600"/><path d="M171,202 V92 Q190,73 209,92 V202 Z" fill="none" stroke="#6c8592" stroke-width="1.200"/><rect x="178" y="116" width="24" height="4.400" rx="2" fill="#16222a" stroke="#4f6570" stroke-width=".8"/></g>
 <circle cx="266" cy="84" r="78" fill="url(#lbLamp)"/><path d="M266,209 V94" stroke="#1a1512" stroke-width="3.400"/><path d="M258,94 h16 l-3,-19 h-10 Z" fill="#ffe3a0" stroke="#1a1512" stroke-width="1.400"/><path d="M256,75 h20 l-10,-9 Z" fill="#1a1512"/>
 <g transform="rotate(4 266 120)"><rect x="247" y="112" width="38" height="14" rx="1.500" fill="#f3e3b1" stroke="#6f5128"/><text x="266" y="122" text-anchor="middle" font-family="IM Fell English, serif" font-style="italic" font-size="10" fill="#4a3a2a">thet</text></g>
-<g class="lb-card"><rect x="100" y="186" width="34" height="20" rx="1.500" fill="#fbf4dd" stroke="#a9875a" transform="rotate(-8 117 196)"/><text x="117" y="195" text-anchor="middle" font-family="IM Fell English, serif" font-style="italic" font-size="5.400" fill="#4a3a2a" transform="rotate(-8 117 196)">bah. bah-bah. gh!</text><circle cx="124" cy="201" r="2.400" fill="#df8a3b" fill-opacity=".5"/></g>
+<g class="lb-card"><rect x="100" y="186" width="34" height="20" rx="1.500" fill="#fbf4dd" stroke="#a9875a" transform="rotate(-8 117 196)"/><text x="118" y="195" text-anchor="middle" font-family="IM Fell English, serif" font-style="italic" font-size="5.400" fill="#4a3a2a" transform="rotate(-8 117 196)">bah. bah-bah.</text><text x="136.500" y="195.500" font-family="IM Fell English, serif" font-style="italic" font-size="6.400" fill="#f3e3b1" transform="rotate(14 138 195)">gh!</text><circle cx="124" cy="201" r="2.400" fill="#df8a3b" fill-opacity=".5"/></g>
 <g class="hot" data-hot="l-thet" tabindex="0" role="button" aria-label="The sign on the lamp post"><rect class="hl" x="244" y="64" width="46" height="66" rx="4"/></g>
 <g class="hot" data-hot="l-card" tabindex="0" role="button" aria-label="A page of baby minutes, the size of a library card"><rect class="hl" x="97" y="180" width="41" height="31" rx="4"/></g>
 <g class="hot" data-hot="l-slot" tabindex="0" role="button" aria-label="The door with no handle, and the slot at eye level"><rect class="hl" x="162" y="68" width="56" height="140" rx="4"/></g>
@@ -9525,8 +9529,8 @@ ${grass}
       boothSvg: (g,k) => patch(176,148,17,14,'#b9603f',-7,'#f7dc98',1)+patch(188.500,157,10,9,'#3f6a78',9,'#f3e6c4',2)+glow(g,120,174,60,6,.55)+glow(g,60,130,40,3.5,.5)+ring(222,167.500,6,.36,.3)+ring(215,170,5,.36,.25)+ring(255,176,5,.36,.22)+
         `<rect x="343" y="97" width="17" height="14" fill="#d98a5c"/><path d="M343,96.500 l17,.4 l-.3,14.200 l-16.700,-.3Z" fill="none" stroke="#6e3a22" stroke-width=".6"/>`+glow(k,363,146,18,10,.7)+
         board(70,219.500,64,10,'#b98747')+scuff(100,202,230,30,18,'#6b4a24',.2)+`<path d="M236,225.500 l9,2 l-.4,2.200 l-9,-1.600Z" fill="#3f6a78" stroke="#23333b" stroke-width=".4"/>`+split('M236,137 L252,138.500 L266,137')+key(251,137.800,0,.62),
-      lbSvg: (g,k) => moss(139,209,24,14,2,3)+moss(217,209,24,15,3,3.5)+moss(140,70.600,10,6,4)+moss(228,125.600,12,8,5)+moss(141,153.600,9,5,6)+moss(230,181,10,6,7)+fern(141,208,1.100,-14)+fern(237,208,1.300,10)+fern(241,208,.9,28)+fern(138,125,.7,-30)+
-        chips(166,186,48,20,20,'#5f7f8c',3)+glow(g,190,118,17,6,.9)+glow(g,190,213,22,4,.8)+split('M152,46 L156,58 L150,70 L157,84 L153,97','#2b2522',.6)+split('M232,140 L225,152 L230,163','#2b2522',.5)+`<path d="M196,31 l6,-.5 l5,14.500 h-12Z" fill="#7fb59a" fill-opacity=".45"/>`+split('M0,221 q20,-3 36,1 t40,-1 M300,223 q20,2 40,-1 t40,1','#15191b',.4),
+      lbSvg: (g,k) => '<g class="lb-out">'+moss(139,209,24,14,2,3)+moss(217,209,24,15,3,3.5)+moss(140,70.600,10,6,4)+moss(228,125.600,12,8,5)+moss(141,153.600,9,5,6)+moss(230,181,10,6,7)+fern(141,208,1.100,-14)+fern(237,208,1.300,10)+fern(241,208,.9,28)+fern(138,125,.7,-30)+
+        chips(166,186,48,20,20,'#5f7f8c',3)+glow(g,190,118,17,6,.9)+glow(g,190,213,22,4,.8)+split('M152,46 L156,58 L150,70 L157,84 L153,97','#2b2522',.6)+split('M232,140 L225,152 L230,163','#2b2522',.5)+`<path d="M196,31 l6,-.5 l5,14.500 h-12Z" fill="#7fb59a" fill-opacity=".45"/>`+split('M0,221 q20,-3 36,1 t40,-1 M300,223 q20,2 40,-1 t40,1','#15191b',.4)+'</g><g class="lb-room">'+glow(g,45,170,9,4,.8)+twine(117.500,91,4,5,8)+twine(111,132.500,4,5,8)+glow(g,109,171,16,2.500,.5)+glow(g,190,199,60,3,.5)+'</g>',
       lbDome: (g,k) => `<path d="M62,74 L86,48 L96,60 L74,84Z" fill="#7fb59a" fill-opacity=".1" stroke="#b9cfd2" stroke-opacity=".35" stroke-width=".6"/>`+split('M317,28 L306,40 L312,50 L303,62','#cfe3e6',.55)+tape(309,45,12,3,62,'#cfd9c8')+moss(0,192,26,8,3,2)+moss(350,188,28,8,4,2)+glow(g,200,214,60,16,.28),
       jewelSvg: (g,k) => `<path d="M188,147.500 q-.5,6 .6,10 q1.200,3 1.800,-.6 q.4,-4 1,-1 q.6,11 1.700,11.500 q1.500,0 1.200,-9 q.3,-4 1.300,-1 q.4,5 1.600,4 q1.200,-5 .7,-14Z" fill="#f7efda" stroke="#cdb98c" stroke-width=".4"/>`+glow(g,150,148,18,3,.7)+glow(g,232,148,18,3,.6)+
         patch(186.500,137,8,8,'#8a6a9a',-6,'#e9c46a',2)+split('M124,172 L136,170 L146,172.500','#1a0f0a',.7)+key(135,171,0,.9,'#a97b4a')+chips(338,172,34,22,14,'#8a6a4a',5)+glow(g,341,132,6,7,.9)+patch(126,216,15,8,'#7a5a3a',-4,'#f1d9a0',1)+patch(256,220,11,6,'#3f5a5a',5,'#f1d9a0',2)+`<path d="M335,211 l3,2 M333,216 l5,.6 M332,221 l4,-.8 M79,210 l-4,-2 M77,218 l-5,.6" stroke="#7c3a44" stroke-width=".8"/>`+tape(361,71,9,3,-35)+ring(236,147.500,4,.35)+twine(133.500,98,2.200,5,0),
@@ -9557,12 +9561,16 @@ ${grass}
     };
     // ---- nothing is square
     const STILL = 'defs,clipPath,mask,pattern,symbol,marker,.lbl,.jw-wash,.jw-sheets,.gh-rain,.wabi,[filter]', RULED = {bedSvg:1, kitSvg:1};
+    /* v0.9.39. flor: "not everything has to lean, baby." so places whose work is to be exact stand up straighter, the library's own shelves do all its leaning, and nothing with words on it leans. */
+    const UPRIGHT = {lbSvg:.3, lbDome:0, jewelSvg:.3, txSvg:.4, wmSvg:.45, hnSvg:.5, barRoom:.45, wingRoom:.4, boothSvg:.55, rvxSvg:.4, eastSvg:.35, homeSvg:.7, stampSvg:.75, teaSvg:.8, cafe:.8};
     function lean(svg, name){
-      const vb = svg.viewBox.baseVal, u = vb.width/380, A = (name === 'map' ? .34 : .95)*u, L = (name === 'map' ? .3 : 1)*u, s = seedOf(name)%97;
+      const vb = svg.viewBox.baseVal, u = vb.width/380, A = (name === 'map' ? .26 : .95)*u*(UPRIGHT[name] == null ? 1 : UPRIGHT[name]), L = (name === 'map' ? .3 : 1)*u, s = seedOf(name)%97;
       const at = (x,y) => [x + A*(Math.sin(x/(23*L)+y/(31*L)+s)+.5*Math.sin(y/(11*L)-x/(37*L)+s*2)), y + A*(Math.sin(y/(27*L)-x/(19*L)+s*3)+.45*Math.sin(x/(9*L)+y/(41*L)+s))];
       const P = p => f(p[0])+','+f(p[1]), bow = (x0,y0,x1,y1) => { const a = at(x0,y0), b = at(x1,y1), m = at((x0+x1)/2,(y0+y1)/2); return 'Q'+f(2*m[0]-(a[0]+b[0])/2)+','+f(2*m[1]-(a[1]+b[1])/2)+' '+P(b); };
+      const words = [...svg.querySelectorAll('text')].map(t => [t.parentNode, parseFloat(t.getAttribute('x')), parseFloat(t.getAttribute('y'))]);
+      const spoken = el => { const x = +el.getAttribute('x')||0, y = +el.getAttribute('y')||0, w = +el.getAttribute('width')||0, h = +el.getAttribute('height')||0; return w < vb.width*.4 && words.some(t => t[0] === el.parentNode && t[1] >= x && t[1] <= x+w && t[2] >= y && t[2] <= y+h+1); };
       svg.querySelectorAll('rect,line').forEach(el => {
-        if(el.id || el.closest(STILL) || el.firstElementChild || el.hasAttribute('style')) return;
+        if(el.id || el.closest('.lb-room') || (el.tagName === 'rect' && spoken(el)) || el.closest(STILL) || el.firstElementChild || el.hasAttribute('style')) return;
         const cl = el.getAttribute('class'); if(cl && cl !== 'hl') return;
         const n = k => parseFloat(el.getAttribute(k)) || 0, isR = el.tagName === 'rect'; let d;
         if([].some.call(el.attributes, a => /^(x|y|width|height|x1|x2|y1|y2)$/.test(a.name) && /%/.test(a.value))) return;
@@ -9610,6 +9618,78 @@ ${grass}
     return { rooms: root => root.querySelectorAll('svg').forEach(s => { const n = s.id || (s.closest('.scene') && s.viewBox.baseVal.width === 380 && !s.parentElement.closest('svg') ? 'cafe' : ''); if(WEAR[n]) room(s, n); }), map: () => { const s = document.querySelector('.map-card svg'); if(!s || s.dataset.wabi) return; room(s, 'map'); const g = s.querySelector(':scope > .wabi'), first = s.querySelector('.loc'); if(g && first){ let t = first; while(t.parentNode !== s) t = t.parentNode; s.insertBefore(g, t); } } };
   })();
 
+  /* ── v0.9.39, december 15: wind ───────────────────────────────────────────────────────────────────────
+     flor: "howl's moving castle type of feel... that's what we're going for." and then: "WIND". those films breathe, so:
+     now and then one breeze comes in off the sea, east to west, and goes through wherever you are. what hangs swings, what
+     grows bows, something small blows past, and then it's gone and you're not sure you saw it. it never makes a sound, it never
+     moves a word you're reading, and it stays home if your machine asks for less motion.
+     each line below is [left, top, right, bottom, how far, kind]. kind, only these]. kind: h hangs, g grows. H and G do each thing in the box on its own. a string is a selector instead. */
+  const WIND = (() => {
+    const NS = 'http://www.w3.org/2000/svg', calm = window.matchMedia('(prefers-reduced-motion:reduce)'), f = n => (+n).toFixed(2);
+    const AIR = {
+      barRoom:[[301,36,354,176,1.6,'h','.cl,.cr,.seam,.wabi > g'],[287,130,309,162,7,'g']], wingRoom:[[92,20,138,154,1.500,'h'],[242,20,288,154,1.500,'h'],[70,158,92,203,5,'g']],
+      teaSvg:[[139,-2,247,33,1.500,'h'],[276,-2,294,24,10,'h'],[60,72,82,88,9,'h']],
+      hnSvg:[[248,-4,278,36,5,'h'],[338,112,360,128,8,'h']], wmSvg:[[330,126,372,160,5,'h'],[66,100,82,128,6,'g']],
+      boothSvg:[[134,20,150,74,10,'h']], lbSvg:[[136,180,150,213,11,'g'],[234,184,256,213,11,'g'],[95,179,140,213,3,'g']], lbDome:[],
+      jewelSvg:[[188,108,202,131,16,'g'],[344,42,364,62,9,'h']], txSvg:[[282,102,337,180,2.200,'h'],[275,84,292,168,3.500,'h'],[318,88,346,118,6,'h']],
+      stampSvg:[[30,104,48,120,9,'h'],[306,186,324,202,12,'g'],[232,78,266,106,3,'h'],[266,90,296,152,4,'H']],
+      cafe:[[315,115,378,170,2.200,'g','circle'],[292,192,322,212,9,'G'],[348,192,378,212,9,'G'],[186,153,206,186,8,'h'],[202,154,226,188,6,'h'],[234,158,258,188,6,'h'],[266,160,288,188,6,'h'],[66,74,88,94,8,'g']],
+      bakerySvg:[[334,-2,358,26,14,'g'],[98,30,120,68,5,'h']],
+      rvxSvg:[[12,8,324,30,12,'G'],[58,112,74,130,12,'G'],[96,98,114,114,12,'G'],[156,120,172,136,12,'G'],[210,108,228,124,12,'G'],[252,108,268,128,12,'G'],[42,212,74,230,12,'G'],[166,210,186,228,12,'G'],[114,136,128,152,12,'G']],
+      hmSvg:[[316,126,372,192,5,'G'],[270,122,312,200,2.500,'g'],[248,176,268,196,10,'g'],[70,137,150,164,12,'H'],[38,178,52,194,11,'G'],[216,180,234,194,11,'G']],
+      homeSvg:[[64,208,440,280,11,'G','[stroke="#5f8a58"],[stroke="#7fa565"],g[stroke="#7c2735"]'],[350,154,414,206,3,'h'],[298,134,318,168,5,'h'],[146,72,176,140,4,'h','g'],[78,136,92,168,7,'h'],[18,184,40,214,5,'g']],
+      eastSvg:[[312,25,354,208,1.500,'h','path[fill*=emDrape],.wabi > g'],[416,25,458,208,1.500,'h','path[fill*=emDrape]'],'.em-kim|2.500|h','.em-tag|10|h','.em-fruit|9|h'],
+      kitSvg:[[98,104,322,172,12,'H','g'],[400,30,500,166,2.500,'h'],[476,118,650,232,1.800,'h'],[345,350,392,398,10,'g']],
+      bedSvg:[[546,90,652,252,1.300,'h','path[fill="#fff7ea"]'],'.bd-mf|14|g'],
+      map:['.jw-wash|12|h','.bk-steam|9|g','.bk-smell|9|g','.fg-napkin|9|g','.tx-spools|5|h']
+    };
+    // what blows past. one kind per place.
+    const BITS = {
+      petal:c => `<path d="M0,0 q2.600,-3.200 5,0 q-2.400,2.400 -5,0Z" fill="${c||'#f3a7a0'}"/>`, leaf:c => `<path d="M0,0 q3.200,-2.800 7,0 q-3.800,2.400 -7,0Z M0,0 h7" fill="${c||'#8aa35c'}" stroke="#4d6336" stroke-width=".3"/>`,
+      comma:c => `<path d="M2.700,-.5 a2.800,2.800 0 1 0 -2.300,2.700 q-.2,2.500 -2.500,3.700 q5,-1.300 4.800,-6.400Z" fill="${c||'#f0a04b'}" transform="scale(.9)"/>`,
+      flour:() => '<circle r=".9" fill="#fffaf0"/>', thread:c => `<path d="M0,0 q3,-3 6,0 t6,0" fill="none" stroke="${c||'#bb3b2c'}" stroke-width=".9" stroke-linecap="round"/>`,
+      stamp:() => '<rect x="0" y="0" width="5" height="4" fill="#fbf4dd" stroke="#c9a05c" stroke-width=".5" stroke-dasharray=".8 .5"/><rect x="1.100" y="1" width="2.800" height="2" fill="#bb3b2c"/>', page:() => '<path d="M0,0 l7,-1 l.6,5 l-7,1Z" fill="#fbf4dd" stroke="#a9875a" stroke-width=".4"/>',
+      star:() => '<path d="M0,-2.400 L.6,-.6 L2.400,0 L.6,.6 L0,2.400 L-.6,.6 L-2.400,0 L-.6,-.6Z" fill="#fff3c9"/>', feather:() => '<path d="M0,0 q5,-4 11,-1 q-5,4 -11,1 l-3,1" fill="#bb3b2c" stroke="#e7b033" stroke-width=".4"/>'
+    };
+    const CARRY = {barRoom:['star'],wingRoom:['petal','#df8a3b'],teaSvg:['leaf','#4d7a5a'],hnSvg:['star'],wmSvg:['leaf','#e7b033'],boothSvg:['feather'],lbSvg:['page'],lbDome:['star'],jewelSvg:['star'],txSvg:['thread'],stampSvg:['stamp'],cafe:['leaf'],bakerySvg:['flour'],rvxSvg:['leaf'],hmSvg:['petal','#b9a0dc'],homeSvg:['petal'],eastSvg:['comma'],kitSvg:['leaf'],bedSvg:['petal','#ffffff'],map:['leaf','#c98a4a'],wgSvg:['page'],rbSvg:['leaf'],jrSvg:['star'],qlSvg:['thread','#f3e6c4']};
+    const still = el => el.matches('defs,.hl,.lbl,text,.wb-touch,.wind,style,title');
+    const rel = (svg, el) => { const a = svg.getScreenCTM(), b = el.getScreenCTM(); return a && b ? a.inverse().multiply(b) : null; };
+    function boxOf(svg, el){ let b; try{ b = el.getBBox(); }catch(e){ return null; } if(!b.width && !b.height) return null; const m = rel(svg, el); if(!m) return null;
+      const p = [[b.x,b.y],[b.x+b.width,b.y],[b.x,b.y+b.height],[b.x+b.width,b.y+b.height]].map(q => new DOMPoint(q[0],q[1]).matrixTransform(m)), X = p.map(q => q.x), Y = p.map(q => q.y); return {l:Math.min(...X),r:Math.max(...X),t:Math.min(...Y),b:Math.max(...Y),m}; }
+    function gather(svg, z){ const out = []; (function walk(n){ for(const c of n.children){ if(still(c)) continue; const b = boxOf(svg, c); if(!b || b.r < z[0] || b.l > z[2] || b.b < z[1] || b.t > z[3]) continue;
+        if(b.l >= z[0] && b.r <= z[2] && b.t >= z[1] && b.b <= z[3]){ if(c.matches('.hot') && !c.querySelector(':scope > :not(.hl)')) continue; if(/[GH]/.test(z[5]) && c.tagName === 'g' && c.children.length > 12) walk(c); else out.push({el:c, b}); } else if(c.tagName === 'g') walk(c); } })(svg); return out; }
+    function sway(it, px, py, deg, delay, ms){
+      const q = new DOMPoint(px, py).matrixTransform(it.b.m.inverse()), cs = getComputedStyle(it.el), o = cs.transformOrigin.split(' ').map(parseFloat); let ox = o[0]||0, oy = o[1]||0;
+      if(cs.transformBox === 'fill-box'){ const k = it.el.getBBox(); ox += k.x; oy += k.y; }
+      const x = f(q.x-ox), y = f(q.y-oy), k = a => ({transform:`translate(${x}px,${y}px) rotate(${f(a)}deg) translate(${f(-x)}px,${f(-y)}px)`});
+      try{ it.el.animate([0,.35,1,.7,.95,-.3,.18,-.07,0].map(t => k(t*deg)), {duration:ms, delay, easing:'ease-in-out', composite:'add'}); }catch(e){}
+    }
+    function gust(svg){
+      const n = svg.dataset.wabi || svg.id; if(!CARRY[n] || calm.matches || svg.querySelector(':scope > .wind')) return false;
+      const v = svg.viewBox.baseVal, u = v.width/380, D = 2600, when = x => (v.x+v.width-x)/v.width*D;      // the front, coming in off the sea
+      for(const z of AIR[n]||[]){
+if(typeof z === 'string'){ const [q, deg, kd] = z.split('|'); svg.querySelectorAll(q).forEach((el,i) => { const b = boxOf(svg, el), up = kd === 'g'; if(b) sway({el,b}, (b.l+b.r)/2, up ? b.b : b.t, (up ? -1 : 1)*deg*(.8+(i*37%10)/22), when((b.l+b.r)/2)+(i%3)*80, 3400+(i*53%9)*90); }); continue; }
+        const got = gather(svg, z).filter(it => !it.el.matches('.wabi ellipse') && (!z[6] || it.el.matches(z[6]))), up = /g/i.test(z[5]), deg = up ? -z[4] : z[4], one = b => [(b.l+b.r)/2, up ? b.b : b.t];
+        if(/[GH]/.test(z[5])) got.forEach((it,i) => { const p = one(it.b); sway(it, p[0], p[1], deg*(.8+(i*37%10)/22), when(p[0])+(i%3)*70, 3000+(i*53%9)*110); });
+        else if(got.length){ const b = {l:Math.min(...got.map(i => i.b.l)),r:Math.max(...got.map(i => i.b.r)),t:Math.min(...got.map(i => i.b.t)),b:Math.max(...got.map(i => i.b.b))}, p = one(b); got.forEach(it => sway(it, p[0], p[1], deg, when(p[0]), 4200)); }
+      }
+      const g = document.createElementNS(NS, 'g'), R = Math.random, W = v.width, H = v.height; g.setAttribute('class','wind'); g.setAttribute('aria-hidden','true'); g.setAttribute('pointer-events','none');
+      const [kind, tint] = CARRY[n], s = n === 'map' ? u*.5 : u, lines = [0,1,2].map(i => { const y = v.y+H*(.2+i*.22+R()*.1), x = v.x+W*(.96-R()*.12), c = (7+R()*5)*s, w = W*(.34+R()*.16);
+        return `<path class="wd-l" pathLength="100" d="M${f(x)},${f(y)} C${f(x-w*.3)},${f(y-10*s)} ${f(x-w*.55)},${f(y+9*s)} ${f(x-w)},${f(y)} q${f(-c*1.7)},${f(-c*.5)} ${f(-c*1.500)},${f(-c*1.700)} q${f(c*.5)},${f(-c*1.100)} ${f(c*1.400)},${f(-c*.2)} q${f(c*.2)},${f(c*1.200)} ${f(-c*1.500)},${f(c*1.900)} q${f(-c*2)},${f(c*.5)} ${f(-c*4.500)},${f(-c*.3)}"/>`; }).join('');
+      g.innerHTML = `<g fill="none" stroke="#fffaf0" stroke-opacity=".5" stroke-width="${f(.8*s)}" stroke-linecap="round">${lines}</g>`+Array.from({length:kind === 'flour' ? 14 : 7}, () => `<g class="wd-b">${BITS[kind](tint)}</g>`).join('');
+      svg.appendChild(g);
+            g.querySelectorAll('.wd-l').forEach((l,i) => { l.style.strokeDasharray = '34 200'; l.animate([{strokeDashoffset:34,opacity:0},{opacity:1,offset:.2},{opacity:1,offset:.7},{strokeDashoffset:-100,opacity:0}], {duration:2300+i*260, delay:i*340, easing:'cubic-bezier(.35,.1,.5,1)', fill:'both'}); });
+      g.querySelectorAll('.wd-b').forEach((b,i) => { const y = v.y+H*(.15+R()*.62), r = R()*360, k = [0,.2,.4,.6,.8,1], a = (6+R()*9)*s, z = s*(.75+R()*.5);
+        b.animate(k.map((t,j) => ({transform:`translate(${f(v.x+W*(1.06-t*1.18))}px,${f(y+Math.sin(j*1.900+i)*a+t*14*s)}px) rotate(${f(r+t*(i%2 ? 520 : -460))}deg) scale(${f(z)})`, opacity:j === 0 || j === 5 ? 0 : 1})), {duration:3300+R()*1500, delay:R()*1100, easing:'linear', fill:'both'}); });
+      setTimeout(() => g.remove(), 6400);
+      return true;
+    }
+    const here = () => { const seen = s => { const r = s.getBoundingClientRect(); return r.width > 120 && r.bottom > 0 && r.top < innerHeight; }, room = [...document.querySelectorAll('#panelBody .scene svg')].find(s => CARRY[s.dataset.wabi || s.id] && seen(s)), map = document.querySelector('.map-card svg'); return room || (map && seen(map) ? map : null); };
+    let t = 0; const blow = () => { if(document.hidden || calm.matches) return; const s = here(); if(s) gust(s); }, next = ms => { clearTimeout(t); t = setTimeout(() => { blow(); next(24000+Math.random()*22000); }, ms); };
+    next(7000); document.addEventListener('town-wind', blow);
+    return {soon: () => next(3200)};      // you open a place, and a little after, the air finds you
+  })();
+
   function render(id){
     Sound.stop();
     lyTourOff();
@@ -9651,6 +9731,7 @@ ${grass}
         layerNote(id)+
       '</div>';
     WABI.rooms(panelBody);   // v0.9.38: worn in before anything is wired up
+    WIND.soon();   // v0.9.39
     if(scene) mountCafe();
     if(room) mountRoom();
     if(lk) mountLake();

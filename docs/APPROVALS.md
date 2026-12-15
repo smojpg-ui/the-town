@@ -204,3 +204,9 @@ Every creative call made while setting the stage, so none of them sneaks into ca
    - **rooms remember:** what a visitor touches gets a little polish that stays, in that visitor's own browser only. Nothing is sent anywhere.
    - **left alone:** the quilt, the wing, the ribbon, the jar (her drawings), the lake's own page, and everything on the leave-blank list. The bedroom and kitchen got a patch or two and no bending.
    - **checked:** every drawn thing in every town room tapped in the old version and the new, with matching counts. All 38 places open, no errors, no doubled ids. Looked at on a desk size, and rindu on a phone size.
+
+49. **v0.9.39: wind.** Flor, december 15, one word: *"WIND."* With it: *"not everything has to lean, baby."* **Waiting for her word.**
+   - **the wind:** now and then (about every half minute, and a few seconds after a place opens) one breeze comes in off the sea, east to west, and goes through wherever the visitor is. What hangs swings, what grows bows, something small blows past, then it's gone. One kind per place: petals at rindu, commas in the east room, flour at the bakery, stamps, pages, feathers, thread. It makes no sound, moves no words, waits while the page is hidden, and stays home when a machine asks for less motion. Grey's, and hers to move.
+   - **standing up:** the rooms whose work is exact stand nearly straight, the map leans less, and boards and labels with words on them don't bend at all. The museum's frames hang straight but for one in five.
+   - **mended:** the library's doorstep moss had been floating around inside the library. It's back outdoors. On the babies' note, the *gh!* ran off the card; it now does so on purpose.
+   - **checked:** every drawn thing tapped in the old version and the new, with matching counts. All 38 places open, no errors, no doubled ids. The wind was caught mid-gust in every room and looked at.
