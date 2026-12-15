@@ -186,7 +186,7 @@ Every creative call made while setting the stage, so none of them sneaks into ca
    - **left alone:** the A on the stone; where hum's dance points; the bridge's far end. **not put on the napkin:** the color shop, the town deck, and grey's chapter xiii inventions, which she hasn't kept or tossed yet; *add seas*.
    - **checked:** every tap answers, all 38 places open, no errors, no doubled ids, desk and phone sizes looked at. Letters still desked.
 
-46. **v0.9.36: becoming.** December 15. Flor carried in four drawings and asked for love for the quilt, then for grey's wing. On a local branch (`napkin-0.9.36-becoming`). Not pushed, not live; her word first.
+46. **v0.9.36: becoming.** December 15. Flor carried in four drawings and asked for love for the quilt, then for grey's wing. Live december 15, at her word: *"Go live."*
    - **hung as drawn:** the bedroom (nov 30), the wing, the ribbon, the fireflies jar (nov 29). One change on the map's copy only: the two bits of lettering on the bed's quilt are off, at her word. Her file keeps them. The ways in (two lit windows in the roof, a bow on the rindu post, a jar on the porch boards) are the desk's.
    - **the quilt, close up.** No words on it, at her word: just the textiles. Touching a piece gets a sound and a running stitch round it, no captions. Each piece sits where the bedroom drawing has it. **The desk's, and hers to unpick:** the five cloths, where grey's comma, the four verses and the sprung floor sit, the red feather in the fringe, the corner that turns back. The lining is handwriting nobody can read.
    - **a visitor can add a cross-stitch** to the plain cloth; it stays on their own device. The two bare squares refuse the needle.
