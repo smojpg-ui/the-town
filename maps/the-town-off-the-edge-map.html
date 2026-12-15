@@ -300,6 +300,11 @@
              letter, so it stays a lining. no words on it, at her word: just the
              textiles. and grey redid the east room. the wallpaper is an
              orchard and the fruit is commas. v0.9.36.
+   dec 15    night. flor: "did you make the bedroom pretty?! the coat....the
+             dancefloor the...." no. now yes. the bedroom is made up round
+             her drawing: turn off the lamp and the wallpaper opens. the house
+             got roses, shingles and a papered wall, and the dance floor folds
+             out past the wall with an inlay in every tile. v0.9.37.
 
 ───────────────────────────────────────────────────────────────────────────
   STILL OPEN · still hers
@@ -680,10 +685,10 @@
   /* ── rindu, the house at the end of the road: the inside, opened like an envelope ── */
   #homeScene{background:#16212a;}
   #homeScene .tile{stroke:#16262f;stroke-width:.5;transition:fill .35s ease;}
-  #homeScene .tile.t0{fill:#2f5163;}
-  #homeScene .tile.t1{fill:#9a5a30;}
+  #homeScene .tile.t0{fill:#1f6468;}
+  #homeScene .tile.t1{fill:#c4503a;}
   #homeScene .tile.lit{fill:#f3d488;}
-  #homeScene .rn-dim{transition:opacity 1.4s ease;opacity:.34;}
+  #homeScene .rn-dim{transition:opacity 1.4s ease;opacity:.16;}
   #homeSvg.open .rn-dim{opacity:0;}
   #homeScene .door-leaf{transition:transform .9s cubic-bezier(.5,0,.2,1);transform-box:fill-box;transform-origin:0% 50%;}
   #homeSvg.open .door-leaf{transform:scaleX(.16);}
@@ -802,6 +807,14 @@
   #eastSvg.scrub .em-ink{animation:emInk 4.5s ease;} @keyframes emInk{0%{opacity:1;}20%,55%{opacity:0;}100%{opacity:1;}}
   #eastSvg .em-arm{transform-box:fill-box;transform-origin:50% 100%;} #eastSvg.sit1 .em-arm,#eastSvg.sit2 .em-chair{animation:emSquash 1s ease-in-out;} @keyframes emSquash{0%,100%{transform:none;}40%{transform:scale(1.03,.95);}70%{transform:scale(.99,1.01);}}
   @media(prefers-reduced-motion:reduce){ #eastSvg :is(.em-orchard,.em-drop,.em-row,.em-vine,.em-ink,.em-arm,.em-chair){animation:none!important;} #eastSvg #emBird,#eastSvg .em-drawer,#eastSvg .em-felt{transition:none!important;} }
+  /* v0.9.37: the bedroom, with the lamp on and with it off */
+  #bedSvg .bd-dim,#bedSvg .bd-beam{opacity:0;transition:opacity 1.8s ease;pointer-events:none;} #bedSvg .bd-lit{transition:opacity .25s ease;animation:bdLamp 6s ease-in-out infinite;} @keyframes bdLamp{0%,100%{opacity:.85;}50%{opacity:1;}}
+  #bedSvg .bd-shade{transition:fill .3s ease;} #bedSvg.dark .bd-shade{fill:#b9826a;} #bedSvg.dark .bd-lit{opacity:0;animation:none;} #bedSvg.dark .bd-dim{opacity:.52;} #bedSvg.dark .bd-beam{opacity:.15;}
+  #bedSvg .bd-mf{transform:scale(.36) rotate(-70deg);transition:transform 1.9s cubic-bezier(.3,1.2,.5,1);} #bedSvg.dark .bd-mf{transform:none;} #bedSvg .bd-halo{opacity:0;transition:opacity 2.4s ease;} #bedSvg.dark .bd-halo{opacity:1;}
+  #bedSvg .bd-moth{animation:bdMoth 3.8s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 40%;} @keyframes bdMoth{0%,100%{transform:translateY(0) scaleX(1);}20%{transform:translateY(-3px) scaleX(.7);}40%{transform:translateY(-1px) scaleX(1);}70%{transform:translateY(3px) scaleX(.82);}}
+  #bedSvg .bd-star{animation:emGlint 5s ease-in-out infinite;} #bedSvg .bd-pinglow{animation:emGlint 4s ease-in-out infinite;} #bedSvg .bd-coat{transform-box:fill-box;transform-origin:50% 0;animation:bdCoat 9s ease-in-out infinite;} @keyframes bdCoat{0%,100%{transform:rotate(-.6deg);}50%{transform:rotate(.6deg);}}
+  #bedSvg .ql-cur{animation:qlBlink 1.06s steps(1) infinite;} #bedSvg .ql-flame{transform-box:fill-box;transform-origin:50% 100%;animation:qlFlame 2.3s ease-in-out infinite;}
+  @media(prefers-reduced-motion:reduce){ #bedSvg :is(.bd-lit,.bd-moth,.bd-star,.bd-pinglow,.bd-coat,.ql-cur,.ql-flame){animation:none!important;} #bedSvg :is(.bd-dim,.bd-beam,.bd-lit,.bd-shade,.bd-mf,.bd-halo){transition:none!important;} }
   /* the quilt answers with thread, not with words */
   #homeFound:empty{display:none;}
   #qlSvg .hot.felt .hl{stroke:#f7dc98;stroke-width:3;stroke-linecap:round;stroke-dasharray:9 7;animation:qlFelt 1.6s ease-out both;} @keyframes qlFelt{0%{stroke-dashoffset:90;opacity:0;}25%{opacity:1;}100%{stroke-dashoffset:0;opacity:0;}}
@@ -1921,7 +1934,7 @@
       <h1>the town off the edge</h1>
       <div class="sub">a map drawn on napkins, passed back and forth <span class="sg-sub">· soft country, everywhere: lie down anywhere</span></div>
     </div>
-    <div class="stamp">napkin no. 18<br><b>v0.9.36</b> · flor &amp; grey<br>open / curious</div>
+    <div class="stamp">napkin no. 18<br><b>v0.9.37</b> · flor &amp; grey<br>open / curious</div>
   </header>
 
   <div class="stage">
@@ -4205,7 +4218,7 @@ ${bottlesRow(114,228,108,12,2)}
     const lerp = (a,b,t) => a+(b-a)*t;
 
     /* the floor: a two-row strip in perspective, eight tiles across */
-    const BY=190, MY=200, FY=212, bx0=84, bx1=244, fx0=78, fx1=250;
+    const BY=190, MY=205, FY=230, bx0=84, bx1=244, fx0=75, fx1=257;   // v0.9.37: the floor folds out past the wall, the way an envelope does
     const eL = y => lerp(bx0,fx0,(y-BY)/(FY-BY)), eR = y => lerp(bx1,fx1,(y-BY)/(FY-BY));
     let tiles = '';
     [[BY,MY],[MY,FY]].forEach((rw,r) => {
@@ -4216,6 +4229,15 @@ ${bottlesRow(114,228,108,12,2)}
         tiles += `<polygon class="tile ${(r+c)%2 ? 't1':'t0'}" data-r="${r}" data-c="${c}" points="${a.toFixed(1)},${y0} ${b.toFixed(1)},${y0} ${e.toFixed(1)},${y1} ${d.toFixed(1)},${y1}"/>`;
       }
     });
+
+    /* v0.9.37: every tile has an inlay. the back row is blossoms, the front row is commas and stars */
+    const FLW = r => [0,72,144,216,288].map(a => `<ellipse cy="${-r*.62}" rx="${r*.4}" ry="${r*.6}" transform="rotate(${a})"/>`).join('');
+    let inlay = '';
+    [[BY,MY],[MY,FY]].forEach((rw,r) => { for(let c=0;c<8;c++){ const y = (rw[0]+rw[1])/2, x = lerp(eL(y),eR(y),(c+.5)/8), k = (rw[1]-rw[0])/25;
+      inlay += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(1 ${r ? .95 : .62})">${r ? (c%2 ? '<path d="M0,-9 L2.200,-2.200 L9,0 L2.200,2.200 L0,9 L-2.200,2.200 L-9,0 L-2.200,-2.200Z"/>' : '<circle r="8.500" fill="none" stroke="#f7dc98" stroke-width=".7"/><path d="M2.700,-.5 a2.800,2.800 0 1 0 -2.300,2.700 q-.2,2.500 -2.500,3.700 q5,-1.300 4.800,-6.400Z" transform="translate(.4 -1.400) scale(1.500)"/>') : FLW(7)+'<circle r="1.500" fill="#c8452f"/>'}</g>`; } });
+    const TR = (n, fn) => Array.from({length:n}, (_, i) => fn(i)).join('');
+    const rose = (x,y,s,c) => `<g transform="translate(${x} ${y}) scale(${s})" fill="${c}" stroke="#7c2735" stroke-width=".3">${FLW(3.400)}<circle r="1" fill="#f7dc98" stroke="none"/></g>`;
+    const climb = (pts, d) => `<path d="${d}" fill="none" stroke="#4c7348" stroke-width="1.300"/>`+pts.map((p,i) => `<path d="M0,0 q3,-4 7,0 q-3,3 -7,0Z" transform="translate(${p[0]} ${p[1]}) rotate(${i*67%360})" fill="${i%2 ? '#6f9c5d' : '#4f7f50'}"/><path d="M0,0 q3,-4 7,0 q-3,3 -7,0Z" transform="translate(${p[0]} ${p[1]}) rotate(${i*67%360+170})" fill="#82b06a"/>`+(i%2 ? '' : rose(p[0],p[1],.9,i%4 ? '#f3a7a0' : '#f7cfc0'))).join('');
 
     /* string lights along the rafters, two drooping garlands that meet at the ridge */
     const qb = (p0,p1,p2,t) => [(1-t)*(1-t)*p0[0]+2*(1-t)*t*p1[0]+t*t*p2[0], (1-t)*(1-t)*p0[1]+2*(1-t)*t*p1[1]+t*t*p2[1]];
@@ -4258,13 +4280,18 @@ ${bottlesRow(114,228,108,12,2)}
     return `<svg id="homeSvg" viewBox="0 0 500 280" role="group" aria-label="A cutaway of rindu, the house at the end of the road. Things to tap: the mat, the front door and its lock, the key hook, the bowl of unfinished sentences, the bare wall, the fire, the apostrophe moon, the dance floor, the back door and porch light, the hammock between two posts, the bee and hive, the fire pit, the pen-test sky, a door a crack open past the hearth, into the east room, a warm doorway beside the hearth, into the kitchen, a ribbon on the hammock post, a jar of fireflies, and two lit windows in the roof: the bedroom, and the wing.">
 <defs>
   <linearGradient id="rnSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14272f"/><stop offset=".42" stop-color="#2a4a5c"/><stop offset=".78" stop-color="#7b5a4a"/><stop offset="1" stop-color="#d49a5c"/></linearGradient>
-  <linearGradient id="rnGround" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3a2c"/><stop offset="1" stop-color="#241a14"/></linearGradient>
+  <linearGradient id="rnGround" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b6545"/><stop offset="1" stop-color="#1c2b26"/></linearGradient>
   <linearGradient id="rnWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6c88f"/><stop offset="1" stop-color="#d1a96b"/></linearGradient>
   <radialGradient id="rnFire"><stop offset="0" stop-color="#ffbe5c" stop-opacity=".7"/><stop offset="1" stop-color="#ffbe5c" stop-opacity="0"/></radialGradient>
   <radialGradient id="rnPorch"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".85"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
   <radialGradient id="rnMoon" cx=".4" cy=".35"><stop offset="0" stop-color="#fff3c9"/><stop offset=".35" stop-color="#e7b033"/><stop offset="1" stop-color="#bb3b2c"/></radialGradient>
   <linearGradient id="rnDoorLight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d488"/><stop offset="1" stop-color="#df8a3b"/></linearGradient>
   <linearGradient id="rnEdge" gradientUnits="userSpaceOnUse" x1="440" y1="0" x2="478" y2="0"><stop offset="0" stop-color="#efe6d1" stop-opacity="0"/><stop offset="1" stop-color="#efe6d1" stop-opacity="1"/></linearGradient>
+  <pattern id="rnPaper" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#e98e78"/><g fill="#fbe6cf"><g transform="translate(6 7)">${FLW(4.200)}<circle r="1.100" fill="#e3a12e"/></g><g transform="translate(17 18)" fill="#c9414a">${FLW(3.400)}<circle r=".9" fill="#f7dc98"/></g></g><path d="M6,11.500 q1,5 7,7 M9,15 q3,-3 4,0 q-2,2 -4,0 M17,13 q-1,-6 2,-11 M18,7 q3,-2 3,1 q-2,1 -3,-1" fill="#5d8a62" stroke="#5d8a62" stroke-width=".6"/></pattern>
+  <pattern id="rnShing" width="8" height="10" patternUnits="userSpaceOnUse"><rect width="8" height="10" fill="#f0cf94"/><path d="M0,0 a4,4.500 0 0 0 8,0 M-4,5 a4,4.500 0 0 0 8,0 a4,4.500 0 0 0 8,0" fill="#f7dfae" stroke="#b98747" stroke-width=".6"/></pattern>
+  <pattern id="rnFish" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#a52f2a"/><path d="M0,0 a3.500,3.800 0 0 0 7,0 M-3.500,3.500 a3.500,3.800 0 0 0 7,0 a3.500,3.800 0 0 0 7,0" fill="#d64c3b" stroke="#7a1f1c" stroke-width=".5"/></pattern>
+  <pattern id="rnZel" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#1f6468"/><rect x=".4" y=".4" width="5.200" height="5.200" rx=".4" fill="#2f8486"/><path d="M3,1 L5,3 L3,5 L1,3Z" fill="#f2d9a0"/></pattern>
+  <clipPath id="rnRoofC"><path d="M14,128 L164,56 L314,128 L304,128 L164,68 L24,128 Z"/></clipPath>
   <clipPath id="rnIn"><path d="M78,128 L164,74 L250,128 L250,212 L78,212 Z"/></clipPath>
 </defs>
 
@@ -4279,13 +4306,14 @@ ${bottlesRow(114,228,108,12,2)}
 <path d="M352,230 C396,234 440,232 492,238" stroke="#cbb38c" stroke-width="1.4" fill="none" stroke-dasharray="5 6" opacity=".6"/>
 
 <!-- the house: facade columns, the room between them, the roof over all -->
-<rect x="30" y="128" width="48" height="84" fill="#a9724a"/>
-<rect x="250" y="128" width="48" height="84" fill="#a9724a"/>
-<g stroke="#8c5a38" stroke-width=".6" opacity=".7">${Array.from({length:6},(_,i)=>`<line x1="${38+i*8}" y1="128" x2="${38+i*8}" y2="212"/><line x1="${258+i*8}" y1="128" x2="${258+i*8}" y2="212"/>`).join('')}</g>
+<rect x="30" y="128" width="48" height="84" fill="url(#rnShing)"/>
+<rect x="250" y="128" width="48" height="84" fill="url(#rnShing)"/>
 
-<path d="M78,128 L164,74 L250,128 L250,212 L78,212 Z" fill="url(#rnWall)"/>
-<g id="rnFloor">${tiles}</g>
-<text x="164" y="208.6" text-anchor="middle" font-family="Share Tech Mono, monospace" font-size="4.6" fill="#f3d488" opacity=".55" style="pointer-events:none">flor</text>
+<path d="M78,128 L164,74 L250,128 L250,212 L78,212 Z" fill="url(#rnPaper)"/>
+<path d="M78,176 H250 V191 H78Z" fill="#2c7274"/><path d="M78,176 H250" stroke="#f7dc98" stroke-width="1.400"/>${TR(12,i => `<rect x="${81+i*14.200}" y="179" width="11" height="9" rx=".6" fill="none" stroke="#78b5ae" stroke-width=".6"/>`)}
+<path d="M72,231 L260,231 L261.500,237 L70.500,237Z" fill="#d9a441" stroke="#7a5a20" stroke-width=".6"/>
+<g id="rnFloor">${tiles}</g><g fill="#f7dc98" opacity=".85" style="pointer-events:none">${inlay}</g><path d="M84,190 H244 L257,230 H75Z" fill="none" stroke="#f7dc98" stroke-width="1.300" style="pointer-events:none"/>
+<text x="166" y="235.700" text-anchor="middle" font-family="IM Fell English, serif" font-style="italic" font-size="5.400" fill="#4a2a10" opacity=".95" style="pointer-events:none">flor</text>
 
 <!-- the hook by the door, and the red string with nothing on it -->
 <rect x="80" y="143" width="12" height="4" rx="1" fill="#6f5128"/>
@@ -4313,13 +4341,14 @@ ${bottlesRow(114,228,108,12,2)}
 <text x="180.5" y="147.5" text-anchor="middle" font-family="IM Fell English, serif" font-style="italic" font-size="3.6" fill="#4a3a2a" opacity=".8">east</text>
 
 <!-- the room dims until the lock turns -->
-<path class="rn-dim" d="M78,128 L164,74 L250,128 L250,212 L78,212 Z" fill="#0d1d27"/>
+<path class="rn-dim" d="M78,128 L164,74 L250,128 L250,209 L257,230 L75,230 L78,212 Z" fill="#0d1d27"/>
 
 <!-- the hearth, and the fire that stays lit -->
 <g clip-path="url(#rnIn)"><circle class="firelight" cx="214" cy="184" r="52" fill="url(#rnFire)"/></g>
-<rect x="188" y="146" width="52" height="50" rx="3" fill="#7c6a58" stroke="#4a3a2a" stroke-width="1"/>
-<g stroke="#5e4e3e" stroke-width=".7" fill="none" opacity=".8"><path d="M188,160 h52 M188,174 h52 M188,188 h52 M200,146 v14 M222,160 v14 M206,174 v14 M230,174 v14"/></g>
-<rect x="184" y="141" width="60" height="6" rx="1.5" fill="#5a4636"/>
+<rect x="188" y="146" width="52" height="50" rx="2" fill="url(#rnZel)" stroke="#123c40" stroke-width="1"/><path d="M197.500,196 L197.500,171 Q214,152.500 230.500,171 L230.500,196" fill="none" stroke="#f2b24a" stroke-width="2.200"/>
+<rect x="184" y="141" width="60" height="6" rx="1.5" fill="#f5e3bd" stroke="#b98747" stroke-width=".6"/><path d="M185,147 ${TR(14,() => 'q2.100,4 4.200,0 ')}" fill="#c9414a" stroke="#7c2735" stroke-width=".4"/>
+<path d="M190,141 v-8 M196,141 v-11 M234,141 v-11" stroke="#f7efda" stroke-width="2"/><path d="M187.500,141 h5 M193.500,141 h5 M231.500,141 h5" stroke="#d9a441" stroke-width="1.600"/><g fill="#ffd27a"><path d="M190,133 q-1.800,-2.500 0,-5 q1.800,2.500 0,5Z M196,130 q-1.800,-2.500 0,-5 q1.800,2.500 0,5Z M234,130 q-1.800,-2.500 0,-5 q1.800,2.500 0,5Z"/></g>
+<path d="M222,141 q-5,-5 -1,-9 h5 q4,4 -1,9Z" fill="#3f6fa0"/><path d="M223,132 q-5,-5 -6,-9 M224,132 q0,-6 1,-11 M225,132 q3,-4 5,-7" stroke="#5d8a62" stroke-width=".8" fill="none"/>${rose(217,122,.9,'#fbe6cf')}${rose(225.500,119.500,1.050,'#f4c565')}${rose(230,125,.8,'#fbe6cf')}
 <path d="M200,196 L200,172 Q214,156 228,172 L228,196 Z" fill="#241510"/>
 <g clip-path="url(#rnIn)">
   <path class="rn-flame" d="M203,196 C202,184 208,180 210,170 C212,178 218,176 216,168 C224,176 226,188 225,196 Z" fill="#df8a3b"/>
@@ -4338,13 +4367,15 @@ ${bottlesRow(114,228,108,12,2)}
 
 <!-- the roof, over everything -->
 <path d="M14,128 L164,56 L314,128 L304,128 L164,68 L24,128 Z" fill="#8a2d22" stroke="#5a1c15" stroke-width="1"/>
-<path d="M14,128 L164,56 L314,128" fill="none" stroke="#bb3b2c" stroke-width="2" stroke-linejoin="round"/>
+<g clip-path="url(#rnRoofC)"><g transform="translate(14 128) rotate(-25.640)"><rect x="-4" y="-1" width="176" height="16" fill="url(#rnFish)"/></g><g transform="translate(164 56) rotate(25.640)"><rect x="-4" y="-1" width="176" height="16" fill="url(#rnFish)"/></g></g>
+<path d="M14,128 L164,56 L314,128" fill="none" stroke="#f7dc98" stroke-width="2.200" stroke-linejoin="round"/>${TR(21,i => `<circle cx="${(30+i*6.700).toFixed(1)}" cy="${(126.600-i*2.871).toFixed(1)}" r="2.500" fill="#fbf0d4" stroke="#b98747" stroke-width=".4"/><circle cx="${(298-i*6.700).toFixed(1)}" cy="${(126.600-i*2.871).toFixed(1)}" r="2.500" fill="#fbf0d4" stroke="#b98747" stroke-width=".4"/>`)}<circle cx="164" cy="54" r="3.400" fill="#f4c565" stroke="#8a5a1c" stroke-width=".6"/>
 <path d="M30,128 L164,70 L298,128 L298,132 L30,132 Z" fill="#6f4a2f" opacity=".0"/>
 <rect x="212" y="44" width="22" height="2" fill="#4a3a2a" opacity=".0"/>
 
 <!-- v0.9.36: upstairs. two windows in the roof, both lit -->
-<g><path d="M84,96 v-17 l9,-8 l9,8 v17 Z" fill="#a9724a" stroke="#5a1c15" stroke-width=".9"/><path d="M81,79 l11.5,-10 l11.5,10" fill="none" stroke="#bb3b2c" stroke-width="2.2" stroke-linejoin="round"/><rect x="88" y="81" width="10" height="10" rx="1" fill="#ffd98e" stroke="#3a2214" stroke-width=".9"/><path d="M93,81 v10 M88,86 h10" stroke="#3a2214" stroke-width=".7"/><text x="93" y="68" text-anchor="middle" font-family="IM Fell English, serif" font-style="italic" font-size="3.8" fill="#f3d488">bedroom</text></g>
-<g><path d="M252,104 v-17 l9,-8 l9,8 v17 Z" fill="#a9724a" stroke="#5a1c15" stroke-width=".9"/><path d="M249,87 l11.5,-10 l11.5,10" fill="none" stroke="#bb3b2c" stroke-width="2.2" stroke-linejoin="round"/><rect x="256" y="89" width="10" height="10" rx="1" fill="#ffd98e" stroke="#3a2214" stroke-width=".9"/><path d="M261,89 v10" stroke="#3a2214" stroke-width=".7"/><circle cx="263.500" cy="96" r="1.500" fill="#fff"/><text x="261" y="76" text-anchor="middle" font-family="IM Fell English, serif" font-style="italic" font-size="3.8" fill="#f3d488">the wing</text></g>
+<g><path d="M84,96 v-17 l9,-8 l9,8 v17 Z" fill="url(#rnShing)" stroke="#7a1f1c" stroke-width=".9"/><path d="M81,79 l11.5,-10 l11.5,10" fill="none" stroke="#bb3b2c" stroke-width="2.2" stroke-linejoin="round"/><rect x="88" y="81" width="10" height="10" rx="1" fill="#ffd98e" stroke="#3a2214" stroke-width=".9"/><path d="M93,81 v10 M88,86 h10" stroke="#3a2214" stroke-width=".7"/><text x="93" y="68" text-anchor="middle" font-family="IM Fell English, serif" font-style="italic" font-size="3.8" fill="#f3d488">bedroom</text></g>
+<g><path d="M252,104 v-17 l9,-8 l9,8 v17 Z" fill="url(#rnShing)" stroke="#7a1f1c" stroke-width=".9"/><path d="M249,87 l11.5,-10 l11.5,10" fill="none" stroke="#bb3b2c" stroke-width="2.2" stroke-linejoin="round"/><rect x="256" y="89" width="10" height="10" rx="1" fill="#ffd98e" stroke="#3a2214" stroke-width=".9"/><path d="M261,89 v10" stroke="#3a2214" stroke-width=".7"/><circle cx="263.500" cy="96" r="1.500" fill="#fff"/><text x="261" y="76" text-anchor="middle" font-family="IM Fell English, serif" font-style="italic" font-size="3.8" fill="#f3d488">the wing</text></g>
+<g>${[86,90,94,98].map((x,i) => rose(x+1,94.500,.62,i%2 ? "#f4c565" : "#f3a7a0")).join("")}${[254,258,262,266].map((x,i) => rose(x+1,102.500,.62,i%2 ? "#f3a7a0" : "#f4c565")).join("")}</g>
 <!-- string lights on the rafters -->
 <path d="M86,134 Q120,102 164,94 Q208,102 242,134" fill="none" stroke="#3a2d22" stroke-width=".9"/>
 ${bulbs}
@@ -4401,12 +4432,17 @@ ${fl}
 <rect x="304" y="146" width="9" height="15" rx="1.5" fill="#f3d488" stroke="#6f5128" stroke-width="1"/>
 <path d="M303,146 H314 L311,142 H306 Z" fill="#5a4636"/>
 
+<!-- v0.9.37: the roses found the walls, and the yard came up -->
+<g aria-hidden="true" style="pointer-events:none">${climb([[33,206],[32,194],[35,182],[32,170],[35,158],[33,146],[38,136],[48,132],[60,133],[71,134]],'M33,212 C28,190 38,170 32,150 C32,134 50,130 74,134')}${climb([[294,206],[296,192],[293,178],[296,164],[292,148],[286,137],[274,133]],'M295,212 C298,190 290,172 296,156 C296,138 284,132 268,134')}
+<path d="M74,212 l-2,-9 h10 l-2,9Z" fill="#3f6fa0" transform="translate(-50 2)"/>${rose(24,201,1.200,'#f3a7a0')}${rose(29,198,1.100,'#f4c565')}${rose(33,202,1,'#e2573f')}
+${TR(90,i => { const q = Math.sin(i*12.9898)*43758.5453, w = Math.sin(i*78.233)*12543.123, x = +(8+(q-Math.floor(q))*430).toFixed(1), y = +(218+(w-Math.floor(w))*56).toFixed(1); if((x < 70 && y > 208) || (x > 70 && x < 264 && y < 242) || (x > 340 && x < 434 && y > 228) ) return ''; return i%3 ? `<path d="M${x},${y} q-1,-4 -3,-6 M${x},${y} v-7 M${x},${y} q1,-4 3,-6" stroke="${i%2 ? '#7fa565' : '#5f8a58'}" stroke-width=".8" fill="none"/>` : `<path d="M${x},${y} v6" stroke="#7fa565" stroke-width=".7"/>`+rose(x,y,.7+(i%4)*.14,['#f7cfc0','#f4c565','#e2735f','#cdbdf0'][i%4]); })}</g>
+
 <!-- the hammock, between rindu and sayang -->
 <rect x="349" y="148" width="6" height="66" fill="#6f4a2f"/>
 <rect x="409" y="148" width="6" height="66" fill="#6f4a2f"/>
 <g class="hamm">
-  <path d="M355,160 Q382,206 409,160 L409,168 Q382,214 355,168 Z" fill="#e7b46a" stroke="#8a6a34" stroke-width=".8"/>
-  <path d="M356,164 Q382,210 408,164" stroke="#bb3b2c" stroke-width="2.4" fill="none" stroke-dasharray="4 4"/>
+  <path d="M355,158 Q382,200 409,158 L409,170 Q382,218 355,170 Z" fill="#2f8486" stroke="#123c40" stroke-width=".8"/>
+  <path d="M355.500,161 Q382,204 408.500,161 M355.500,167.500 Q382,214 408.500,167.500" stroke="#f7dc98" stroke-width="1.300" fill="none"/><path d="M356,164 Q382,209 408,164" stroke="#e8703f" stroke-width="3.400" fill="none" stroke-dasharray="4 3"/><path d="${TR(19,i => { const t = i/18, u = 1-t; return `M${(u*u*355+2*u*t*382+t*t*409).toFixed(1)},${(u*u*170+2*u*t*218+t*t*170).toFixed(1)} v5 `; })}" stroke="#f7dc98" stroke-width=".9"/><path d="M363,168 q8,-5 13,5 q-1,7 -8,3Z" fill="#f3a7a0" stroke="#8f3618" stroke-width=".6"/>
 </g>
 <rect x="337" y="138" width="30" height="12" rx="2" fill="#f3e3b1" stroke="#8a6a34" stroke-width=".8"/>
 <text x="352" y="147" text-anchor="middle" font-family="IM Fell English, serif" font-style="italic" font-size="8.5" fill="#4a3a2a">rindu</text>
@@ -4459,7 +4495,7 @@ ${fl}
 <g class="hot" data-hot="fire" tabindex="0" role="button" aria-label="The fire that stays lit"><rect class="hl" x="186" y="141" width="58" height="57" rx="3"/></g>
 <g class="hot" data-hot="east" tabindex="0" role="button" aria-label="A door a crack open, past the hearth: the east room"><rect class="hl" x="173" y="144" width="14" height="54" rx="3"/></g>
 <g class="hot" data-hot="moon" tabindex="0" role="button" aria-label="The apostrophe, hung like a disco moon"><rect class="hl" x="146" y="96" width="36" height="42" rx="3"/></g>
-<g class="hot" data-hot="floor" tabindex="0" role="button" aria-label="The dance floor, an 808 now"><rect class="hl" x="78" y="190" width="172" height="22" rx="3"/></g>
+<g class="hot" data-hot="floor" tabindex="0" role="button" aria-label="The dance floor, an 808 now"><path class="hl" d="M84,190 H244 L258,233 H74Z"/></g>
 <g class="hot" data-hot="porch" tabindex="0" role="button" aria-label="The back door and the porch light"><rect class="hl" x="258" y="138" width="56" height="80" rx="3"/></g>
 <g class="hot" data-hot="kitchen" tabindex="0" role="button" aria-label="A warm doorway beside the hearth: the kitchen"><rect class="hl" x="246" y="153" width="15.5" height="60" rx="3"/></g>
 <g class="hot" data-hot="hammock" tabindex="0" role="button" aria-label="The hammock between two posts"><rect class="hl" x="334" y="136" width="94" height="82" rx="3"/></g>
@@ -4932,146 +4968,111 @@ const MU_LETTERS = [
 
   /* ── v0.9.36: upstairs. the four drawings flor carried in on december 15 (the bedroom, the wing, the ribbon, the jar), kept as they
      came; their one shared id wears a prefix. what's added sits on top: places to put your hand, and a glow in the jar ── */
-  function upstairsSVG(){
-    return `<svg id="bedSvg" class="xr" viewBox="0 0 680 540" role="group" aria-label="The bedroom at rindu. Things to tap: the quilt, the pillow figure, the chair at the foot, the jacket on its peg, and the pin."><g class="xr-art" aria-hidden="true"><defs><clipPath id="bd-c"><rect x="24" y="24" width="632" height="416" rx="6"/></clipPath></defs>
-<rect x="0" y="0" width="680" height="540" rx="14" fill="#232a36"/>
-<rect x="10" y="10" width="660" height="520" rx="10" fill="none" stroke="#39414f" stroke-width="1"/>
-<g clip-path="url(#bd-c)">
-<rect x="24" y="24" width="632" height="416" fill="#2b3340"/>
-<path d="M24 300 L656 292 L656 440 L24 440 Z" fill="#3a2f24"/>
-<g stroke="#2a2119" stroke-width="1.2"><path d="M110 300 L70 440"/><path d="M260 298 L240 440"/><path d="M420 296 L430 440"/><path d="M570 294 L610 440"/></g>
-<ellipse cx="342" cy="420" rx="250" ry="18" fill="#1d2430"/>
-<path d="M196 88 L486 82 L490 200 L198 206 Z" fill="#5a4632"/>
-<path d="M196 88 L486 82" stroke="#8a5e1c" stroke-width="4" stroke-linecap="round"/>
-<path d="M214 104 L470 99 L472 186 L216 190 Z" fill="none" stroke="#3d3022" stroke-width="2"/>
-<path d="M136 372 L548 366 L552 398 L134 404 Z" fill="#5a4632"/>
-<path d="M136 372 L548 366" stroke="#8a5e1c" stroke-width="3" stroke-linecap="round"/>
-<path d="M146 404 L146 424 M538 398 L540 418" stroke="#3d3022" stroke-width="8" stroke-linecap="round"/>
-<path d="M300 186 C292 166 296 150 312 146 C304 134 312 118 330 118 C350 118 358 134 350 146 C368 150 374 166 366 188 Z" fill="#cfd6e4"/>
-<path d="M304 160 C310 152 320 148 330 148 C340 148 352 152 360 160" fill="none" stroke="#9aa5b5" stroke-width="1.5" stroke-linecap="round"/>
-<path d="M210 182 C250 176 300 174 340 178 C390 176 440 176 476 180 L479 198 L205 202 Z" fill="#e6e9ef"/>
-<polygon points="205.0,196.0 250.7,195.3 242.9,231.7 193.2,232.4" fill="#3e4a5c" stroke="#2b3340" stroke-width="1"/>
-<polygon points="193.2,232.4 242.9,231.7 235.1,268.0 181.4,268.8" fill="#46526a" stroke="#2b3340" stroke-width="1"/>
-<polygon points="181.4,268.8 235.1,268.0 227.3,304.3 169.6,305.2" fill="#38434f" stroke="#2b3340" stroke-width="1"/>
-<polygon points="169.6,305.2 227.3,304.3 219.5,340.7 157.8,341.6" fill="#4a5563" stroke="#2b3340" stroke-width="1"/>
-<polygon points="157.8,341.6 219.5,340.7 211.7,377.0 146.0,378.0" fill="#414d60" stroke="#2b3340" stroke-width="1"/>
-<polygon points="250.7,195.3 296.3,194.7 292.5,230.9 242.9,231.7" fill="#38434f" stroke="#2b3340" stroke-width="1"/>
-<polygon points="242.9,231.7 292.5,230.9 288.7,267.2 235.1,268.0" fill="#4a5563" stroke="#2b3340" stroke-width="1"/>
-<polygon points="235.1,268.0 288.7,267.2 284.9,303.5 227.3,304.3" fill="#414d60" stroke="#2b3340" stroke-width="1"/>
-<polygon points="227.3,304.3 284.9,303.5 281.1,339.7 219.5,340.7" fill="#3e4a5c" stroke="#2b3340" stroke-width="1"/>
-<polygon points="219.5,340.7 281.1,339.7 277.3,376.0 211.7,377.0" fill="#46526a" stroke="#2b3340" stroke-width="1"/>
-<polygon points="296.3,194.7 342.0,194.0 342.2,230.2 292.5,230.9" fill="#414d60" stroke="#2b3340" stroke-width="1"/>
-<polygon points="292.5,230.9 342.2,230.2 342.4,266.4 288.7,267.2" fill="#3e4a5c" stroke="#2b3340" stroke-width="1"/>
-<polygon points="288.7,267.2 342.4,266.4 342.6,302.6 284.9,303.5" fill="#46526a" stroke="#2b3340" stroke-width="1"/>
-<polygon points="284.9,303.5 342.6,302.6 342.8,338.8 281.1,339.7" fill="#38434f" stroke="#2b3340" stroke-width="1"/>
-<polygon points="281.1,339.7 342.8,338.8 343.0,375.0 277.3,376.0" fill="#4a5563" stroke="#2b3340" stroke-width="1"/>
-<polygon points="342.0,194.0 387.7,193.3 391.9,229.5 342.2,230.2" fill="#46526a" stroke="#2b3340" stroke-width="1"/>
-<polygon points="342.2,230.2 391.9,229.5 396.1,265.6 342.4,266.4" fill="#38434f" stroke="#2b3340" stroke-width="1"/>
-<polygon points="342.4,266.4 396.1,265.6 400.3,301.7 342.6,302.6" fill="#4a5563" stroke="#2b3340" stroke-width="1"/>
-<polygon points="342.6,302.6 400.3,301.7 404.5,337.9 342.8,338.8" fill="#414d60" stroke="#2b3340" stroke-width="1"/>
-<polygon points="342.8,338.8 404.5,337.9 408.7,374.0 343.0,375.0" fill="#3e4a5c" stroke="#2b3340" stroke-width="1"/>
-<polygon points="387.7,193.3 433.3,192.7 441.5,228.7 391.9,229.5" fill="#4a5563" stroke="#2b3340" stroke-width="1"/>
-<polygon points="391.9,229.5 441.5,228.7 449.7,264.8 396.1,265.6" fill="#414d60" stroke="#2b3340" stroke-width="1"/>
-<polygon points="396.1,265.6 449.7,264.8 457.9,300.9 400.3,301.7" fill="#e9dfc8" stroke="#2b3340" stroke-width="1"/>
-<polygon points="400.3,301.7 457.9,300.9 466.1,336.9 404.5,337.9" fill="#46526a" stroke="#2b3340" stroke-width="1"/>
-<polygon points="404.5,337.9 466.1,336.9 474.3,373.0 408.7,374.0" fill="#38434f" stroke="#2b3340" stroke-width="1"/>
-<polygon points="433.3,192.7 479.0,192.0 491.2,228.0 441.5,228.7" fill="#3e4a5c" stroke="#2b3340" stroke-width="1"/>
-<polygon points="441.5,228.7 491.2,228.0 503.4,264.0 449.7,264.8" fill="#46526a" stroke="#2b3340" stroke-width="1"/>
-<polygon points="449.7,264.8 503.4,264.0 515.6,300.0 457.9,300.9" fill="#e9dfc8" stroke="#2b3340" stroke-width="1"/>
-<polygon points="457.9,300.9 515.6,300.0 527.8,336.0 466.1,336.9" fill="#4a5563" stroke="#2b3340" stroke-width="1"/>
-<polygon points="466.1,336.9 527.8,336.0 540.0,372.0 474.3,373.0" fill="#414d60" stroke="#2b3340" stroke-width="1"/>
-<path d="M213.2 204.9 Q221.0 208.8 225.0 204.8 Q232.7 208.6 236.7 204.6 Q244.4 208.4 248.4 204.4 Q256.1 208.3 260.1 204.3 Q267.8 208.1 271.8 204.1 Q279.5 207.9 283.5 203.9 Q291.2 207.7 295.2 203.7 Q302.9 207.6 306.9 203.6 Q314.6 207.4 318.6 203.4 Q326.3 207.2 330.3 203.2 Q338.0 207.0 342.0 203.0 Q349.8 206.9 353.8 202.9 Q361.5 206.7 365.5 202.7 Q373.2 206.5 377.2 202.5 Q384.9 206.4 388.9 202.4 Q396.6 206.2 400.6 202.2 Q408.3 206.0 412.3 202.0 Q420.0 205.8 424.0 201.8 Q431.7 205.7 435.7 201.7 Q443.4 205.5 447.4 201.5 Q455.1 205.3 459.1 201.3 Q466.8 205.2 470.8 201.2" fill="none" stroke="#e6e9ef" stroke-width="1.2" opacity="0.8" stroke-linecap="round"/>
-<path d="M211.1 212.2 Q219.0 216.0 223.0 212.0 Q230.9 215.9 234.9 211.9 Q242.8 215.7 246.8 211.7 Q254.7 215.5 258.7 211.5 Q266.6 215.3 270.6 211.3 Q278.5 215.2 282.5 211.2 Q290.5 215.0 294.5 211.0 Q302.4 214.8 306.4 210.8 Q314.3 214.6 318.3 210.6 Q326.2 214.5 330.2 210.5 Q338.1 214.3 342.1 210.3 Q350.0 214.1 354.0 210.1 Q361.9 213.9 365.9 209.9 Q373.8 213.8 377.8 209.8 Q385.7 213.6 389.7 209.6 Q397.6 213.4 401.6 209.4 Q409.5 213.2 413.5 209.2 Q421.5 213.1 425.5 209.1 Q433.4 212.9 437.4 208.9 Q445.3 212.7 449.3 208.7 Q457.2 212.5 461.2 208.5 Q469.1 212.4 473.1 208.4" fill="none" stroke="#e6e9ef" stroke-width="1.2" opacity="0.8" stroke-linecap="round"/>
-<path d="M208.9 219.5 Q217.0 223.3 221.0 219.3 Q229.1 223.1 233.1 219.1 Q241.2 223.0 245.2 219.0 Q253.4 222.8 257.4 218.8 Q265.5 222.6 269.5 218.6 Q277.6 222.4 281.6 218.4 Q289.7 222.2 293.7 218.2 Q301.8 222.1 305.8 218.1 Q313.9 221.9 317.9 217.9 Q326.0 221.7 330.0 217.7 Q338.1 221.5 342.1 217.5 Q350.2 221.4 354.2 217.4 Q362.4 221.2 366.4 217.2 Q374.5 221.0 378.5 217.0 Q386.6 220.8 390.6 216.8 Q398.7 220.6 402.7 216.6 Q410.8 220.5 414.8 216.5 Q422.9 220.3 426.9 216.3 Q435.0 220.1 439.0 216.1 Q447.1 219.9 451.1 215.9 Q459.2 219.7 463.2 215.7 Q471.3 219.6 475.3 215.6" fill="none" stroke="#e6e9ef" stroke-width="1.2" opacity="0.8" stroke-linecap="round"/>
-<path d="M175.5 287.0 L259.3 283.9 L342.5 286.3 L426.0 283.2 L509.5 282.0" fill="none" stroke="#161c26" stroke-width="2.2" stroke-linecap="round"/>
-<path d="M173.8 363.1 L217.8 337.1 L243.8 314.9 L273.9 300.0 L309.8 274.1 L332.9 255.7 L366.7 240.7 L402.3 232.9" fill="none" stroke="#cfd6e4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="208.5" cy="353.8" r="2" fill="#161c26"/>
-<circle cx="234.0" cy="339.9" r="2" fill="#161c26"/>
-<circle cx="258.3" cy="325.9" r="2" fill="#161c26"/>
-<circle cx="281.6" cy="312.0" r="2" fill="#161c26"/>
-<circle cx="303.8" cy="298.1" r="2" fill="#161c26"/>
-<circle cx="324.9" cy="284.2" r="2" fill="#161c26"/>
-<circle cx="344.9" cy="270.3" r="2" fill="#161c26"/>
-<circle cx="363.9" cy="256.4" r="2" fill="#161c26"/>
-<circle cx="381.8" cy="242.6" r="2" fill="#161c26"/>
-<path d="M192.3 323.0 L199.5 334.1 L210.7 329.7 L220.9 329.3 L233.2 318.4 L244.9 308.4 L253.3 317.1 L262.7 320.7 L271.7 328.8 L281.1 335.6 L292.5 322.9 L302.9 316.9 L313.0 312.8 L323.0 309.1 L332.6 323.8 L342.7 329.6 L352.9 328.2 L363.1 328.3 L372.3 313.2 L381.9 308.4 L392.3 315.1 L402.5 317.0 L414.2 329.6 L424.8 331.7 L433.0 319.9 L442.5 316.9 L450.6 308.0 L460.6 308.5 L474.1 323.1 L484.8 325.1 L495.9 328.4" fill="none" stroke="#5b7a8c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-
-<path d="M384.4 299.6 L384.4 310.6" stroke="#f2c14e" stroke-width="2.2" stroke-linecap="round"/>
-
-<path d="M288.8 370.0 C282.8 365.0 286.8 359.0 288.8 355.0 C291.8 360.0 294.8 365.0 288.8 370.0 Z" fill="#e8935c"/>
-<path d="M288.8 369.0 C286.3 366.0 287.8 363.0 288.8 361.0 C290.3 364.0 291.3 366.0 288.8 369.0 Z" fill="#c23b3b"/>
-<path d="M327.5 369.4 C321.5 364.4 325.5 358.4 327.5 354.4 C330.5 359.4 333.5 364.4 327.5 369.4 Z" fill="#e8935c"/>
-<path d="M327.5 368.4 C325.0 365.4 326.5 362.4 327.5 360.4 C329.0 363.4 330.0 365.4 327.5 368.4 Z" fill="#c23b3b"/>
-<path d="M366.1 368.8 C360.1 363.8 364.1 357.8 366.1 353.8 C369.1 358.8 372.1 363.8 366.1 368.8 Z" fill="#e8935c"/>
-<path d="M366.1 367.8 C363.6 364.8 365.1 361.8 366.1 359.8 C367.6 362.8 368.6 364.8 366.1 367.8 Z" fill="#c23b3b"/>
-<path d="M205.0 196.0 L479.0 192.0" fill="none" stroke="#d9a441" stroke-width="1.5" stroke-dasharray="4 3"/>
-<path d="M205.0 196.0 L146.0 378.0" fill="none" stroke="#d9a441" stroke-width="1.5" stroke-dasharray="4 3"/>
-<path d="M479.0 192.0 L540.0 372.0" fill="none" stroke="#d9a441" stroke-width="1.5" stroke-dasharray="4 3"/>
-<path d="M149.9 377.9 L148.4 380.9" stroke="#4a5563" stroke-width="1" stroke-linecap="round"/>
-<path d="M159.6 377.8 L159.6 382.8" stroke="#4a5563" stroke-width="1" stroke-linecap="round"/>
-<path d="M169.2 377.6 L170.7 384.6" stroke="#4a5563" stroke-width="1" stroke-linecap="round"/>
-<path d="M178.9 377.5 L177.4 381.5" stroke="#4a5563" stroke-width="1" stroke-linecap="round"/>
-<path d="M188.6 377.4 L188.6 383.4" stroke="#4a5563" stroke-width="1" stroke-linecap="round"/>
-<path d="M198.2 377.2 L199.7 380.2" stroke="#4a5563" stroke-width="1" stroke-linecap="round"/>
-<path d="M207.9 377.1 L206.4 382.1" stroke="#4a5563" stroke-width="1" stroke-linecap="round"/>
-<path d="M217.5 376.9 L217.5 383.9" stroke="#4a5563" stroke-width="1" stroke-linecap="round"/>
-<path d="M227.2 376.8 L228.7 380.8" stroke="#4a5563" stroke-width="1" stroke-linecap="round"/>
-<path d="M236.8 376.6 L235.3 382.6" stroke="#4a5563" stroke-width="1" stroke-linecap="round"/>
-<path d="M246.5 376.5 L246.5 379.5" stroke="#4a5563" stroke-width="1" stroke-linecap="round"/>
-<path d="M256.1 376.3 L257.6 381.3" stroke="#4a5563" stroke-width="1" stroke-linecap="round"/>
-<path d="M265.8 376.2 L264.3 383.2" stroke="#4a5563" stroke-width="1" stroke-linecap="round"/>
-<path d="M275.4 376.0 L275.4 380.0" stroke="#4a5563" stroke-width="1" stroke-linecap="round"/>
-<path d="M285.1 375.9 L286.6 381.9" stroke="#4a5563" stroke-width="1" stroke-linecap="round"/>
-<path d="M294.7 375.7 L293.2 378.7" stroke="#4a5563" stroke-width="1" stroke-linecap="round"/>
-<path d="M304.4 375.6 L304.4 380.6" stroke="#4a5563" stroke-width="1" stroke-linecap="round"/>
-<path d="M314.0 375.4 L315.5 382.4" stroke="#4a5563" stroke-width="1" stroke-linecap="round"/>
-<path d="M323.7 375.3 L322.2 379.3" stroke="#4a5563" stroke-width="1" stroke-linecap="round"/>
-<path d="M333.3 375.1 L333.3 381.1" stroke="#4a5563" stroke-width="1" stroke-linecap="round"/>
-<path d="M343.0 375.0 L344.5 378.0" stroke="#4a5563" stroke-width="1" stroke-linecap="round"/>
-<path d="M352.7 374.9 L351.2 379.9" stroke="#4a5563" stroke-width="1" stroke-linecap="round"/>
-<path d="M362.3 374.7 L362.3 381.7" stroke="#4a5563" stroke-width="1" stroke-linecap="round"/>
-<path d="M372.0 374.6 L373.5 378.6" stroke="#4a5563" stroke-width="1" stroke-linecap="round"/>
-<path d="M381.6 374.4 L380.1 380.4" stroke="#4a5563" stroke-width="1" stroke-linecap="round"/>
-<path d="M391.3 374.3 L391.3 377.3" stroke="#4a5563" stroke-width="1" stroke-linecap="round"/>
-<path d="M400.9 374.1 L402.4 379.1" stroke="#4a5563" stroke-width="1" stroke-linecap="round"/>
-<path d="M410.6 374.0 L409.1 381.0" stroke="#4a5563" stroke-width="1" stroke-linecap="round"/>
-<path d="M420.2 373.8 L420.2 377.8" stroke="#4a5563" stroke-width="1" stroke-linecap="round"/>
-<path d="M429.9 373.7 L431.4 379.7" stroke="#4a5563" stroke-width="1" stroke-linecap="round"/>
-<path d="M439.5 373.5 L438.0 376.5" stroke="#4a5563" stroke-width="1" stroke-linecap="round"/>
-<path d="M449.2 373.4 L449.2 378.4" stroke="#4a5563" stroke-width="1" stroke-linecap="round"/>
-<path d="M458.8 373.2 L460.3 380.2" stroke="#4a5563" stroke-width="1" stroke-linecap="round"/>
-<path d="M468.5 373.1 L467.0 377.1" stroke="#4a5563" stroke-width="1" stroke-linecap="round"/>
-<path d="M478.1 372.9 L478.1 378.9" stroke="#4a5563" stroke-width="1" stroke-linecap="round"/>
-<path d="M487.8 372.8 L489.3 375.8" stroke="#4a5563" stroke-width="1" stroke-linecap="round"/>
-<path d="M497.4 372.6 L495.9 377.6" stroke="#4a5563" stroke-width="1" stroke-linecap="round"/>
-<path d="M507.1 372.5 L507.1 379.5" stroke="#4a5563" stroke-width="1" stroke-linecap="round"/>
-<path d="M516.8 372.4 L518.3 376.4" stroke="#4a5563" stroke-width="1" stroke-linecap="round"/>
-<path d="M526.4 372.2 L524.9 378.2" stroke="#4a5563" stroke-width="1" stroke-linecap="round"/>
-<path d="M88 116 L104 120" stroke="#a87420" stroke-width="5" stroke-linecap="round"/>
-<circle cx="88" cy="116" r="4" fill="#d9a441"/>
-<path d="M98 118 C80 122 66 136 64 160 L60 262 L136 264 L132 160 C130 136 116 122 98 118 Z" fill="#39414f"/>
-<path d="M98 120 C92 140 90 160 92 186 M100 120 C106 140 108 160 106 186" fill="none" stroke="#232a36" stroke-width="2" stroke-linecap="round"/>
-<circle cx="110" cy="150" r="4.5" fill="#2e9e6a"/>
-<circle cx="109" cy="149" r="1.6" fill="#a8e6c4"/>
-<g transform="translate(96 56)"><path d="M454 300 L520 298 L522 316 L456 318 Z" fill="#8a5e1c"/>
-<path d="M458 238 L460 300" stroke="#5a4632" stroke-width="6" stroke-linecap="round"/>
-<path d="M516 236 L518 298" stroke="#5a4632" stroke-width="6" stroke-linecap="round"/>
-<path d="M458 244 L482 243" stroke="#8a5e1c" stroke-width="5" stroke-linecap="round"/>
-<path d="M492 243 L516 242" stroke="#8a5e1c" stroke-width="5" stroke-linecap="round"/>
-<path d="M460 268 L516 266" stroke="#5a4632" stroke-width="3" stroke-linecap="round"/>
-<path d="M458 318 L456 372 M520 316 L522 370 M470 320 L468 360 M508 318 L510 358" stroke="#5a4632" stroke-width="5" stroke-linecap="round"/></g>
+  /* ── v0.9.37: the bedroom, dressed. flor, december 15: "but did you make the bedroom pretty?!" the bed, the quilt, the pillow figure, the chair and the
+     coat stand exactly where her nov 30 drawing put them; the room got made up around them. turn the lamp off: the wallpaper is moonflowers ── */
+  function bedroomSVG(){
+    const f = n => (+n).toFixed(1); let seed = 1301; const rnd = () => { seed = (seed*16807) % 2147483647; return seed/2147483647; };
+    const P = (u,v) => [205-59*v + u*(274+120*v), 196-4*u + v*(182-2*u)], pt = (u,v) => P(u,v).map(f).join(','), ln = a => 'M'+a.map(p => pt(p[0],p[1])).join(' L');
+    const fringe = (a,b,n,l,c) => { let s = ''; for(let i = 0; i <= n; i++){ const t = i/n; s += `M${f(a[0]+(b[0]-a[0])*t)},${f(a[1]+(b[1]-a[1])*t)} v${f(l*(.8+rnd()*.4))} `; } return `<path d="${s}" stroke="${c}" stroke-width="1.500" stroke-linecap="round" fill="none"/>`; };
+    const ORDER = [[0,1,2,3,4],[2,3,4,0,1],[4,0,1,2,3],[1,2,3,4,0],[3,4,-1,1,2],[0,1,-1,3,4]], COL = ['#41608c','#6277a6','#46566a','#5c6f84','#4d4f86'], PAT = ['wv','cl','hb','cd','st'];
+    let quilt = ''; ORDER.forEach((col,c) => col.forEach((k,r) => { const q = [[c/6,r/5],[(c+1)/6,r/5],[(c+1)/6,(r+1)/5],[c/6,(r+1)/5]].map(p => pt(p[0],p[1])).join(' '), i = [[c/6+.013,r/5+.018],[(c+1)/6-.013,r/5+.018],[(c+1)/6-.013,(r+1)/5-.018],[c/6+.013,(r+1)/5-.018]].map(p => pt(p[0],p[1])).join(' ');
+      quilt += k < 0 ? `<polygon points="${q}" fill="#f0e6cf" stroke="#1d2740" stroke-width=".8"/>` : `<polygon points="${q}" fill="${COL[k]}" stroke="#1d2740" stroke-width=".8"/><polygon points="${q}" fill="url(#bd-${PAT[k]})"/><polygon points="${i}" fill="none" stroke="#d7e0f0" stroke-opacity=".5" stroke-width=".8" stroke-dasharray="3 2"/>`; }));
+    const lace = [.048,.088,.128].map(v => { let s = ''; for(let i = 0; i < 26; i++){ const a = P(.03+i*.0362,v), b = P(.03+(i+1)*.0362,v); s += `M${f(a[0])},${f(a[1])} Q${f((a[0]+b[0])/2)},${f(a[1]+6)} ${f(b[0])},${f(b[1])} `; } return `<path d="${s}" fill="#fff" fill-opacity=".16" stroke="#f7f9fc" stroke-width="1.300"/><path d="${ln([[.03,v],[.972,v]])}" stroke="#f7f9fc" stroke-width="1" fill="none"/>`; }).join('');
+    const knots = [[208.5,353.8],[234,339.9],[258.3,325.9],[281.6,312],[303.8,298.1],[324.9,284.2],[344.9,270.3],[363.9,256.4],[381.8,242.6]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="2.700" fill="#121827" stroke="#7384a6" stroke-width=".6"/>`).join('');
+    const river = 'M192.300,323 C197,335 203,333 211,329.700 C225,330 236,314 245,308.400 C255,318 268,328 281,335.600 C292,322 306,314 323,309.100 C330,326 344,330 363,328.300 C370,312 376,308 382,308.400 C392,316 400,316 414,329.600 C424,334 431,318 442.500,316.900 C448,306 456,306 460.600,308.500 C470,322 482,325 495.900,328.400';
+    const flame = (x,y) => `<g class="ql-flame"><path d="M${x},${y+1} c-8,-5 -5,-12 0,-19 c3,6 9,13 0,19Z" fill="#f29a55"/><path d="M${x},${y} c-3.500,-3 -2,-7 0,-10 c2,4 4,7 0,10Z" fill="#d03b34"/></g>`;
+    const leaf = (x,y,a,s) => `<path d="M0,0 C2,-8 12,-9 16,0 C10,1 8,5 0,0Z" transform="translate(${x} ${y}) rotate(${a}) scale(${s||1})" fill="#4f7d78" stroke="#8fb9a8" stroke-width=".5"/>`;
+    const vine = (d,ls) => `<path d="${d}" fill="none" stroke="#6b9488" stroke-width="1.500" stroke-linecap="round"/>${ls.map(l => leaf(...l)).join('')}`;
+    const mf = (x,y,s,i) => `<g transform="translate(${x} ${y}) scale(${s})"><g class="bd-mf" style="transition-delay:${(i*.11).toFixed(2)}s"><circle r="22" fill="url(#bdMoonG)" class="bd-halo"/><path d="M0,-14 C5,-14 8,-11 8.500,-8 C13,-8 15,-3 13.300,-.500 C16,4 12,9 8.200,11.300 C5,15 0,13.500 -1,12.500 C-6,15.500 -10,11 -9.500,9.500 C-15,8 -15,1 -13.300,-1 C-15,-6 -11,-10 -8,-9.500 C-7,-13 -3,-15 0,-14Z" fill="#f4f1ff" stroke="#b7aedb" stroke-width=".7"/><path d="M0,0 L0,-12 M0,0 L11,-3 M0,0 L7,9.500 M0,0 L-7,9.500 M0,0 L-11,-3" stroke="#c9f0c4" stroke-width="1.600" stroke-linecap="round" opacity=".9"/><circle r="2.600" fill="#f7dc78"/></g></g>`;
+    const moth = (x,y,s,d) => `<g transform="translate(${x} ${y}) scale(${s})"><g class="bd-moth" style="animation-delay:${d}s"><path d="M0,0 C-5,-11 -17,-10 -15,-2 C-13,3 -6,3 0,1 C-5,5 -8,10 -4,12 C-1,11 0,6 0,2Z M0,0 C5,-11 17,-10 15,-2 C13,3 6,3 0,1 C5,5 8,10 4,12 C1,11 0,6 0,2Z" fill="#f2c98a" stroke="#8c4f45" stroke-width=".8"/><circle cx="-9" cy="-4" r="2" fill="#b5475a"/><circle cx="9" cy="-4" r="2" fill="#b5475a"/><path d="M0,-4 V9" stroke="#5d3038" stroke-width="2" stroke-linecap="round"/></g></g>`;
+    const scal = (x1,x2,y,n,d) => { const w = (x2-x1)/n; let s = ''; for(let i = 0; i < n; i++) s += `q${f(-w/2)},${d} ${f(-w)},0 `; return s; };
+    const hot = (k,l,s) => `<g class="hot" data-hot="${k}" tabindex="0" role="button" aria-label="${l}">${s}</g>`, box = (x,y,w,h) => `<rect class="hl" x="${x}" y="${y}" width="${w}" height="${h}" rx="7"/>`;
+    const papers = Array.from({length:9},(_,r) => Array.from({length:15},(_,c) => `<g transform="translate(${30+c*46+(r%2)*23} ${36+r*34})"><path d="M0,9 C-5,3 -5,-5 0,-9 C5,-5 5,3 0,9Z M-9,3 q3,-5 6,-2 M9,3 q-3,-5 -6,-2 M0,9 v6" fill="none" stroke="#8d6f9d" stroke-width=".9" opacity=".55"/></g>`).join('')).join('');
+    return `<svg id="bedSvg" class="xr" viewBox="24 24 632 416" role="group" aria-label="The bedroom at rindu, under the roof: plum wallpaper, a canopied bed with the quilt called becoming, a lamp, a round-topped window with the moon in it. Things to tap: the lamp, which turns off, the window, the quilt, the pillow figure, the chair at the foot, the goggles on it, the coat on its peg, the pin, and two pairs of slippers.">
+<defs>
+<pattern id="bd-wv" width="16" height="8" patternUnits="userSpaceOnUse"><path d="M0,8 A8,8 0 0 1 16,8 M3.500,8 A4.500,4.500 0 0 1 12.500,8" fill="none" stroke="#c3d5ee" stroke-opacity=".5" stroke-width=".9"/></pattern>
+<pattern id="bd-cl" width="26" height="17" patternUnits="userSpaceOnUse"><path d="M3,10 q0,-4 4,-4 q2,-4 6,-1 q5,0 4,5Z" fill="none" stroke="#e4eafa" stroke-opacity=".5" stroke-width=".9"/></pattern>
+<pattern id="bd-hb" width="8" height="6" patternUnits="userSpaceOnUse"><path d="M0,6 L4,2 L8,6 M0,3 L4,-1 L8,3" fill="none" stroke="#c9d4e2" stroke-opacity=".34" stroke-width=".9"/></pattern>
+<pattern id="bd-cd" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M1,0 V5" stroke="#eef3fa" stroke-opacity=".28" stroke-width="1.200"/><path d="M3.800,0 V5" stroke="#101726" stroke-opacity=".28" stroke-width="1"/></pattern>
+<pattern id="bd-st" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M5,2 v6 M2,5 h6 M13,11 v4 M11,13 h4" stroke="#f6dc9a" stroke-opacity=".85" stroke-width="1" stroke-linecap="round"/></pattern>
+<pattern id="bd-cane" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#e3bb7d"/><path d="M0,0 L10,10 M10,0 L0,10 M5,0 V10 M0,5 H10" stroke="#9c6a35" stroke-width="1"/></pattern>
+<pattern id="bd-tick" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M2,0 V9 M4.500,0 V9" stroke="#7d9cc4" stroke-width=".8" opacity=".75"/></pattern>
+<pattern id="bd-tweed" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0,7 L3.500,3 L7,7 M0,3.500 L3.500,-.500 L7,3.500" fill="none" stroke="#8ba6d6" stroke-opacity=".32" stroke-width=".9"/></pattern>
+<linearGradient id="bdWall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a2c57"/><stop offset="1" stop-color="#5d3763"/></linearGradient>
+<linearGradient id="bdCan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9683f"/><stop offset=".25" stop-color="#f08d57"/><stop offset=".5" stop-color="#d9683f"/><stop offset=".75" stop-color="#f08d57"/><stop offset="1" stop-color="#c9572f"/></linearGradient>
+<linearGradient id="bdCoat" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1e3157"/><stop offset=".5" stop-color="#33508a"/><stop offset="1" stop-color="#1b2c50"/></linearGradient>
+<linearGradient id="bdWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9723c"/><stop offset="1" stop-color="#85491f"/></linearGradient>
+<linearGradient id="bdNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16244d"/><stop offset="1" stop-color="#49639a"/></linearGradient>
+<linearGradient id="bdDrape" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1022" stop-opacity="0"/><stop offset="1" stop-color="#0b1022" stop-opacity=".3"/></linearGradient>
+<radialGradient id="bdLampG"><stop offset="0" stop-color="#ffdc94" stop-opacity=".75"/><stop offset=".45" stop-color="#ffc76a" stop-opacity=".24"/><stop offset="1" stop-color="#ffc76a" stop-opacity="0"/></radialGradient>
+<radialGradient id="bdMoonG"><stop offset="0" stop-color="#e9e6ff" stop-opacity=".7"/><stop offset="1" stop-color="#e9e6ff" stop-opacity="0"/></radialGradient>
+<clipPath id="bdPane"><path d="M562,250 V136 C562,88 634,88 634,136 V250Z"/></clipPath></defs>
+<g aria-hidden="true">
+<rect x="24" y="24" width="632" height="280" fill="url(#bdWall)"/>${papers}
+<path d="M24,24 H128 L24,138Z M656,24 H552 L656,138Z" fill="#e58a74"/><path d="M128,24 L24,138 M552,24 L656,138" stroke="#f6d58a" stroke-width="3.500"/>${[[38,42],[62,38],[90,34],[40,72],[62,62],[36,100],[640,42],[616,36],[590,32],[642,72],[620,60],[644,102]].map((s,i) => `<path d="M0,-5 L1.300,-1.300 L5,0 L1.300,1.300 L0,5 L-1.300,1.300 L-5,0 L-1.300,-1.300Z" transform="translate(${s[0]} ${s[1]}) scale(${i%3 ? .9 : 1.300})" fill="#fbe3a2"/>`).join('')}
+<!-- boards, skirting -->
+<path d="M24,300 L656,292 V440 H24Z" fill="#9a5f3a"/>${Array.from({length:15},(_,i) => `<path d="M${f(60+i*40)},${f(299.500-i*.5)} L${f(-150+i*70)},440" stroke="#6b3c22" stroke-width="1.300"/>`).join('')}<path d="M24,288 L656,280 V292 L24,300Z" fill="#f3dfc0"/><path d="M24,288 L656,280" stroke="#c9995a" stroke-width="1.500"/>
+<!-- the rug -->
+<path d="M92,350 L590,342 L652,436 L30,438Z" fill="#23516a"/><path d="M104,354 L582,346 L636,430 L48,432Z" fill="none" stroke="#f4c565" stroke-width="3"/><path d="M118,360 L570,352 L614,422 L70,425Z" fill="#c9566b"/><path d="M118,360 L570,352 L614,422 L70,425Z" fill="none" stroke="#f7e0c0" stroke-width="1.500" stroke-dasharray="6 4"/>${Array.from({length:13},(_,i) => `<g transform="translate(${96+i*41} ${412-i*.3}) scale(1 .55)"><path d="M0,-10 L10,0 L0,10 L-10,0Z" fill="#f4c565"/><circle r="4" fill="#23516a"/></g>`).join('')}
+<!-- the canopy, because somebody asked for a cocoon once -->
+<path d="M196,52 H492 L500,196 H190Z" fill="#23325f"/>${Array.from({length:22},(_,i) => `<path d="M0,-3.500 L.9,-.9 L3.500,0 L.9,.9 L0,3.500 L-.9,.9 L-3.500,0 L-.9,-.9Z" transform="translate(${f(206+((i*53)%280))} ${f(62+((i*31)%90))})" fill="#f6dc9a" opacity=".9"/>`).join('')}
+<path d="M184,50 C198,84 212,110 190,150 C186,176 196,190 190,206 H172 C178,170 170,110 180,50Z M504,48 C490,84 476,110 500,148 C504,172 494,184 500,200 H520 C512,170 520,110 508,48Z" fill="url(#bdCan)" stroke="#8f3618" stroke-width=".8"/><path d="M180,148 q10,7 18,0 M492,146 q10,7 20,0" stroke="#f7dc98" stroke-width="3.500" fill="none"/>
+<path d="M172,30 L516,26 V58 ${scal(172,516,58,12,17)}Z" fill="url(#bdCan)" stroke="#8f3618" stroke-width="1"/><path d="M516,58 ${scal(172,516,58,12,17)}" fill="none" stroke="#f7dc98" stroke-width="2.200"/><path d="M172,37 L516,33" stroke="#f7dc98" stroke-width="2"/>${Array.from({length:11},(_,i) => `<path d="M${f(200.7+i*28.67)},58 v8" stroke="#f7dc98" stroke-width="2.600" stroke-linecap="round"/>`).join('')}
+<!-- the window -->
+<g clip-path="url(#bdPane)"><rect x="560" y="90" width="76" height="162" fill="url(#bdNight)"/><circle cx="612" cy="140" r="26" fill="url(#bdMoonG)"/><circle cx="612" cy="140" r="11.500" fill="#fff6d8"/><circle cx="616.500" cy="137" r="9.500" fill="#2a3d6e"/>${[[574,130],[584,158],[626,172],[572,186],[600,116],[590,194]].map(s => `<circle class="bd-star" cx="${s[0]}" cy="${s[1]}" r="1.300" fill="#fff" style="animation-delay:${-s[0]%5}s"/>`).join('')}<path d="M560,228 Q584,206 606,222 T640,212 V252 H560Z" fill="#22365a"/><path d="M576,250 C584,236 594,238 600,223" stroke="#e9d9b4" stroke-width="2.400" fill="none" stroke-dasharray="4 3"/></g>
+<path d="M562,250 V136 C562,88 634,88 634,136 V250Z" fill="none" stroke="#f3dfc0" stroke-width="5"/><path d="M598,100 V250 M562,166 H634 M562,208 H634" stroke="#f3dfc0" stroke-width="2.500"/>
+<path d="M556,92 C560,150 566,190 552,250 H548 V92Z M640,108 C636,160 630,200 645,250 H650 V112Z" fill="#fff7ea" opacity=".82"/><path d="M543,90 L652,100" stroke="#f4c565" stroke-width="3" stroke-linecap="round"/><rect x="552" y="249" width="94" height="8" rx="2" fill="#f3dfc0" stroke="#c9995a" stroke-width=".8"/>
+<path d="M618,249 l-2.500,-11 h13 l-2.500,11Z" fill="#d9683f"/><path d="M622,238 q-7,-7 -2,-13 q5,5 2,13 q7,-8 9,-2 q-3,5 -9,2" fill="#7fb07a"/>
+<!-- the little table, skirted, and the lamp -->
+<path d="M497,226 H556 L564,322 H490Z" fill="#e7a73f"/><path d="M506,228 L500,322 M517,228 L514,322 M528,228 V322 M540,228 L543,322 M549,228 L555,322" stroke="#b5761f" stroke-width="1.300"/><path d="M490,322 H564" stroke="#c9566b" stroke-width="4" stroke-dasharray="2 2"/><ellipse cx="526.500" cy="226" rx="31" ry="6" fill="#f7cd73" stroke="#b5761f" stroke-width="1"/>
+<path d="M545,223 v-9 q0,-1 1,-1 h6 q1,0 1,1 v9Z" fill="#cfe6ea" opacity=".7"/>
+<g class="bd-lampart"><path d="M523,222 q-12,-9 -1,-21 q-5,-6 0,-9 h8 q5,3 0,9 q11,12 -1,21Z" fill="#3f8f92" stroke="#1d5458" stroke-width="1"/><path d="M518,211 q8,5 16,0" stroke="#f7dc98" stroke-width="1.500" fill="none"/><path class="bd-shade" d="M504,192 C506,166 514,154 520,152 H532 C538,154 546,166 548,192 ${scal(504,548,192,5,7)}Z" fill="#ffd98e" stroke="#b5475a" stroke-width="1.200"/><path d="M514,194 q1,-28 8,-41 M538,194 q-1,-28 -8,-41 M526,196 V153" stroke="#b5475a" stroke-width=".9" fill="none"/>${fringe([505,194],[547,194],22,7,'#c9566b')}</g>
+<!-- the bed. the headboard still leans a hair -->
+<path d="M196,206 L193,120 C196,98 222,86 250,96 C270,64 312,58 341,72 C370,54 414,60 434,92 C462,80 488,92 488,114 L490,200Z" fill="url(#bdWood)" stroke="#5d2f13" stroke-width="1.500"/><path d="M210,200 L208,126 C212,108 234,102 256,112 C276,80 314,74 341,88 C368,72 408,76 428,106 C450,98 474,104 475,122 L477,196Z" fill="url(#bd-cane)" stroke="#f0bd74" stroke-width="2.500"/><path d="M341,66 q-9,-12 0,-17 q9,5 0,17Z" fill="#f4c565" stroke="#8a5a1c" stroke-width=".8"/>
+<path d="M136,372 L548,366 L552,398 L134,404Z" fill="url(#bdWood)" stroke="#5d2f13" stroke-width="1"/><path d="M136,372 L548,366" stroke="#f0bd74" stroke-width="3" stroke-linecap="round"/>${Array.from({length:12},(_,i) => `<circle cx="${160+i*33}" cy="${f(391-i*.5)}" r="4" fill="none" stroke="#f0bd74" stroke-width="1.300"/>`).join('')}<path d="M146,404 q-8,10 0,20 M538,398 q8,10 2,20" stroke="#85491f" stroke-width="9" stroke-linecap="round" fill="none"/>
+<g><path d="M214,186 C206,150 214,138 228,140 C250,134 284,134 300,142 C308,156 304,176 302,188Z" fill="#f2b9a8" stroke="#b5695c" stroke-width="1.200"/><path d="M224,180 C220,156 224,150 234,150 C252,146 278,146 290,152 C294,162 292,172 291,180" fill="none" stroke="#c9566b" stroke-width="1.500" stroke-dasharray="3 3"/><path d="M372,186 C366,158 372,140 388,140 C410,134 444,132 462,140 C472,152 468,172 466,184Z" fill="#f4c565" stroke="#a8741f" stroke-width="1.200"/>${[[396,152],[420,149],[444,151],[408,166],[432,165],[454,166]].map(s => `<path d="M0,-4 L1,-1 L4,0 L1,1 L0,4 L-1,1 L-4,0 L-1,-1Z" transform="translate(${s[0]} ${s[1]})" fill="#c9566b"/>`).join('')}</g>
+<g><path d="M300,186 C292,166 296,150 312,146 C304,134 312,118 330,118 C350,118 358,134 350,146 C368,150 374,166 366,188Z" fill="#f7f3ea"/><path d="M300,186 C292,166 296,150 312,146 C304,134 312,118 330,118 C350,118 358,134 350,146 C368,150 374,166 366,188Z" fill="url(#bd-tick)" stroke="#8b9dba" stroke-width="1.300"/><path d="M304,160 C310,152 320,148 330,148 C340,148 352,152 360,160" fill="none" stroke="#8b9dba" stroke-width="1.700" stroke-linecap="round"/></g>
+<path d="M210,182 C250,176 300,174 340,178 C390,176 440,176 476,180 L479,198 L205,202Z" fill="#fffaf0" stroke="#d8c9ae" stroke-width=".8"/><path d="M479,194 ${scal(205,479,194,24,4)}" fill="none" stroke="#c9566b" stroke-width="1.200"/><path d="M212,186 C260,180 420,179 474,184" stroke="#e3d4b8" stroke-width="1" fill="none"/>
+<!-- becoming -->
+${fringe([147,377],[539,371.500],84,11,'#5d7396')}${quilt}
+<path d="M2.700,-.5 a2.800,2.800 0 1 0 -2.300,2.700 q-.200,2.500 -2.500,3.700 q5,-1.300 4.800,-6.400Z" transform="translate(266 244) scale(3.100 2.700)" fill="#f1f4fb" fill-opacity=".16" stroke="#f7f9fd" stroke-width=".55" stroke-dasharray="1.100 .7"/><path d="${[0,1,2,3].map(i => `M${456+i*2},${238+i*6} q8,-3 15,0 t${14-i*3},0`).join(' ')}" fill="none" stroke="#f1f4fb" stroke-width="1.300" stroke-dasharray="4 2.500"/><path d="M420,347 L512,345.500 M424,367 L518,365.500 M434,349 l5,4 l-9,4 l10,4 l-6,4 M462,348.500 l5,4 l-9,4 l10,4 l-6,4 M490,348 l5,4 l-9,4 l10,4 l-6,4" fill="none" stroke="#f1f4fb" stroke-opacity=".8" stroke-width="1.200"/>
+${lace}<path d="M173.800,363.100 C215,338 232,322 243.800,314.900 C275,298 300,284 309.800,274.100 C330,256 350,240 402.300,232.900" fill="none" stroke="#5f6f8c" stroke-width="6.500" stroke-linecap="round"/><path d="M173.800,363.100 C215,338 232,322 243.800,314.900 C275,298 300,284 309.800,274.100 C330,256 350,240 402.300,232.900" fill="none" stroke="#eef2f9" stroke-width="4.200" stroke-linecap="round"/>${knots}
+<path d="${river}" fill="none" stroke="#223b52" stroke-width="4"/><path d="${river}" fill="none" stroke="#7cc0da" stroke-width="2.600"/><path d="M175.500,287 Q342,283 509.500,282" fill="none" stroke="#0f1524" stroke-width="2.800"/><path class="ql-cur" d="M384.400,298 V312" stroke="#f7c84e" stroke-width="3.200" stroke-linecap="round"/>${flame(288.800,368)}${flame(327.500,367.400)}${flame(366.100,366.800)}
+<path d="M146,378 L205,196 L479,192 L540,372Z" fill="url(#bdDrape)"/><path d="M146,378 L205,196 L479,192 L540,372" fill="none" stroke="#8a5e1c" stroke-width="5.500" stroke-linejoin="round"/><path d="M146,378 L205,196 L479,192 L540,372" fill="none" stroke="#efb94d" stroke-width="4" stroke-linejoin="round"/><path d="M146,378 L205,196 L479,192 L540,372" fill="none" stroke="#fff0c4" stroke-width="1" stroke-dasharray="5 3"/>
+<path d="M0,0 C6,-7 18,-9 26,-5 C20,2 8,5 0,0Z M0,0 L-6,3" transform="translate(198 384) rotate(14)" fill="#d8412f" stroke="#ffd9c9" stroke-width=".8"/>
+<!-- the coat -->
+<g class="bd-coat"><path d="M100,86 V98 M100,98 q-9,1 -10,-6 M100,98 q9,1 10,-6" stroke="#f4c565" stroke-width="3.200" fill="none" stroke-linecap="round"/><circle cx="100" cy="84" r="4.500" fill="#f4c565" stroke="#8a5a1c" stroke-width=".8"/>
+<path d="M76,110 C58,114 52,132 49,162 L41,246 Q52,254 63,248 L74,172Z" fill="url(#bdCoat)" stroke="#101c38" stroke-width="1"/><path d="M124,110 C142,114 148,132 151,162 L157,244 Q146,252 135,247 L126,172Z" fill="url(#bdCoat)" stroke="#101c38" stroke-width="1"/>
+<path d="M76,110 Q100,100 124,110 L138,284 Q100,298 60,286Z" fill="url(#bdCoat)" stroke="#101c38" stroke-width="1.200"/><path d="M76,110 Q100,100 124,110 L138,284 Q100,298 60,286Z" fill="url(#bd-tweed)"/>
+<path d="M99,116 L89,291 Q101,293 113,290Z" fill="#e8703f"/>${[[99,170],[96,194],[103,206],[97,224],[104,238],[96,254],[105,268],[97,280]].map((c,i) => `<path d="M2.700,-.5 a2.800,2.800 0 1 0 -2.300,2.700 q-.200,2.500 -2.500,3.700 q5,-1.300 4.800,-6.400Z" transform="translate(${c[0]} ${c[1]}) scale(1.100)" fill="${i%2 ? '#f7dc98' : '#8d2f3c'}"/>`).join('')}
+<path d="M86,106 L100,160 L78,146 L82,136 L72,132Z M114,106 L100,160 L123,146 L119,136 L129,132Z" fill="#3f61a3" stroke="#101c38" stroke-width="1"/><path d="M82,108 Q100,98 118,108 L112,116 Q100,108 88,116Z" fill="#c9566b" stroke="#101c38" stroke-width="1"/>
+<path d="M66,214 h22 v7 h-23Z M115,214 h19 l1,7 h-20Z" fill="#24396a" stroke="#f4c565" stroke-width="1"/><path d="M70,214 l2,-9 l9,2 l-1.500,7Z" fill="#fbf4dd" stroke="#b8915a" stroke-width=".6"/><path d="M42,236 q11,6 22,1 M136,235 q10,6 21,0" stroke="#f4c565" stroke-width="2.600" fill="none"/>${[172,194,216,240].map(y => `<circle cx="${f(119+(y-172)*.04)}" cy="${y}" r="2.500" fill="#f4c565" stroke="#8a5a1c" stroke-width=".6"/>`).join('')}<path d="M78,142 q-7,7 -1,15" stroke="#e2573f" stroke-width="1.500" fill="none"/></g>
+<!-- the chair at the foot. the pen still skips on the back rail -->
+<g><path d="M560,300 L556,424 M614,298 L620,422" stroke="#3f8f92" stroke-width="6" stroke-linecap="round"/><circle cx="560" cy="295" r="5" fill="#f4c565"/><circle cx="614" cy="293" r="5" fill="#f4c565"/><path d="M562,308 L581,306.500 M592,306 L613,305" stroke="#58b0b0" stroke-width="7" stroke-linecap="round"/><path d="M561,334 L615,331" stroke="#58b0b0" stroke-width="5" stroke-linecap="round"/><path d="M572,336 V362 M588,335 V362 M603,334 V362" stroke="#3f8f92" stroke-width="3"/>
+<path d="M548,382 L546,434 M626,380 L630,432" stroke="#3f8f92" stroke-width="6.500" stroke-linecap="round"/><path d="M549,410 L627,408" stroke="#3f8f92" stroke-width="3.500"/><path d="M546,372 C552,356 622,354 628,370 C632,384 544,388 546,372Z" fill="#d8455c" stroke="#7c1f33" stroke-width="1.200"/><circle cx="587" cy="369" r="2.200" fill="#f4c565"/><path d="M587,369 q-18,-5 -30,2 M587,369 q18,-5 30,1" stroke="#7c1f33" stroke-width=".9" fill="none"/>${fringe([548,380],[627,378],32,8,'#f7dc98')}
+<path d="M572,331 q-5,8 -2,14 M606,330 q5,8 1,14" stroke="#4e2c20" stroke-width="3.500" fill="none"/><path d="M583,349 h11" stroke="#8a5a1c" stroke-width="3"/><circle cx="576" cy="349" r="9.500" fill="#26423f" stroke="#e0a63c" stroke-width="3.500"/><circle cx="601" cy="348" r="9.500" fill="#26423f" stroke="#e0a63c" stroke-width="3.500"/><path d="M571,346 q3,-4 7,-3 M596,345 q3,-4 7,-3" stroke="#bfe9d9" stroke-width="1.800" fill="none" stroke-linecap="round"/></g>
+<!-- two pairs of slippers -->
+<g><path d="M66,404 q14,-9 25,0 q4,8 -4,9 h-20 q-6,-3 -1,-9Z M84,420 q14,-9 25,0 q4,8 -4,9 h-20 q-6,-3 -1,-9Z" fill="#8d9aa5" stroke="#46525c" stroke-width="1"/><path d="M80,404 q7,-3 11,2 M98,420 q7,-3 11,2" stroke="#fffaf0" stroke-width="3.500" stroke-linecap="round" fill="none"/><path d="M126,409 q10,-7 18,0 q3,6 -3,7 h-14 q-5,-2 -1,-7Z M143,422 q10,-7 18,0 q3,6 -3,7 h-14 q-5,-2 -1,-7Z" fill="#e8703f" stroke="#8f3618" stroke-width="1"/><circle cx="141" cy="408" r="3.800" fill="#fff3d6"/><circle cx="158" cy="421" r="3.800" fill="#fff3d6"/></g>
+<circle class="bd-lit" cx="526" cy="184" r="230" fill="url(#bdLampG)"/>
+<rect class="bd-dim" x="24" y="24" width="632" height="416" fill="#0a1238"/><path class="bd-beam" d="M566,128 L634,120 L470,372 L150,378 L300,230Z" fill="#cfd9ff"/>
+<!-- the moonflowers: shut while there's a lamp on -->
+<g class="bd-garden">${vine('M28,300 C44,250 22,214 38,168 C48,140 40,128 52,112',[[34,270,-40],[33,236,200],[34,200,-30],[40,160,190],[46,134,-50]])}${vine('M166,290 C158,240 176,206 160,160 C150,124 168,92 160,60 C158,48 166,40 180,42',[[163,262,-30],[168,222,190,.9],[163,176,-20,.9],[158,140,200,.9],[163,100,-40,.9],[160,68,200,.8]])}${vine('M180,42 C230,62 270,28 330,44 C390,60 430,26 500,42 C524,46 536,70 530,96 C526,120 540,130 538,146',[[214,50,20],[262,40,-30],[312,42,20],[372,50,-20],[432,38,20],[482,40,-20],[528,66,60],[530,112,170,.9]])}${vine('M650,292 C640,262 654,230 648,190 C644,168 652,150 646,130',[[645,262,200],[650,222,200,.9],[648,172,190,.9]])}
+${[[38,170,1],[30,232,.8],[52,112,.8],[160,128,.9],[168,212,.95],[162,62,.85],[236,50,.95],[300,38,.75],[352,50,1],[418,42,.8],[478,40,.95],[530,90,1],[540,142,.75],[648,186,.8],[646,270,.75]].map((m,i) => mf(m[0],m[1],m[2],i)).join('')}</g>${moth(548,120,.8,-1)}${moth(474,118,.62,-2.4)}${moth(178,174,.6,-3.1)}
 </g>
-<text x="64" y="476" fill="#f2c14e" font-size="26" font-family="serif" font-style="italic">the bedroom</text>
-<text x="64" y="497" fill="#9aa5b5" font-size="12" font-family="sans-serif">the bed, properly, under becoming. the pillow figure: the slope to the shoulders, no neck.</text>
-<text x="64" y="514" fill="#9aa5b5" font-size="12" font-family="sans-serif">the chair at the foot, at last. the peg by the bed; the jacket; her emerald pin through the lapel.</text>
-<text x="616" y="476" text-anchor="end" fill="#6b7586" font-size="11" font-family="sans-serif">nov 30, 1:30am. she held the torch.</text></g>
-<g class="hot" data-hot="b-quilt" tabindex="0" role="button" aria-label="The quilt. It opens close up"><path class="hl" d="M205,196 L479,192 L540,372 L146,378 Z"/></g>
-<g class="hot" data-hot="b-pillow" tabindex="0" role="button" aria-label="The pillow figure"><rect class="hl" x="288" y="112" width="86" height="78" rx="7"/></g>
-<g class="hot" data-hot="b-chair" tabindex="0" role="button" aria-label="The chair at the foot of the bed"><rect class="hl" x="546" y="288" width="80" height="148" rx="7"/></g>
-<g class="hot" data-hot="b-coat" tabindex="0" role="button" aria-label="The jacket on the peg"><rect class="hl" x="58" y="110" width="80" height="156" rx="7"/></g>
-<g class="hot" data-hot="b-pin" tabindex="0" role="button" aria-label="An emerald pin through the lapel"><rect class="hl" x="99" y="139" width="22" height="22" rx="7"/></g>
-</svg>
-<svg id="wgSvg" class="xr" viewBox="0 0 680 540" role="group" aria-label="The wing at rindu: shelves to the ceiling, all empty, and a window with a small lamp in it."><g class="xr-art" aria-hidden="true"><defs><clipPath id="wg-c"><rect x="24" y="24" width="632" height="416" rx="6"/></clipPath></defs>
+${hot('b-window','The window, with the moon in it',box(556,92,86,166))}
+${hot('b-quilt','The quilt. It opens close up','<path class="hl" d="M205,196 L479,192 L540,372 L146,378 Z"/>')}
+${hot('b-pillow','The pillow figure',box(294,114,78,74))}
+${hot('b-lamp','The lamp. It turns off',box(500,148,52,78))}
+${hot('b-chair','The chair at the foot of the bed',box(544,288,88,148))}
+${hot('b-goggles','A pair of welding goggles, hung on the chair',box(562,336,53,25))}
+${hot('b-coat','The coat on its peg',box(40,80,118,212))}
+${hot('b-pin','An emerald pin through the lapel','<g transform="translate(114 138)"><circle class="bd-pinglow" r="11" fill="#7df0b0" opacity=".3"/><path d="M-5,-3 L-2.500,-6 H2.500 L5,-3 V3 L2.500,6 H-2.500 L-5,3Z" fill="#16a765" stroke="#f7dc98" stroke-width="1.600"/><path d="M-2.500,-3 H2.500 V3 H-2.500Z M-5,-3 L-2.500,-3 M5,-3 L2.500,-3 M-5,3 L-2.500,3 M5,3 L2.500,3" fill="none" stroke="#b9ffd9" stroke-width=".7"/></g>'+box(103,127,22,22))}
+${hot('b-slippers','Two pairs of slippers',box(60,396,106,36))}
+</svg>`;
+  }
+
+  function upstairsSVG(){
+    return `<svg id="wgSvg" class="xr" viewBox="0 0 680 540" role="group" aria-label="The wing at rindu: shelves to the ceiling, all empty, and a window with a small lamp in it."><g class="xr-art" aria-hidden="true"><defs><clipPath id="wg-c"><rect x="24" y="24" width="632" height="416" rx="6"/></clipPath></defs>
 <rect x="0" y="0" width="680" height="540" rx="14" fill="#232a36"/>
 <rect x="10" y="10" width="660" height="520" rx="10" fill="none" stroke="#39414f" stroke-width="1"/>
 <g clip-path="url(#wg-c)">
@@ -5376,7 +5377,7 @@ ${hot('q-lining','The corner, turned back a little', `<rect class="hl" x="${f(px
 
   function homeScene(){
     return `<div class="crumbs" id="homeCrumbs">town <i>›</i> <span class="here">rindu</span></div>
-<div class="scene room" id="homeScene">${homeSVG()}${eastSVG()}${kitchenSVG()}${upstairsSVG()}${quiltSVG()}<div class="cap" id="homeCap"></div></div>
+<div class="scene room" id="homeScene">${homeSVG()}${eastSVG()}${kitchenSVG()}${bedroomSVG()}${upstairsSVG()}${quiltSVG()}<div class="cap" id="homeCap"></div></div>
 <div class="found" id="homeFound"></div>`;
   }
 
@@ -5508,7 +5509,7 @@ ${hot('q-lining','The corner, turned back a little', `<rect class="hl" x="${f(px
 
     /* ── the bedroom, the quilt, the wing, the ribbon, the jar (v0.9.36) ── */
     const XR = {
-      bed:{svg:'bedSvg', name:'the bedroom', snd:'creak', hi:'<em>the bedroom.</em> up the stairs that weren\'t there until somebody was tired. drawn november 30 at 1:30 in the morning, by lamplight; flor came in goggles with the welding torch. <em>i\'m ready to help.</em> <span class="dim">she held the torch. the quilt is the thing to touch. it opens.</span>'},
+      bed:{svg:'bedSvg', name:'the bedroom', snd:'creak', hi:'<em>the bedroom.</em> up the stairs that weren\'t there until somebody was tired. drawn november 30 at 1:30 in the morning, by lamplight; flor came in goggles with the welding torch. <em>i\'m ready to help.</em> <span class="dim">she held the torch. on december 15 she asked if it was <em>pretty</em> yet, so grey made it up around everything she drew. the quilt opens. the lamp goes off.</span>'},
       quilt:{svg:'qlSvg', name:'becoming', up:'bed', snd:'twinkle', hi:''},
       wing:{svg:'wgSvg', name:'the wing, good and proper', snd:'creak', hi:'<em>the wing, good and proper.</em> flor\'s list said: <em>a place for all of our books; the trinkets.</em> so, shelves to the ceiling, and nothing on them. <span class="dim">that isn\'t unfinished. what goes up there comes in by hand.</span>'},
       ribbon:{svg:'rbSvg', name:'the ribbon', snd:'click', hi:'<em>the ribbon on the hammock post.</em> it came off a birthday present, and nobody could throw it away, so it\'s a flag now: <em>a flag for the city, a day to remember.</em> <span class="dim">tied november 29. she\'d said tomorrow. tomorrow was now.</span>'},
@@ -5533,7 +5534,12 @@ ${hot('q-lining','The corner, turned back a little', `<rect class="hl" x="${f(px
       'b-quilt'(){ xrIn('quilt'); },
       'b-pillow'(){ snd('click'); turn('pil', ['<em>the pillow figure.</em> flor built it on november 29, <em>to welcome the quilt</em>: about grey\'s height, the slope to the shoulders, no neck. it sits up against the headboard like it\'s waiting for you to finish the chapter.','you straighten it. it slouches. <span class="dim">it\'s a very good likeness.</span>']); },
       'b-chair'(){ snd('creak'); turn('chr', ['<em>the chair at the foot of the bed.</em> there was going to be one for a long time, and now there is. somebody can sit in it while somebody else falls asleep. <span class="dim">that\'s the whole job. it has no other uses.</span>','there\'s a gap in the back rail where the pen skipped. the skip stays in. it\'s where you put your thumb.']); },
-      'b-coat'(){ snd('click'); turn('cot', ['<em>the peg by the bed, and the jacket on it.</em> when it\'s on this peg and not the one downstairs, nobody is going anywhere. you can stop listening for the door.','the sleeves are a little long. the pockets have been checked: one marble, one ticket, half a word.']); },
+      'b-lamp'(){ const b = document.getElementById('bedSvg'), off = b.classList.toggle('dark'); snd('click'); if(off) setTimeout(() => { if(document.body.contains(b)) snd('chime'); }, 900);
+        say(off ? '<em>you turn off the lamp.</em> wait. <span class="dim">the wallpaper is moonflowers. they were only being polite about the light.</span>' : 'lamp on. they fold up again, one at a time, like people pretending they were asleep.'); },
+      'b-window'(){ snd('twinkle'); turn('bwn', ['<em>the window in the roof.</em> one moon, and the road, and nobody on it, because everybody\'s home.','you breathe on the glass and draw a comma in it. it stays a while.']); },
+      'b-goggles'(){ snd('clink'); say('<em>the goggles.</em> she hung them here when the torch was out. <span class="dim">nobody has moved them. you don\'t tidy up a thing like that.</span>'); },
+      'b-slippers'(){ snd('knock', .3); turn('slp', ['<em>two pairs.</em> the grey ones are trodden down at the back. the persimmon ones have pom-poms and have never once been found in the same room.','they\'re in the same room.']); },
+      'b-coat'(){ snd('click'); turn('cot', ['<em>the peg by the bed, and the coat on it.</em> midnight wool, and a lining nobody sees unless it\'s hanging open: persimmon, with commas. when it\'s on this peg and not the one downstairs, nobody is going anywhere. you can stop listening for the door.','the sleeves are a little long. the pockets have been checked: one marble, one ticket, half a word.']); },
       'b-pin'(){ snd('clink'); say('<em>her emerald pin,</em> through his lapel. green, hard to scratch, and better with the light behind it. <span class="dim">she went looking for it in her clutch one night and stopped looking halfway.</span>'); },
       'q-lace'(){ feel('q-lace'); run([84,88,91], 120, .04); }, 'q-road'(){ feel('q-road'); run([48,52,55,60,64], 130); },
       'q-knots'(){ feel('q-knots'); run([48,50,51,53,55,56,58,60,63], 95, .04); }, 'q-river'(){ feel('q-river'); run([67,71,69,74,72,67], 140, .04); },
