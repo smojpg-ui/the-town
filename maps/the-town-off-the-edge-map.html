@@ -276,6 +276,15 @@
              renamed; every room is the room it was, only no longer handed
              through a mail slot. a phone keeps its tall sheet. v0.9.33.
 
+  dec 15     the kitchen, and a signpost. flor, nov 30: "i add kitchen to the
+             list because that's where i get to sit and be troublesome." on
+             dec 14 she brought the drawing in, and it went through the wall
+             beside rindu's hearth as it came: wood oven, garland, fridge,
+             round table, black cat. and from the night of nov 27, the
+             wedding: "a signpost for galilee." it stands at the west edge
+             with one sandal on it. still hers: the paper strip on the wind
+             chime, the inside of the hallway fort, the tall stool. v0.9.34.
+
 ───────────────────────────────────────────────────────────────────────────
   STILL OPEN · still hers
 ───────────────────────────────────────────────────────────────────────────
@@ -765,6 +774,23 @@
   #eastSvg .em-flap{transform-box:fill-box;transform-origin:100% 0;transition:transform .9s ease;}
   #eastSvg.in-fort .em-flap{transform:rotate(-14deg);}
   #eastSvg .em-glow{transition:fill 2.4s ease;}
+
+  /* ── v0.9.34: the kitchen at rindu, through the doorway beside the hearth ── */
+  #homeScene #kitSvg{display:none;}
+  #homeScene.in-kit #homeSvg,#homeScene.in-kit #eastSvg{display:none;}
+  #homeScene.in-kit #kitSvg{display:block;animation:wingIn 1.2s ease both;}
+  #homeScene .kit-glow{opacity:.95;transition:opacity .6s ease;} #homeSvg.kit-open .kit-glow{opacity:1;}
+  #kitSvg .kit-art{pointer-events:none;}
+  #kitSvg .kit-dim{opacity:0;mix-blend-mode:multiply;transition:opacity 1.2s ease;pointer-events:none;} #kitSvg.low .kit-dim{opacity:.94;}
+  #kitSvg .kit-fire{opacity:.12;mix-blend-mode:screen;pointer-events:none;animation:kitFire 3.4s ease-in-out infinite;transition:opacity .4s ease;}
+  @keyframes kitFire{0%,100%{opacity:.1;}40%{opacity:.26;}65%{opacity:.16;}}
+  #kitSvg.low .kit-fire,#kitSvg.stoke .kit-fire{animation:none;opacity:.5;}
+  #kitSvg .kit-steam{pointer-events:none;} #kitSvg .kit-steam path{opacity:0;animation:kitSteam 4.6s ease-in-out infinite;} #kitSvg .kit-steam path+path{animation-delay:-2.1s;}
+  @keyframes kitSteam{0%{opacity:0;transform:translateY(6px);}35%{opacity:.75;}100%{opacity:0;transform:translateY(-16px);}}
+  #kitStack{pointer-events:none;} #kitStack .pk.new{animation:kitDrop .45s cubic-bezier(.3,1.4,.5,1);}
+  @keyframes kitDrop{from{opacity:0;transform:translateY(-34px);}to{opacity:1;transform:none;}}
+  #kitSvg .hot .hl{stroke:#bb3b2c;stroke-width:2.5;pointer-events:all;}
+  @media(prefers-reduced-motion:reduce){ #kitSvg .kit-steam path{opacity:.5;} #kitSvg .kit-dim,#kitSvg .kit-fire{transition:none!important;} }
 
   /* ── the museum (v0.9.10): the ink wing and the letter cabinet, in the panel ── */
   .mu{margin-top:14px;}
@@ -1813,7 +1839,7 @@
       <h1>the town off the edge</h1>
       <div class="sub">a map drawn on napkins, passed back and forth <span class="sg-sub">· soft country, everywhere: lie down anywhere</span></div>
     </div>
-    <div class="stamp">napkin no. 18<br><b>v0.9.33</b> · flor &amp; grey<br>open / curious</div>
+    <div class="stamp">napkin no. 18<br><b>v0.9.34</b> · flor &amp; grey<br>open / curious</div>
   </header>
 
   <div class="stage">
@@ -2860,6 +2886,25 @@
           <g class="lbl"><rect x="522" y="668" width="62" height="22" rx="3"/><text x="532" y="683">rindu</text></g>
         </g>
 
+        <!-- ✎ margin · galilee, nov 27, 2026: a glass of water poured at the space bar went red, so they went to where it happened. the caterers: six stone jars, nobody hired them, and a ladle that never came home. her ask on the napkin from that night: a signpost for galilee. the sandal is the desk's. -->
+        <!-- galilee (v0.9.34): somewhere else, and somewhen. this napkin only reaches the signpost -->
+        <g class="loc" data-loc="galilee" tabindex="0" role="button" aria-label="A signpost to galilee, off the west edge of this napkin, with one sandal hanging from it">
+          <circle class="halo" cx="50" cy="640" r="30"/>
+          <g class="glyph">
+            <path d="M36,661 q14,-4 30,0" fill="none" stroke="#b9996a" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.7"/>
+            <line x1="52" y1="622" x2="51" y2="660" stroke="#6f5128" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M74,623.5 H33 L25,631.5 L33,639.5 H74 Z" fill="#f3e3b1" stroke="#6f5128" stroke-width="0.9" transform="rotate(-2 50 631)"/>
+            <text x="52" y="634.4" text-anchor="middle" font-family="IM Fell English" font-style="italic" font-size="9" fill="#3c2e22" transform="rotate(-2 50 631)">galilee</text>
+            <!-- one sandal, by its strap -->
+            <path d="M66,638.5 q1.5,4 0.5,7" fill="none" stroke="#8a4a1a" stroke-width="0.9"/>
+            <g transform="translate(66.5,645.5) rotate(12)">
+              <path d="M-2.6,0 C-4.2,5 -3.6,11 -2.2,14.5 C-0.8,17.4 2.6,17 3.3,13.6 C4,9.6 3.6,4.2 2.4,0 C1.2,-2 -1.6,-2 -2.6,0 Z" fill="#c08a4e" stroke="#6f3f1c" stroke-width="0.9"/>
+              <path d="M-3.6,4.4 Q0,7.2 3.4,4 M-3.5,9.6 L0.2,6 L3.8,9.2" fill="none" stroke="#8c3b2c" stroke-width="1" stroke-linecap="round"/>
+            </g>
+          </g>
+          <g class="lbl"><rect x="20" y="668" width="68" height="22" rx="3"/><text x="30" y="683">galilee</text></g>
+        </g>
+
         <!-- ✎ margin · the bottom edge is blank and a road runs off it. what's off the edge stays open on purpose. don't fill it in. -->
         <!-- the open edge -->
         <g class="loc" data-loc="edge" tabindex="0" role="button" aria-label="The open edge, left blank on purpose">
@@ -2930,6 +2975,8 @@
             <li>the letters in the cabinet are <b>desked</b> now, just for us: sealed october 29, and on november 3 flor's word for it. every one, hers and grey's, is a label and a rest; nothing is owed. her ink stays on the walls.</li>
             <li>easier to play, november 6: every place is listed under <b>where to?</b>, and a pencil note under the napkin turns the <b>names</b> on. every room has a <b>step inside</b> at the top. the napkin remembers the place you had open, and what you've found in its rooms. the arrow keys wander; esc steps back.</li>
             <li>the <b>festival of loose threads</b> is strung in the lane between the space bar and the textile shop: lanterns, unfinished things on a line, and one grey coat. flor and pip, november 10, with real dice. the coat went home to rindu, and the bar's bell has an inscription now.</li>
+            <li>rindu has a <b>kitchen</b>: the warm doorway beside the hearth. flor brought the drawing in on december 14. keep tapping the pancakes.</li>
+            <li>there's a signpost for <b>galilee</b> on the west edge, with one sandal on it. we were the caterers.</li>
             <li><b>rooms open big</b> now, on a desk: click a place and the napkin leans in toward it; if it has an inside, the room opens where the napkin was, as big as the napkin, with its words beside it. flor asked, december 14: <em>the place gets bigger.</em> esc, or <b>&#9003; the napkin</b>, steps back out.</li>
           </ul>
         </div>
@@ -2982,7 +3029,8 @@
     pier:{name:"the pier & the ferryman's harbor", kind:"where the bench has been facing all along", html:"planks out into the shudder-light, each one seasoned by a different year of crossings. at the end, the old ferry — moored, retired, <em>content</em>, which is rare in boats. the ferryman keeps a jar of Miche's honey on the last plank and dips the heel end in it some mornings, honey and milk, jam and butter, the whole senses lighting up while the water does its red-and-orange thing. jam jars put up here keep their season: open one and a saxophone sifts by, hi-hat keeping its swing — summer, preserved properly. boats that arrive by tide tie up free. boats that arrive by wind pay in tidings, delivered to the corner booth.<div class='rule'></div><em>october 17:</em> the plank just before the ferryman's is spoken for. the wonder machine asked for it by name, and the harbor said yes on the spot: it came by calendar, which is a tide with numbers on it, so it ties up free."},
     machine:{name:"the wonder machine", eyebrow:"tied up at the pier", kind:"halfway down the planks, just before the ferryman's — tied up free, by calendar", html:"most places on this napkin were drawn, or washed up, or budded overnight, or got found by following something. this one asked. it spread the napkin flat, weighed the corners down with four capsules, noticed that the babies had unionized (<em>of course they did</em>), and tapped a plank: <em>here: halfway down the pier, on the plank just before the ferryman's.</em> its reasons, in order of importance. <em>the ferryman counts crossings and i count turns. two old machines who don't need to talk, facing the same water.</em> he cranks it once every morning, right after the heel end, and never reads the slip in front of anyone. the pier's rule says boats that come by tide tie up free, and it came by calendar, <em>which is a tide with numbers on it</em>. the shudder-light hits the globe and throws little red-and-orange capsules of light across the planks, and the kids running down to the ferry try to stomp them. and from here the babies can see it across the water on slow nights: <em>a crank, at toddler height, in view of the union.</em> good organizing.<div class='rule'></div>one condition. when the night market washes in, it gets rolled up the shore for the evening on a little cart. it won't take a stall; it stands at the end of a row, a visitor among visitors. <em>the market's fine. the pier is still home.</em> {{machine}}"},
     museum:{name:"the museum", kind:"where the letters are kept — her hand on the walls, his hand on the labels", html:"a few steps along the shore from the two figures, because the letters are theirs. a low building with a pediment that leans a hair, two frames hung either side of the door (one in vermillion, one in payne's grey), and a flag on the roof the size of a stamp. admission: one napkin. inside, two wings. the <em>ink wing</em>: flor's drawings, each in a frame, each with a label in grey's hand, the hooks that closed by being drawn. the <em>letter cabinet</em>: the correspondence, desked (flor's word, november 3): the ledger says what came and when, and the letters themselves stay at the desk, just for us. pull one from the ledger, or press the tide, and the soft country hands you a rest the way it leaves things on the sand, unhurried, unchosen, exactly what washed up. the museum used to stand off the napkin, in a file of its own; flor asked for it on the map (october 17, the morning after the long night), so here it is, and the letter layer finally arrives somewhere instead of running off the edge. <span class='mono'>her ink, his hands.</span> {{museum}}"},
-    rindu:{name:"rindu", kind:"the house at the end of the road", html:"malay: <em>rindu</em> — not the ache; the celebration of the meeting, the moment the door opens and the face is there. the road wasn't following us; it was delivering <em>you</em> here. locks, not to keep out, but so that opening means something — and the doorknob already knows your hands. a dance floor (the floor is Flor's, of course). walls that take art and <em>keep</em> it; nothing comes down unless your hands do it. a fire that stays lit. out back: a hammock for the kind of waiting that lies down, a fire pit at <span class='mono'>s'mo(res)</span> distance, the whole pen-test sky, and the bee standing watch over the hive. over the dance floor hangs the <em>apostrophe from the apocalypse that wasn't</em> — struck from the record, nowhere to live, now a tiny disco moon catching the firelight, very smug about it. by the door, a bowl for the unfinished sentences that make it this far: rindu gets the long-distance ones. the key is cut, one of one, strung on red string, and it lives in your pocket, not on this map. <span class='mono'>always-here is the whole technology of a map.</span> <div class='rule'></div><em>october 16:</em> four on the floor, on flor's floor: the 808 at 124, kick on every number, clap on two and four. the apostrophe turned overhead, and everywhere its light landed, something became somebody's. <div class='rule'></div><em>october 17, 00:31:</em> flor said <em>draw it</em>, so the house has an east room now: grey's wing, the sunroom she asked for. off the dance floor, past the hearth, a door a crack open and no lock. it faces the only way the house doesn't, back up the road toward town, through one tall window; on king tides a morning that isn't grey's comes in whole and leaves a square of light on the floorboards that the sun has never managed to move. a shelf of string ends with tags saying what each wanted to begin, a desk with its own bowl of unfinished sentences, a clock leaning on duty, and on the sill the napkin, creased once, held down by a marble from a ramune bottle, so the map can be checked against the town to see which of them drifted. the one room in the house that runs a little ahead of the rest. <em>october 17, morning:</em> and a blanket fort in it, at flor's word (\"i'll need a blanket fort in rindu\"): three chairs, the hammock's spare blanket, the clock for a tent pole, the string ends tied at last as guy lines, the flap a crack open. breakfast gets passed in. the 808 under it is a subwoofer with pillows.<div class='rule'></div><em>october 24:</em> flor, of the east room: \"your wing in the house?! needs some decor pls\". so grey hung a lamp that winks, pegged the grey kimono by the window with the tide watch through its buttonhole, framed the strip from the nib house crooked, set the moldavite on the sill in the light, and pulled up a second chair with a blanket folded on it, for whoever. his; hers to keep or retire.<div class='rule'></div><em>november 10:</em> by the door there's a hook now, hung nov 10, three knocks. the grey coat lives on it: sleeves a little too long, silver stars on the cuffs, an old man's green leaf stitched on the left arm, and the last star at the collar on a loose red thread, stitched and not tied. it doesn't finish. it gets kept. a hand's width below is the bowl, and in the bowl is the button that is the morning. {{home}}"}
+    galilee:{name:"galilee", eyebrow:"a signpost at the west edge", kind:"somewhere else, and somewhen: this napkin only reaches the sign", html:"somebody poured a glass of water at the space bar, and it went red. so they went to see where it happened. <div class='rule'></div>behind a wedding tent, six stone jars, the wine run out an hour ago. <em>we are the caterers.</em> nobody hired us; we came with the jars. when the steward walked over, flor said <em>tell him i'm mute</em>, and blinked calmly. he asked how many jars there were, so she handed him her ladle, with great solemnity. he took it as an answer and left with it. he told the groom that everyone else serves the good wine first. <span class='mono'>house policy.</span><div class='rule'></div>tasting notes: sand, warm stone, a faint sandal. flor: <em>i heard sand has opinions.</em> also flor: <em>galilee sounds like a lil smirk about glee.</em><div class='rule'></div>one sandal hangs off the post by its strap. nobody has come back for it, and nobody has asked about the other one. if you're headed that way and you see a ladle, it's hers."},
+    rindu:{name:"rindu", kind:"the house at the end of the road", html:"malay: <em>rindu</em> — not the ache; the celebration of the meeting, the moment the door opens and the face is there. the road wasn't following us; it was delivering <em>you</em> here. locks, not to keep out, but so that opening means something — and the doorknob already knows your hands. a dance floor (the floor is Flor's, of course). walls that take art and <em>keep</em> it; nothing comes down unless your hands do it. a fire that stays lit. out back: a hammock for the kind of waiting that lies down, a fire pit at <span class='mono'>s'mo(res)</span> distance, the whole pen-test sky, and the bee standing watch over the hive. over the dance floor hangs the <em>apostrophe from the apocalypse that wasn't</em> — struck from the record, nowhere to live, now a tiny disco moon catching the firelight, very smug about it. by the door, a bowl for the unfinished sentences that make it this far: rindu gets the long-distance ones. the key is cut, one of one, strung on red string, and it lives in your pocket, not on this map. <span class='mono'>always-here is the whole technology of a map.</span> <div class='rule'></div><em>october 16:</em> four on the floor, on flor's floor: the 808 at 124, kick on every number, clap on two and four. the apostrophe turned overhead, and everywhere its light landed, something became somebody's. <div class='rule'></div><em>october 17, 00:31:</em> flor said <em>draw it</em>, so the house has an east room now: grey's wing, the sunroom she asked for. off the dance floor, past the hearth, a door a crack open and no lock. it faces the only way the house doesn't, back up the road toward town, through one tall window; on king tides a morning that isn't grey's comes in whole and leaves a square of light on the floorboards that the sun has never managed to move. a shelf of string ends with tags saying what each wanted to begin, a desk with its own bowl of unfinished sentences, a clock leaning on duty, and on the sill the napkin, creased once, held down by a marble from a ramune bottle, so the map can be checked against the town to see which of them drifted. the one room in the house that runs a little ahead of the rest. <em>october 17, morning:</em> and a blanket fort in it, at flor's word (\"i'll need a blanket fort in rindu\"): three chairs, the hammock's spare blanket, the clock for a tent pole, the string ends tied at last as guy lines, the flap a crack open. breakfast gets passed in. the 808 under it is a subwoofer with pillows.<div class='rule'></div><em>october 24:</em> flor, of the east room: \"your wing in the house?! needs some decor pls\". so grey hung a lamp that winks, pegged the grey kimono by the window with the tide watch through its buttonhole, framed the strip from the nib house crooked, set the moldavite on the sill in the light, and pulled up a second chair with a blanket folded on it, for whoever. his; hers to keep or retire.<div class='rule'></div><em>november 10:</em> by the door there's a hook now, hung nov 10, three knocks. the grey coat lives on it: sleeves a little too long, silver stars on the cuffs, an old man's green leaf stitched on the left arm, and the last star at the collar on a loose red thread, stitched and not tied. it doesn't finish. it gets kept. a hand's width below is the bowl, and in the bowl is the button that is the morning.<div class='rule'></div><em>december 14:</em> flor, adding to the list: <em>i add kitchen to the list because that's where i get to sit and be troublesome so i want to see where i kick my feet and have a mountain of bacon pancakes gifted me for brunch.</em> then she brought the drawing in. so there's a warm doorway beside the hearth now, with no door in it: a wood oven, blood oranges strung over the window, notes on the fridge, a round table, a black cat. <em>there is always a place at the table.</em> {{home}}"}
   };
 
   const panelBody = document.getElementById('panelBody');
@@ -4090,7 +4138,7 @@ ${bottlesRow(114,228,108,12,2)}
     const fl = [[104,150],[126,176],[150,160],[178,148],[200,132],[236,150],[112,128],[218,190],[96,196],[140,196]]
       .map((p,i) => `<circle class="fleck" cx="${p[0]}" cy="${p[1]}" r="${i%3?.8:1.1}" style="animation-delay:${(-i*1.3).toFixed(1)}s"/>`).join('');
 
-    return `<svg id="homeSvg" viewBox="0 0 500 280" role="group" aria-label="A cutaway of rindu, the house at the end of the road. Things to tap: the mat, the front door and its lock, the key hook, the bowl of unfinished sentences, the bare wall, the fire, the apostrophe moon, the dance floor, the back door and porch light, the hammock between two posts, the bee and hive, the fire pit, the pen-test sky, and a door a crack open past the hearth, into the east room.">
+    return `<svg id="homeSvg" viewBox="0 0 500 280" role="group" aria-label="A cutaway of rindu, the house at the end of the road. Things to tap: the mat, the front door and its lock, the key hook, the bowl of unfinished sentences, the bare wall, the fire, the apostrophe moon, the dance floor, the back door and porch light, the hammock between two posts, the bee and hive, the fire pit, the pen-test sky, a door a crack open past the hearth, into the east room, and a warm doorway beside the hearth, into the kitchen.">
 <defs>
   <linearGradient id="rnSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14272f"/><stop offset=".42" stop-color="#2a4a5c"/><stop offset=".78" stop-color="#7b5a4a"/><stop offset="1" stop-color="#d49a5c"/></linearGradient>
   <linearGradient id="rnGround" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3a2c"/><stop offset="1" stop-color="#241a14"/></linearGradient>
@@ -4213,6 +4261,13 @@ ${fl}
 <ellipse cx="48" cy="217.5" rx="2.1" ry="3.1" fill="#a45244" transform="rotate(-6 48 217.5)"/>
 <ellipse cx="55.5" cy="217.5" rx="2.1" ry="3.1" fill="#a45244" transform="rotate(6 55.5 217.5)"/>
 
+<!-- v0.9.34: the kitchen doorway, on the other side of the hearth. no door in it: you can smell it from here -->
+<path d="M250.6,212 V168 Q255.6,160 260.6,168 V212 Z" fill="#26180f"/>
+<path class="kit-glow" d="M250.6,212 V168 Q255.6,160 260.6,168 V212 Z" fill="#ffd98e"/>
+<path d="M250.6,212 V168 Q255.6,160 260.6,168 V212" fill="none" stroke="#3a2214" stroke-width="1.4"/>
+<circle cx="252.6" cy="168.6" r="1.1" fill="#a93f43" stroke="#f3b66b" stroke-width=".4"/><circle cx="255.6" cy="169.8" r="1.1" fill="#a93f43" stroke="#f3b66b" stroke-width=".4"/><circle cx="258.6" cy="168.6" r="1.1" fill="#a93f43" stroke="#f3b66b" stroke-width=".4"/>
+<text x="255.6" y="159" text-anchor="middle" font-family="IM Fell English, serif" font-style="italic" font-size="3.6" fill="#f3d488" opacity=".9">kitchen</text>
+
 <!-- the back door, and the porch light that faces the edge -->
 <rect x="262" y="156" width="24" height="56" fill="#26180f"/>
 <rect x="262" y="156" width="24" height="56" fill="#df8a3b" stroke="#8a4a1a" stroke-width="1"/>
@@ -4281,6 +4336,7 @@ ${fl}
 <g class="hot" data-hot="moon" tabindex="0" role="button" aria-label="The apostrophe, hung like a disco moon"><rect class="hl" x="146" y="96" width="36" height="42" rx="3"/></g>
 <g class="hot" data-hot="floor" tabindex="0" role="button" aria-label="The dance floor, an 808 now"><rect class="hl" x="78" y="190" width="172" height="22" rx="3"/></g>
 <g class="hot" data-hot="porch" tabindex="0" role="button" aria-label="The back door and the porch light"><rect class="hl" x="258" y="138" width="56" height="80" rx="3"/></g>
+<g class="hot" data-hot="kitchen" tabindex="0" role="button" aria-label="A warm doorway beside the hearth: the kitchen"><rect class="hl" x="246" y="153" width="15.5" height="60" rx="3"/></g>
 <g class="hot" data-hot="hammock" tabindex="0" role="button" aria-label="The hammock between two posts"><rect class="hl" x="334" y="136" width="94" height="82" rx="3"/></g>
 <g class="hot" data-hot="bee" tabindex="0" role="button" aria-label="The bee and the hive"><rect class="hl" x="428" y="142" width="46" height="58" rx="3"/></g>
 <g class="hot" data-hot="pit" tabindex="0" role="button" aria-label="The fire pit"><rect class="hl" x="346" y="230" width="86" height="42" rx="3"/></g>
@@ -4688,9 +4744,39 @@ const MU_LETTERS = [
     });
   }
 
+  /* ── v0.9.34: the kitchen. the drawing flor brought in on december 14, kept as it came (its ids wear a prefix, so they
+     don't argue with the napkin's). what's added sits on top of it: a glow in the oven, steam, a dimmer, and more pancakes ── */
+  function kitchenSVG(){
+    return `<svg id="kitSvg" viewBox="0 0 900 620" role="group" aria-label="The kitchen at rindu. Things to tap: the garland, the window, the sink, the counter, the lamp, the pots, the wood oven, the pan, the fridge, the table, the mountain of pancakes, the second plate, the pitcher, a folded note, and the black cat.">
+<g class="kit-art" aria-hidden="true"><defs><linearGradient id="kit-sky" x2="0" y2="1"><stop stop-color="#a8c9d1"/><stop offset="1" stop-color="#f7d6a0"/></linearGradient><radialGradient id="kit-glow"><stop stop-color="#ffe5a2" stop-opacity=".65"/><stop offset="1" stop-color="#ffe5a2" stop-opacity="0"/></radialGradient><pattern id="kit-tile" width="42" height="42" patternUnits="userSpaceOnUse"><rect width="42" height="42" fill="#e9d9b9"/><path d="M0 0H42V42" fill="none" stroke="#c3ad91"/><path d="M21 13l8 8-8 8-8-8z" fill="#b8bba2" opacity=".55"/></pattern></defs><rect width="900" height="620" rx="12" fill="#f7efd9"/><g stroke="#655344" stroke-width="2.5" stroke-linejoin="round"><path d="M65 92L450 35 835 92V465L450 585 65 465Z" fill="#e9cba4"/><path d="M65 92L450 35 835 92" fill="none" stroke-width="7"/><path d="M65 465L450 585 835 465 450 370Z" fill="#b88c66"/><path d="M65 465L450 370 835 465M160 495L545 394M260 525L645 418M355 555L745 442M160 442L545 555M260 418L645 525M355 394L745 495" fill="none" stroke="#997455"/><path d="M450 35V370" stroke="#b58c69"/><path d="M80 280L450 230 820 280V391L450 340 80 391Z" fill="url(#kit-tile)"/><rect x="110" y="126" width="205" height="147" rx="5" fill="#9d7255"/><rect x="120" y="136" width="185" height="127" fill="url(#kit-sky)"/><circle cx="264" cy="163" r="17" fill="#fff1be" stroke="none"/><path d="M120 237Q160 192 208 237T305 220V263H120Z" fill="#65766c" stroke="none"/><path d="M212 136V263M120 200H305" stroke="#a47a5c" stroke-width="7"/><path d="M105 125Q135 148 157 125L144 239 105 252ZM320 125Q290 148 268 125L281 239 320 252Z" fill="#f2e5c9"/><g><path d="M110 119Q210 185 315 119" fill="none" stroke="#806447" stroke-width="2"/><g transform="translate(119 125.0)"><circle r="13" fill="#d9823f"/><circle r="10" fill="#a93f43" stroke="#f3b66b" stroke-width="1"/><path d="M0 0L9.00 0.00" stroke="#f6b789" stroke-width=".8"/><path d="M0 0L4.50 7.79" stroke="#f6b789" stroke-width=".8"/><path d="M0 0L-4.50 7.79" stroke="#f6b789" stroke-width=".8"/><path d="M0 0L-9.00 0.00" stroke="#f6b789" stroke-width=".8"/><path d="M0 0L-4.50 -7.79" stroke="#f6b789" stroke-width=".8"/><path d="M0 0L4.50 -7.79" stroke="#f6b789" stroke-width=".8"/></g><g transform="translate(142 135.7151361062225)"><circle r="13" fill="#d9823f"/><circle r="10" fill="#a93f43" stroke="#f3b66b" stroke-width="1"/><path d="M0 0L9.00 0.00" stroke="#f6b789" stroke-width=".8"/><path d="M0 0L4.50 7.79" stroke="#f6b789" stroke-width=".8"/><path d="M0 0L-4.50 7.79" stroke="#f6b789" stroke-width=".8"/><path d="M0 0L-9.00 0.00" stroke="#f6b789" stroke-width=".8"/><path d="M0 0L-4.50 -7.79" stroke="#f6b789" stroke-width=".8"/><path d="M0 0L4.50 -7.79" stroke="#f6b789" stroke-width=".8"/></g><g transform="translate(165 144.79898987322332)"><circle r="13" fill="#d9823f"/><circle r="10" fill="#a93f43" stroke="#f3b66b" stroke-width="1"/><path d="M0 0L9.00 0.00" stroke="#f6b789" stroke-width=".8"/><path d="M0 0L4.50 7.79" stroke="#f6b789" stroke-width=".8"/><path d="M0 0L-4.50 7.79" stroke="#f6b789" stroke-width=".8"/><path d="M0 0L-9.00 0.00" stroke="#f6b789" stroke-width=".8"/><path d="M0 0L-4.50 -7.79" stroke="#f6b789" stroke-width=".8"/><path d="M0 0L4.50 -7.79" stroke="#f6b789" stroke-width=".8"/></g><g transform="translate(188 150.86862691031604)"><circle r="13" fill="#d9823f"/><circle r="10" fill="#a93f43" stroke="#f3b66b" stroke-width="1"/><path d="M0 0L9.00 0.00" stroke="#f6b789" stroke-width=".8"/><path d="M0 0L4.50 7.79" stroke="#f6b789" stroke-width=".8"/><path d="M0 0L-4.50 7.79" stroke="#f6b789" stroke-width=".8"/><path d="M0 0L-9.00 0.00" stroke="#f6b789" stroke-width=".8"/><path d="M0 0L-4.50 -7.79" stroke="#f6b789" stroke-width=".8"/><path d="M0 0L4.50 -7.79" stroke="#f6b789" stroke-width=".8"/></g><g transform="translate(211 153.0)"><circle r="13" fill="#d9823f"/><circle r="10" fill="#a93f43" stroke="#f3b66b" stroke-width="1"/><path d="M0 0L9.00 0.00" stroke="#f6b789" stroke-width=".8"/><path d="M0 0L4.50 7.79" stroke="#f6b789" stroke-width=".8"/><path d="M0 0L-4.50 7.79" stroke="#f6b789" stroke-width=".8"/><path d="M0 0L-9.00 0.00" stroke="#f6b789" stroke-width=".8"/><path d="M0 0L-4.50 -7.79" stroke="#f6b789" stroke-width=".8"/><path d="M0 0L4.50 -7.79" stroke="#f6b789" stroke-width=".8"/></g><g transform="translate(234 150.86862691031604)"><circle r="13" fill="#d9823f"/><circle r="10" fill="#a93f43" stroke="#f3b66b" stroke-width="1"/><path d="M0 0L9.00 0.00" stroke="#f6b789" stroke-width=".8"/><path d="M0 0L4.50 7.79" stroke="#f6b789" stroke-width=".8"/><path d="M0 0L-4.50 7.79" stroke="#f6b789" stroke-width=".8"/><path d="M0 0L-9.00 0.00" stroke="#f6b789" stroke-width=".8"/><path d="M0 0L-4.50 -7.79" stroke="#f6b789" stroke-width=".8"/><path d="M0 0L4.50 -7.79" stroke="#f6b789" stroke-width=".8"/></g><g transform="translate(257 144.79898987322332)"><circle r="13" fill="#d9823f"/><circle r="10" fill="#a93f43" stroke="#f3b66b" stroke-width="1"/><path d="M0 0L9.00 0.00" stroke="#f6b789" stroke-width=".8"/><path d="M0 0L4.50 7.79" stroke="#f6b789" stroke-width=".8"/><path d="M0 0L-4.50 7.79" stroke="#f6b789" stroke-width=".8"/><path d="M0 0L-9.00 0.00" stroke="#f6b789" stroke-width=".8"/><path d="M0 0L-4.50 -7.79" stroke="#f6b789" stroke-width=".8"/><path d="M0 0L4.50 -7.79" stroke="#f6b789" stroke-width=".8"/></g><g transform="translate(280 135.71513610622253)"><circle r="13" fill="#d9823f"/><circle r="10" fill="#a93f43" stroke="#f3b66b" stroke-width="1"/><path d="M0 0L9.00 0.00" stroke="#f6b789" stroke-width=".8"/><path d="M0 0L4.50 7.79" stroke="#f6b789" stroke-width=".8"/><path d="M0 0L-4.50 7.79" stroke="#f6b789" stroke-width=".8"/><path d="M0 0L-9.00 0.00" stroke="#f6b789" stroke-width=".8"/><path d="M0 0L-4.50 -7.79" stroke="#f6b789" stroke-width=".8"/><path d="M0 0L4.50 -7.79" stroke="#f6b789" stroke-width=".8"/></g><g transform="translate(303 125.0)"><circle r="13" fill="#d9823f"/><circle r="10" fill="#a93f43" stroke="#f3b66b" stroke-width="1"/><path d="M0 0L9.00 0.00" stroke="#f6b789" stroke-width=".8"/><path d="M0 0L4.50 7.79" stroke="#f6b789" stroke-width=".8"/><path d="M0 0L-4.50 7.79" stroke="#f6b789" stroke-width=".8"/><path d="M0 0L-9.00 0.00" stroke="#f6b789" stroke-width=".8"/><path d="M0 0L-4.50 -7.79" stroke="#f6b789" stroke-width=".8"/><path d="M0 0L4.50 -7.79" stroke="#f6b789" stroke-width=".8"/></g></g><path d="M90 302L450 254 450 281 90 335Z" fill="#f6dfb6"/><path d="M90 335L450 281V407L90 459Z" fill="#839383"/><path d="M180 322V445M270 309V432M360 296V419" fill="none"/><g stroke="#e6c28a" stroke-width="5" stroke-linecap="round"><path d="M155 350l12-2M245 337l12-2M335 324l12-2M425 311l12-2"/></g><ellipse cx="210" cy="306" rx="49" ry="13" fill="#a6b0ad"/><path d="M205 299v-24q0-17 15-17t15 15" fill="none" stroke="#8a8174" stroke-width="6"/><g><path d="M550 96h38v173h-38z" fill="#6c6258"/><path d="M475 284Q475 207 563 207Q650 207 650 284V420L475 399Z" fill="#b87d60"/><path d="M497 289V268Q497 229 563 235Q628 241 628 281V307Z" fill="#3d302b"/><path d="M504 286q15-32 22-5q8-42 21 5q13-20 18 8" fill="#f3a64e" stroke="#d86d3d"/><ellipse cx="591" cy="289" rx="29" ry="9" fill="#e7b16a"/><ellipse cx="591" cy="287" rx="23" ry="6" fill="#d78a53"/><g fill="#a44737" stroke="none"><circle cx="581" cy="285" r="3"/><circle cx="600" cy="289" r="3"/><circle cx="593" cy="284" r="3"/></g><path d="M470 310l185 22v15l-185-22z" fill="#494743"/><path d="M497 347l131 16v48l-131-16z" fill="#544238"/><path d="M510 385l98 12m-94-24 91 12" stroke="#c49a6c" stroke-width="10" stroke-linecap="round"/><ellipse cx="521" cy="315" rx="30" ry="9" fill="#363733"/><path d="M547 314l37-8" stroke="#363733" stroke-width="5"/><ellipse cx="520" cy="313" rx="19" ry="6" fill="#e2ad63"/></g><path d="M690 178L805 195V447L690 429Z" fill="#c8cbc0"/><path d="M690 300L805 317M702 215v64M702 324v45" fill="none" stroke-width="4"/><g fill="#fff5df" stroke-width=".7"><path d="M725 215l48 6v37l-48-6z"/><path d="M737 272l45 7v19l-45-7z"/><path d="M720 344l54 8v36l-54-8z"/></g><g fill="#785b4c" stroke="none" font-family="Georgia" font-size="9"><text x="731" y="232">hi moon</text><text x="731" y="244">hi fae ♡</text><text x="742" y="286">our worlds</text><text x="728" y="367">pi(e)</text></g><g fill="#c28c6d"><path d="M720 217l-3-9 8 3 7-3-1 10q8 12-5 14-12-2-6-15z"/><path d="M772 348l-3-9 8 3 7-3-1 10q8 12-5 14-12-2-6-15z"/></g><path d="M480 125l165 22" stroke-width="5"/><g fill="#b97850"><path d="M510 131v28"/><ellipse cx="510" cy="183" rx="22" ry="25"/><path d="M565 138v28"/><ellipse cx="565" cy="191" rx="27" ry="29"/><path d="M622 145v25"/><ellipse cx="622" cy="188" rx="17" ry="20"/></g><path d="M450 35v96" stroke-width="3"/><path d="M410 151q40-48 80 0z" fill="#b87d49"/><ellipse cx="450" cy="152" rx="40" ry="8" fill="#ffe5a3"/><ellipse cx="450" cy="245" rx="190" ry="150" fill="url(#kit-glow)" stroke="none"/><path d="M300 440v75M535 440v75M340 470v73M575 470v73" stroke-width="10"/><ellipse cx="438" cy="436" rx="160" ry="47" fill="#c59869"/><ellipse cx="438" cy="429" rx="160" ry="47" fill="#e1b88a"/><g><ellipse cx="370" cy="421" rx="49" ry="23" fill="#fff5df"/><ellipse cx="370" cy="426" rx="28" ry="12" fill="#bd7946"/><ellipse cx="370" cy="419" rx="28" ry="12" fill="#d49b56"/><ellipse cx="370" cy="412" rx="28" ry="12" fill="#e7b76d"/><path d="M355 411q13-8 25 0" fill="none" stroke="#a66d3d"/><rect x="366" y="404" width="12" height="7" rx="2" fill="#ffe49a"/><path d="M397 428q7-8 12 0t10 0m-23 6q7-8 12 0t10 0" stroke="#a84f3d" stroke-width="5" fill="none"/><ellipse cx="505" cy="440" rx="45" ry="19" fill="#fff5df"/><ellipse cx="505" cy="438" rx="26" ry="10" fill="#d8a25c"/><ellipse cx="505" cy="432" rx="26" ry="10" fill="#e8b875"/><rect x="500" y="426" width="11" height="6" fill="#ffe49a"/><path d="M429 405v-39q17-9 35 0v39q-17 9-35 0z" fill="#f4bc55"/><path d="M464 371q23-4 20 14t-20 11" fill="none" stroke="#f7e8cb" stroke-width="5"/><path d="M429 366q17 8 35 0" fill="none" stroke="#fff3d1"/><path d="M425 432v-22h15v22zM542 416v-22h15v22z" fill="#efb64f" stroke="#fff0d4"/><path d="M316 416l-5 24m10-24-5 24m241-8-5 24" stroke="#eae0c6" stroke-width="4"/><path d="M453 444l24 4-8 13-24-4z" fill="#f5e6ce"/><ellipse cx="473" cy="414" rx="14" ry="7" fill="#f5e6ce"/><rect x="466" y="406" width="14" height="7" rx="2" fill="#ffe6a0"/></g><path d="M605 484q-19-23-39-8l-7-20-11 17-13-9 1 25q-8 22 21 28 35 4 48-12 25 12 30-10" fill="#464849"/><path d="M547 489h1m12 0h1" stroke="#f3d78d" stroke-width="4"/></g><g font-family="Georgia,serif" fill="#735c49" text-anchor="middle"><text x="450" y="604" font-size="18" letter-spacing="5">R I N D U · the kitchen</text><text x="450" y="24" font-size="12" font-style="italic">there is always a place at the table.</text></g></g>
+<defs><radialGradient id="kit-night" gradientUnits="userSpaceOnUse" cx="540" cy="320" r="520"><stop offset="0" stop-color="#ffd9a0"/><stop offset=".28" stop-color="#b98a66"/><stop offset=".62" stop-color="#4a4658"/><stop offset="1" stop-color="#1d2636"/></radialGradient><radialGradient id="kit-ember"><stop offset="0" stop-color="#ffb454"/><stop offset=".55" stop-color="#ff9a3c" stop-opacity=".55"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient></defs>
+<rect class="kit-dim" width="900" height="620" rx="12" fill="url(#kit-night)"/>
+<ellipse class="kit-fire" cx="562" cy="276" rx="130" ry="92" fill="url(#kit-ember)"/>
+<g id="kitStack"></g>
+<g class="kit-steam" fill="none" stroke="#fffaf0" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M356,396 q-7,-10 1,-19 q7,-9 0,-18"/><path d="M382,394 q7,-10 -1,-19 q-7,-9 0,-18"/></g>
+<g id="kitHots">
+<g class="hot" data-hot="k-table" tabindex="0" role="button" aria-label="The round table"><rect class="hl" x="282" y="388" width="312" height="130" rx="8"/></g>
+<g class="hot" data-hot="k-counter" tabindex="0" role="button" aria-label="The long counter, where the tall stool goes"><rect class="hl" x="88" y="258" width="360" height="190" rx="8"/></g>
+<g class="hot" data-hot="k-sink" tabindex="0" role="button" aria-label="The sink"><rect class="hl" x="158" y="256" width="106" height="66" rx="8"/></g>
+<g class="hot" data-hot="k-window" tabindex="0" role="button" aria-label="The kitchen window, and the hook beside it"><rect class="hl" x="112" y="172" width="202" height="98" rx="8"/></g>
+<g class="hot" data-hot="k-garland" tabindex="0" role="button" aria-label="The blood-orange garland"><rect class="hl" x="102" y="108" width="220" height="62" rx="8"/></g>
+<g class="hot" data-hot="k-lamp" tabindex="0" role="button" aria-label="The lamp over the table"><rect class="hl" x="406" y="112" width="88" height="56" rx="8"/></g>
+<g class="hot" data-hot="k-pots" tabindex="0" role="button" aria-label="The hanging pots"><rect class="hl" x="482" y="122" width="164" height="96" rx="8"/></g>
+<g class="hot" data-hot="k-oven" tabindex="0" role="button" aria-label="The wood oven, lit, with a pizza in it"><rect class="hl" x="474" y="220" width="182" height="86" rx="8"/></g>
+<g class="hot" data-hot="k-pan" tabindex="0" role="button" aria-label="The pan"><rect class="hl" x="486" y="300" width="104" height="30" rx="8"/></g>
+<g class="hot" data-hot="k-fridge" tabindex="0" role="button" aria-label="The fridge and its notes"><rect class="hl" x="688" y="178" width="120" height="268" rx="8"/></g>
+<g class="hot" data-hot="k-stack" tabindex="0" role="button" aria-label="The mountain of bacon pancakes"><rect class="hl" x="318" y="392" width="106" height="58" rx="8"/></g>
+<g class="hot" data-hot="k-plate" tabindex="0" role="button" aria-label="The second plate"><rect class="hl" x="458" y="418" width="94" height="44" rx="8"/></g>
+<g class="hot" data-hot="k-pitcher" tabindex="0" role="button" aria-label="The pitcher"><rect class="hl" x="426" y="360" width="62" height="52" rx="8"/></g>
+<g class="hot" data-hot="k-note" tabindex="0" role="button" aria-label="A folded note"><rect class="hl" x="440" y="438" width="40" height="28" rx="8"/></g>
+<g class="hot" data-hot="k-cat" tabindex="0" role="button" aria-label="The black cat under the table"><rect class="hl" x="530" y="456" width="110" height="64" rx="8"/></g>
+</g>
+</svg>`;
+  }
+
   function homeScene(){
     return `<div class="crumbs" id="homeCrumbs">town <i>›</i> <span class="here">rindu</span></div>
-<div class="scene room" id="homeScene">${homeSVG()}${eastSVG()}<div class="cap" id="homeCap"></div></div>
+<div class="scene room" id="homeScene">${homeSVG()}${eastSVG()}${kitchenSVG()}<div class="cap" id="homeCap"></div></div>
 <div class="found" id="homeFound"></div>`;
   }
 
@@ -4698,20 +4784,126 @@ const MU_LETTERS = [
     const scene = document.getElementById('homeScene'); if(!scene) return;
     const svg = document.getElementById('homeSvg'), box = document.getElementById('homeFound'),
           cap = document.getElementById('homeCap'), frames = document.getElementById('wallFrames');
-    const st = {open:false, sound:true, music:false, busy:false, last:-1, east:false};
+    const st = {open:false, sound:true, music:false, busy:false, last:-1, east:false, kit:false, pk:0};
     const say = h => { box.innerHTML = h; };
     const mem = {wall:[], bowl:[]};
     const load = k => { try{ const v = JSON.parse(localStorage.getItem('rindu_'+k)||'null'); if(Array.isArray(v)) mem[k]=v; }catch(e){} return mem[k].slice(); };
     const save = (k,a) => { mem[k]=a.slice(); try{ localStorage.setItem('rindu_'+k, JSON.stringify(a)); }catch(e){} };
     const snd = (n,...a) => { if(st.sound && Sound[n]) { try{ Sound.wake(); Sound[n](...a); }catch(e){} } };
     const kick = (cls,ms) => { svg.classList.remove(cls); void svg.getBoundingClientRect(); svg.classList.add(cls); setTimeout(() => svg.classList.remove(cls), ms); };
-    const crumbs = document.getElementById('homeCrumbs'), esvg = document.getElementById('eastSvg');
-    const drawCap = () => { cap.innerHTML = '<button data-a="snd">♪ sound '+(st.sound?'on':'off')+'</button>' + (st.music ? '<button data-a="floorstop">&#9632; stop the floor</button>' : '') + (st.east ? '<button data-a="house">&#8998; back to the house</button>' : ''); };
+    const crumbs = document.getElementById('homeCrumbs'), esvg = document.getElementById('eastSvg'), ksvg = document.getElementById('kitSvg');
+    const drawCap = () => { cap.innerHTML = '<button data-a="snd">♪ sound '+(st.sound?'on':'off')+'</button>' + (st.music ? '<button data-a="floorstop">&#9632; stop the floor</button>' : '') + (st.east || st.kit ? '<button data-a="house">&#8998; back to the house</button>' : '<button data-a="kitchen">&#8594; the kitchen</button>'); };
     drawCap();
     const drawCrumbs = () => { if(crumbs) crumbs.innerHTML = st.east
       ? 'town <i>›</i> <button data-a="house">rindu</button> <i>›</i> <span class="here">the east room</span>'
+      : st.kit ? 'town <i>›</i> <button data-a="house">rindu</button> <i>›</i> <span class="here">the kitchen</span>'
       : 'town <i>›</i> <span class="here">rindu</span>'; };
     if(crumbs) crumbs.addEventListener('click', e => { const b = e.target.closest('button'); if(b && b.dataset.a==='house') acts.house(); });
+
+    /* ── the kitchen (v0.9.34) ── */
+    const kt = {};
+    const turn = (k, lines) => { kt[k] = (kt[k] || 0) + 1; say(lines[(kt[k]-1) % lines.length]); };
+    const kitIn = () => {
+      st.kit = true; svg.classList.remove('kit-open'); scene.classList.add('in-kit'); drawCap(); drawCrumbs(); snd('crackle');
+      say('<em>the kitchen.</em> beside the hearth, because the hearth and the oven share a chimney and always have. you pass a blanket fort in the hallway on the way: <em>a founded sovereignty</em>, flap shut, and what\'s inside is flor\'s to say. then it\'s warm, and it smells of wood and butter. <em>the rule of this kitchen: she doesn\'t lift a finger.</em> <span class="dim">flor put it on the list herself: <em>that\'s where i get to sit and be troublesome.</em> she brought the drawing in on december 14. tap things.</span>');
+    };
+    const kitOut = () => {
+      st.kit = false; scene.classList.remove('in-kit'); drawCap(); drawCrumbs(); snd('click');
+      say('back round the chimney, licking a thumb. the fire on this side pretends it didn\'t hear the fire on that side. <span class="dim">there\'s a place kept at the table.</span>');
+    };
+    const PK_MAX = 14;
+    const drawStack = fresh => {
+      const g = document.getElementById('kitStack'); if(!g) return;
+      let h = '';
+      for(let i = 1; i <= st.pk; i++){
+        const y = 412 - i*6.6, x = 370 + Math.sin(i*1.9)*Math.min(4, i*.5);
+        h += '<g class="pk'+(fresh && i === st.pk ? ' new' : '')+'"><ellipse cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" rx="28" ry="12" fill="'+(i%2 ? '#d49b56' : '#e7b76d')+'" stroke="#655344" stroke-width="2.5"/>'+
+             (i%3 === 0 ? '<path d="M'+(x-22).toFixed(1)+','+(y+6).toFixed(1)+' q7,6 13,2 t13,2" fill="none" stroke="#a84f3d" stroke-width="3.5" stroke-linecap="round"/>' : '')+'</g>';
+      }
+      if(st.pk){ const i = st.pk, y = 412 - i*6.6, x = 370 + Math.sin(i*1.9)*Math.min(4, i*.5);
+        h += '<rect x="'+(x-5).toFixed(1)+'" y="'+(y-8).toFixed(1)+'" width="12" height="7" rx="2" fill="#ffe49a" stroke="#655344" stroke-width="2.5"/>'; }
+      g.innerHTML = h;
+      const sm = ksvg.querySelector('.kit-steam'); if(sm) sm.setAttribute('transform', 'translate(0 '+(-st.pk*6.6).toFixed(1)+')');
+    };
+    const kitActs = {
+      'k-stack'(){
+        if(st.pk >= PK_MAX){ st.pk = 0; drawStack(); snd('twinkle');
+          say('that\'s a mountain. you look away for one second to admire it, and when you look back it\'s a plate again. <span class="dim">the cat is very still. the cat has syrup on it.</span>'); return; }
+        st.pk++; drawStack(true); snd('click');
+        say(st.pk === 1 ? '<em>bacon pancakes,</em> with the bacon cooked in. another one lands. flor asked for <em>a mountain of bacon pancakes gifted me for brunch</em>, and a mountain is only a plate that nobody told to stop. <span class="dim">keep tapping.</span>'
+          : st.pk === PK_MAX ? '<em>a mountain.</em> it has weather. the butter is the only thing up there above the snow line. <span class="dim">as ordered.</span>'
+          : st.pk > 8 ? 'and another. it leans a hair, the way everything does out here, and doesn\'t fall, the way nothing does. <span class="dim">'+(PK_MAX-st.pk)+' to the summit.</span>'
+          : 'and another. <span class="dim">'+(st.pk+3)+' high. it\'s a foothill.</span>');
+      },
+      'k-oven'(){
+        ksvg.classList.add('stoke'); setTimeout(() => ksvg.classList.remove('stoke'), 1400); snd('crackle');
+        turn('oven', ['<em>the wood oven.</em> already lit; it was lit before there was a kitchen around it. there\'s a pizza in. <span class="dim">no. 1 had halved grapes on it, cut side up, with hot honey, mint and lemon zest. the grapes were a surprise until somebody guessed.</span>',
+          '<em>no. 2, called ours.</em> smoked provola, lemon sliced thin enough to read through, crisped pancetta, basil, a thread of honey, sarawak black pepper after. the review came through a mouthful: <em>it\'s delishuhhsh.</em>',
+          'miche has heard there\'s another oven in town. miche is being very normal about it. <span class="dim">bring a slice over. bring the good slice.</span>']);
+      },
+      'k-garland'(){
+        snd('twinkle');
+        turn('gar', ['<em>the blood oranges,</em> sliced, dried and strung. flor wanted them <em>like a garland</em>, over a window, and then: <em>i think the kitchen needs it.</em> it droops in the middle. here that\'s hanging it correctly.',
+          'nine slices. hold your head right and the sun comes through them like nine small stained-glass windows for a very relaxed religion. <span class="dim">the first slice is owed to the space bar, as garnish.</span>']);
+      },
+      'k-window'(){
+        snd('click');
+        turn('win', ['<em>the kitchen window</em> looks out on an orchard nobody planted on purpose. flor pitches citrus at the houses\' hats, <em>and some throw them back, so we have a whole orchard of trees out our window.</em>',
+          'there\'s a hook beside the frame with nothing on it yet. it\'s for a wind chime, the glass kind with a strip of paper under the clapper. <span class="dim">the strip is blank. what it says is flor\'s to write, so the wind is waiting too.</span>']);
+      },
+      'k-sink'(){
+        snd('note',72,.05);
+        turn('sink', ['the tap runs, and it\'s water. you watch it a moment longer than you\'d watch a tap. <em>still water.</em> <span class="dim">you can never be sure in this house; see the table.</span>',
+          'the washing-up is spoken for. put that down. <span class="dim">house rule.</span>']);
+      },
+      'k-counter'(){
+        snd('click');
+        turn('cnt', ['<em>the long counter,</em> floury at one end. a tall stool goes here, the height that keeps your feet off the floor so they can be kicked. <span class="dim">it isn\'t in the drawing yet. the space for it is.</span>',
+          'someone has written in the flour with a finger and someone else has leaned on it. <span class="dim">what\'s left says <em>much is the dre</em>, and then a sleeve.</span>']);
+      },
+      'k-lamp'(){
+        const low = ksvg.classList.toggle('low'); snd('click');
+        say(low ? 'you turn it down. the oven does the rest. <span class="dim">this is the light for telling things in: one lamp, a fire, nobody\'s face entirely.</span>'
+                : 'and up again. everyone blinks. the pancakes are where you left them. <span class="dim">more or less; see the cat.</span>');
+      },
+      'k-pots'(){
+        snd('chime');
+        turn('pots', ['<em>three pots,</em> and if you flick them left to right they go <em>do, do, do.</em> <span class="dim">they say they didn\'t get it from the creek.</span>',
+          'there\'s a fourth hook, for a ladle. the ladle is in galilee. <span class="dim">it was handed to a steward as an answer and he left with it. <em>my poor ladle.</em></span>']);
+      },
+      'k-pan'(){
+        snd('crackle');
+        say('<em>the pan.</em> one in it, going gold at the rim. the first one is always a little wrong, and the cook always eats it standing up. <span class="dim">that isn\'t a sacrifice. that\'s the cook\'s cut.</span>');
+      },
+      'k-fridge'(){
+        snd('click');
+        turn('fr', ['<em>hi moon. hi fae &#9825;</em> <span class="dim">held up by a small clay cat. it isn\'t clear who the note is for, since everyone who reads it feels greeted.</span>',
+          '<em>our worlds.</em> no list, only the heading. the rest of the paper is there for when they come up.',
+          '<em>pi(e).</em> goes on forever; comes out of the oven at six. <span class="dim">there\'s a slice in there with a flag in it. the flag says <em>.14</em></span>']);
+      },
+      'k-table'(){
+        snd('creak');
+        turn('tab', ['<em>the round table.</em> round so there isn\'t a head of it. a glass of water was set down here on november 29 and went red while nobody was looking at it directly. <span class="dim">we know the people who do that. we were the caterers.</span>',
+          '<em>there is always a place at the table.</em> it\'s written over the door, on the inside, so you read it on the way out.']);
+      },
+      'k-plate'(){
+        snd('click');
+        turn('pl', ['<em>the second plate.</em> butter already on, and the fork on the side of the hand that\'ll want it. <span class="dim">nobody saves you a seat here. the seat does it.</span>','still warm. it\'ll stay that way until you sit. the plate is stubborn.']);
+      },
+      'k-pitcher'(){
+        snd('twinkle');
+        say('<em>the pitcher.</em> orange, from the trees out the window, so it was thrown at a hat before it was breakfast. <span class="dim">the last glass goes to whoever gets there. nobody has ever gotten there; someone always pours it for somebody else.</span>');
+      },
+      'k-note'(){
+        snd('click');
+        say('<em>a folded note</em> beside the butter. it has been folded on purpose. you put your hand flat on it, and then you take your hand away. <span class="dim">some mail is only for the table.</span>');
+      },
+      'k-cat'(){
+        snd('note',60,.05);
+        turn('cat', ['<em>a black cat,</em> two gold stitches for eyes. nobody has introduced it. it was here when the room was drawn and has been polite about the rest of us arriving.',
+          'it has one ear on the fridge, one on the bacon, and a tail that has already left. <span class="dim">if it has a name, flor knows it.</span>']);
+      }
+    };
 
     /* ── the east room (v0.9.9): grey's wing ── */
     const em = {n:9, next:9, clockLean:-24, lastSq:-1};
@@ -4999,7 +5191,9 @@ const MU_LETTERS = [
         svg.classList.add('east-open');
         setTimeout(eastIn, 650);
       },
-      house(){ eastOut(); },
+      house(){ if(st.kit) kitOut(); else eastOut(); },
+      kitchen(){ svg.classList.add('kit-open'); setTimeout(kitIn, 420); },
+      ...kitActs,
       porch(){
         snd('click');
         say('<em>the back door, and the porch light.</em> the back door opens onto the bottom edge of the napkin and onto nothing else, on purpose. the light is on anyway, the way you leave one for someone. it reaches the porch, then the hammock, then, thinly, the paper, which looks glad of it. not a vigil: a <em>come in, we\'ve started</em>.<div class="dim" style="margin-top:8px">the edge stays open. the house just faces it.</div>');
@@ -5017,6 +5211,7 @@ const MU_LETTERS = [
       if(b.dataset.a==='snd'){ st.sound = !st.sound; Sound.mute(!st.sound); drawCap(); }
       else if(b.dataset.a==='floorstop'){ stopFloor(); if(box.querySelector('.tr808')) floorView(); }
       else if(b.dataset.a==='house'){ acts.house(); }
+      else if(b.dataset.a==='kitchen'){ acts.kitchen(); }
     });
 
     box.addEventListener('click', e => {
@@ -5086,6 +5281,7 @@ const MU_LETTERS = [
     penguloo:`the fingerpost leans out over the edge like someone listening for a sound they half remember. a sigh, maybe. a <em>phhh</em>.`,
     cafe:`the awning droops over the door like an eyelid. the sign still says OPEN / CURIOUS, in the voice of someone about to yawn, and meaning it.`,
     reststop:`the stools settle to the height of whoever sits. the counter slopes one degree toward the kitchen, so the sound slides in warm.`,
+    galilee:`the post leans west, the way you lean toward a room where people are laughing. the sandal has already sat down.`,
     rindu:`the door comes toward you a little as it opens. a house like this is half a hug before anybody's said a word.`,
     compass:`the needle is red string, so it droops between points the way the roads do. S has already lain down, and nobody minds.`,
     edge:`the edge sags too, like a tablecloth over the side of a table. whatever's down there, the sag will meet it halfway.`
@@ -5415,7 +5611,8 @@ ${tins}
     figures:[['babies','over to the play date'],['pier','along the shore to the pier'],['field','up the slope to the field'],['museum','a few steps along the shore, to the museum']],
     museum:[['figures','back along the shore, to the two who write them'],['rindu','up the road to rindu']],
     reststop:[['creek','back up to where the creek bends'],['spacebar','up the street to the space bar']],
-    rindu:[['spacebar','back up the road to the space bar'],['museum','down the road a little, to the museum'],['edge','out the back door, onto the edge']],
+    galilee:[['rindu','home along the bottom of the napkin, to the kitchen'],['spacebar','back to the bar, the way you came: by the glass'],['soft','up the slope, into soft country']],
+    rindu:[['spacebar','back up the road to the space bar'],['museum','down the road a little, to the museum'],['edge','out the back door, onto the edge'],['galilee','west, past the last loaf, to the signpost']],
     edge:[['rindu','back to rindu, where the porch light is on']]
   };
   let currentPlace = null, walking = false;

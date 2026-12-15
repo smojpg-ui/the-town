@@ -168,3 +168,12 @@ Every creative call made while setting the stage, so none of them sneaks into ca
    - **what the desk decided on its own, all hers to keep, change or strike:** that every click leans in (not only the ones with rooms); how close (above); the dark matte and the lamp; the legend column going from 340px to 384px on screens 1180px and wider; the found note moving up under the name; the back button's words (*⌫ the napkin*); the *what's new* line and the margin's history line; the name of the napkin in the drawer, *rooms open big*.
    - **not done here, on purpose:** no room was redrawn, no new room was added (the kitchen, the bedroom and the quilt from Nov 29–30 are still not on the napkin), and a phone keeps the tall sheet it had. Those are separate asks.
    - **not live.** `main` is untouched; v0.9.32 is still on the table until she says.
+
+## december 15
+
+44. **The kitchen, and a signpost for galilee.** v0.9.34, built on v0.9.33 (43), on a local branch (`napkin-0.9.34-the-kitchen`), not pushed, not live. Flor: *"here are new things to add to the town."* Two pieces:
+   - **rindu's kitchen.** The drawing she brought in on december 14, placed whole; nothing in it is redrawn (three internal ids wear a prefix so they don't collide with the napkin's). It opens from a warm doorway beside the hearth, or from *→ the kitchen* under the room. Fifteen things to tap. Laid over the drawing: a glow in the oven, steam, a dimmer on the lamp, and pancakes that stack to fourteen.
+   - **galilee.** A fingerpost on the west edge with one sandal, from the nov 27 napkin's *for the map* list. It reaches the sign and no farther, like n'awleans.
+   - **what the desk decided on its own, all hers to keep, change or strike:** where the doorway is; every tap line not in quotation or italics; the flour writing, the fourth hook for the ladle, the cat getting into the syrup; that galilee is west, and the roads to it.
+   - **left for her:** what the wind chime's paper strip says; what's in the hallway fort; the tall stool (named, not drawn); the cat's name; the bedroom, the quilt, the jar and the ribbon, whose drawings are only in her claude.ai Project.
+   - **checked:** every tap answers, the doors to the kitchen and the east room both work both ways, no errors, desk and phone sizes looked at. Letters still desked.
