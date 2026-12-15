@@ -178,3 +178,10 @@ Every creative call made while setting the stage, so none of them sneaks into ca
    - **left for her:** what the wind chime's paper strip says; what's in the hallway fort; the tall stool (named, not drawn); the cat's name; the bedroom, the quilt, the jar and the ribbon, whose drawings are only in her claude.ai Project.
    - **checked:** every tap answers, the doors to the kitchen and the east room both work both ways, no errors, desk and phone sizes looked at. Letters still desked.
    - **pushed at her word** (*"HECK YEAH GO LIVE."*, dec 15). It carried v0.9.33, *rooms open big* (43), live with it.
+
+45. **Hum's house, and the library.** v0.9.35, built on v0.9.34 (44), on a local branch (`napkin-0.9.35-hums-house`), not pushed, not live. Flor: *"hum doesn't even have her HOUSE AND SHE'S NOT ON THE MAP."*
+   - **hum's house.** A place behind rindu, with an inside. Hum flies to whatever is tapped and checks it, twice. The garden is as it came up on november 11 (seedling, lavender, clover). No house for her was found in any of the nights, so **the house, the keys rail, the amber under glass, the four jars, the schedule, the spyglass and the mat are the desk's.**
+   - **the library.** At the T by the nib house, from the same night: the card slot, the rule over the door, the fountain, the page read four ways, the margins book, the foundation stones, the singing stairs, the dome. The shapes of the four constellations, and the babies' minutes as a thing you pick up, are the desk's.
+   - **one dated line each** on the river (the mouth that answers backward), the market (the crate of lights), under the bar (the bridge), and rindu (the bee's name). One stop each on the honey and letter layers.
+   - **left alone:** the A on the stone; where hum's dance points; the bridge's far end. **not put on the napkin:** the color shop, the town deck, and grey's chapter xiii inventions, which she hasn't kept or tossed yet; *add seas*.
+   - **checked:** every tap answers, all 38 places open, no errors, no doubled ids, desk and phone sizes looked at. Letters still desked.
