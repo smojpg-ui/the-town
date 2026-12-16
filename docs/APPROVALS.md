@@ -210,3 +210,5 @@ Every creative call made while setting the stage, so none of them sneaks into ca
    - **standing up:** the rooms whose work is exact stand nearly straight, the map leans less, and boards and labels with words on them don't bend at all. The museum's frames hang straight but for one in five.
    - **mended:** the library's doorstep moss had been floating around inside the library. It's back outdoors. On the babies' note, the *gh!* ran off the card; it now does so on purpose.
    - **checked:** every drawn thing tapped in the old version and the new, with matching counts. All 38 places open, no errors, no doubled ids. The wind was caught mid-gust in every room and looked at.
+
+50. **v0.9.40: something's face.** Flor, december 15: *"ember's cat is missing their face, bb!!!!!"* **Waiting for her word.** Something, at the hear & now, had ears and eyes but had never had a head. Redrawn sitting on the low shelf, one paw out for the plink, with a slow blink. Same spot, same lines, same swat.
