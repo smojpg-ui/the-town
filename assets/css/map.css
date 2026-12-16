@@ -113,3 +113,6 @@
 @media (max-width: 380px) {
   .on-table { display: none; }
 }
+
+/* v0.9.41: a room on the napkin took the whole page, so the rail steps out (the room has its own way back) */
+.napkin-whole .map-room .rail { display: none; }

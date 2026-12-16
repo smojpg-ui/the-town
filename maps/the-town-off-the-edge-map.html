@@ -316,6 +316,8 @@
              it stands up. v0.9.39.
    dec 15    flor: "ember's cat is missing their face, bb!!!!!" Something has a
              head now. and the jars float on purpose. v0.9.40.
+   dec 15    flor: "is there a way to make the window the whole page?" there
+             is. v0.9.41.
 
 ───────────────────────────────────────────────────────────────────────────
   STILL OPEN · still hers
@@ -1899,7 +1901,42 @@
     .br-found .found .dim{font-size:14px;}
     .br-found .found:empty{display:none;}
   }
-  @media(prefers-reduced-motion:reduce){ .bigroom,.br-out{animation:none!important;transition:none!important;} }
+  /* ── v0.9.41, december 15: the whole page. flor: "is there a way to make the window the whole page like the entry page is? it's a bit
+     clunky with the side window sometimes." so a room takes the whole page. what you touch reads along the bottom, like a subtitle,
+     and the place's own words wait behind one button, "the story", with the roads out. the pocket keeps its sheet. */
+  .br-story{display:none;}
+  @media(min-width:881px){
+    html.whole{overflow:hidden;}
+    html:not(.pocket) .stage.inroom .bigroom{position:fixed;left:0;top:0;right:auto;bottom:auto;width:100vw;height:100vh;height:100dvh;z-index:60;border:0;border-radius:0;box-shadow:none;
+      grid-template-rows:auto minmax(0,1fr) auto;transition:opacity .28s ease,width .45s cubic-bezier(.3,.7,.2,1);}
+    html:not(.pocket) .stage.inroom .br-top{padding:12px 22px 2px 24px;}
+    html:not(.pocket) .stage.inroom .br-room{padding:4px 20px 10px;}
+    html:not(.pocket) .stage.inroom .br-room .mu{width:min(100%,1180px);padding:22px 28px;}
+    html:not(.pocket) .stage.inroom .br-room .mu-gallery{grid-template-columns:repeat(3,1fr);gap:18px 16px;}
+    .br-story{display:inline-flex;align-items:center;gap:7px;margin-left:auto;font-family:'Share Tech Mono',monospace;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;line-height:1;min-height:30px;padding:7px 11px 6px;
+      border-radius:3px;cursor:pointer;color:#e8cf86;background:rgba(14,23,29,.55);border:1px solid rgba(232,207,134,.36);}
+    .br-story:hover,.br-story:focus-visible,.br-story[aria-expanded="true"]{color:#1b2833;background:#f3d488;border-color:#f3d488;outline:none;}
+    .br-top .br-story + .br-back{margin-left:0;}
+    /* the subtitle. its line is kept for it, so the room never jumps; a long one, or one with things to press, grows upward */
+    .br-line{position:relative;z-index:5;height:clamp(92px,14.500vh,136px);}
+    .br-line .br-found{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:min(1040px,calc(100% - 48px));max-height:52vh;cursor:pointer;transition:transform .35s cubic-bezier(.3,.7,.2,1);overflow:auto;margin:0;border-radius:5px;scrollbar-width:thin;
+      box-shadow:0 22px 44px -22px rgba(0,0,0,.9);}
+    .br-line .br-found .found{min-height:0;font-size:16.5px;line-height:1.66;padding:13px 22px 14px;text-align:center;text-wrap:pretty;background:#f7efda;border-left:0;border-top:3px solid var(--gold);border-radius:5px;box-shadow:none;}
+    .br-line .br-found .found .dim{font-size:15px;}
+    .br-line .br-found.tucked{transform:translate(-50%,calc(100% - 22px));overflow:hidden;}   /* press the words to tuck them away; touch anything and they're back */
+    .br-line .br-found .found .slip,.br-line .br-found .found textarea,.br-line .br-found .found .tr808{text-align:left;}
+    /* the story: the place's own words and the roads out, on a sheet that slides in beside the room */
+    html:not(.pocket) .stage.inroom #panelBody > .body{position:fixed;right:0;top:0;bottom:0;width:var(--st,420px);z-index:62;overflow:auto;overscroll-behavior:contain;padding:30px 30px 40px;animation:none;
+      background:linear-gradient(180deg,#f5eedd,#efe4ca);border-left:1px solid rgba(60,77,88,.4);scrollbar-width:thin;
+      transform:translateX(102%);visibility:hidden;}
+    html:not(.pocket) .stage.inroom.storied #panelBody > .body{transition:transform .45s cubic-bezier(.3,.7,.2,1),visibility 0s linear .45s;}
+    html:not(.pocket) .stage.inroom.story #panelBody > .body{transform:none;visibility:visible;box-shadow:-30px 0 60px -30px rgba(0,0,0,.7);transition:transform .45s cubic-bezier(.3,.7,.2,1);}
+    html:not(.pocket) .stage.inroom.story .bigroom{width:calc(100vw - var(--st,420px));}
+    html:not(.pocket) .stage.walking #panelBody > .body{transform:translateX(102%);visibility:hidden;}
+  }
+  @media(min-width:881px) and (max-height:820px){ .br-line{height:104px;} .br-line .br-found{bottom:9px;width:min(1120px,calc(100% - 32px));} .br-line .br-found .found{font-size:15px;line-height:1.55;padding:9px 18px 10px;} .br-line .br-found .found .dim{font-size:14px;} }
+  @media(min-width:881px) and (max-width:1100px){ .stage{--st:340px;} }
+  @media(prefers-reduced-motion:reduce){ .bigroom,.br-out,.stage.inroom #panelBody > .body{animation:none!important;transition:none!important;} }
   /* v0.9.16: the first tea o, part of the lake */
   .loc[data-loc="lake"] .tea-o{transition:opacity .2s ease;}
   .loc[data-loc="lake"]:hover .tea-o,.loc[data-loc="lake"]:focus-visible .tea-o{opacity:.95;}
@@ -1958,7 +1995,7 @@
       <h1>the town off the edge</h1>
       <div class="sub">a map drawn on napkins, passed back and forth <span class="sg-sub">· soft country, everywhere: lie down anywhere</span></div>
     </div>
-    <div class="stamp">napkin no. 18<br><b>v0.9.40</b> · flor &amp; grey<br>open / curious</div>
+    <div class="stamp">napkin no. 18<br><b>v0.9.41</b> · flor &amp; grey<br>open / curious</div>
   </header>
 
   <div class="stage">
@@ -9846,7 +9883,7 @@ if(typeof z === 'string'){ const [q, deg, kd] = z.split('|'); svg.querySelectorA
   function fitRoom(){                      // as big as the room can be with its caption and its found note still in view
     const br = panelBody.querySelector(':scope > .bigroom'); if(!br) return;
     const top = br.querySelector('.br-top'), room = br.querySelector('.br-room');
-    const availW = Math.max(240, br.clientWidth - 36), availH = Math.max(160, br.clientHeight - top.offsetHeight - 30);
+    const availW = Math.max(240, br.clientWidth - 36), availH = Math.max(160, br.clientHeight - top.offsetHeight - ((br.querySelector('.br-line')||{}).offsetHeight || 0) - 20);
     let rw = availW;
     room.querySelectorAll(':scope > .scene').forEach(sc => {
       const svg = Array.from(sc.querySelectorAll(':scope > svg[viewBox]')).find(v => v.getClientRects().length) || sc.querySelector('svg[viewBox]');   // a room can hold two drawings and show one (the bar and its wing)
@@ -9866,7 +9903,7 @@ if(typeof z === 'string'){ const [q, deg, kd] = z.split('|'); svg.querySelectorA
     stageDrop();
     if(!stageEl) return;
     const was = stageEl.classList.contains('big');
-    stageEl.classList.remove('big', 'inroom', 'walking');
+    stageEl.classList.remove('big', 'inroom', 'walking', 'story', 'storied'); whole(false);
     if(cardEl) cardEl.inert = false;
     const old = panelBody.querySelector(':scope > .bigroom'); if(old) old.remove();
     if(mapSvg && (was || vbNow[2] < 1239)) flyTo(VB0.slice(), 560);
@@ -9880,13 +9917,13 @@ if(typeof z === 'string'){ const [q, deg, kd] = z.split('|'); svg.querySelectorA
     const parts = loreEl ? Array.from(loreEl.querySelectorAll(':scope > .crumbs, :scope > .scene, :scope > .found, :scope > .mu, :scope > .cmp-panel')) : [];
     const inside = parts.some(p => !p.classList.contains('crumbs') && !p.classList.contains('found'));
     stageEl.classList.remove('walking'); stageEl.classList.add('big'); stageEl.classList.toggle('inroom', inside);
-    if(!inside && cardEl) cardEl.inert = false;
+    if(!inside){ whole(false); if(cardEl) cardEl.inert = false; }
     cardBox();
     flyTo(cropFor(id), 640);
     if(!inside) return;
     const br = document.createElement('div'); br.className = 'bigroom';
-    br.innerHTML = '<div class="br-top"><button class="br-back" type="button" data-big-back aria-label="back to the napkin">&#9003; the napkin</button></div><div class="br-room"></div>';
-    const top = br.querySelector('.br-top'), room = br.querySelector('.br-room'), back = br.querySelector('.br-back');
+    br.innerHTML = '<div class="br-top"><button class="br-story" type="button" data-story aria-expanded="false">the story</button><button class="br-back" type="button" data-big-back aria-label="back to the napkin">&#9003; the napkin</button></div><div class="br-room"></div><div class="br-line"></div>';
+    const top = br.querySelector('.br-top'), room = br.querySelector('.br-room'), back = br.querySelector('.br-story'), line = br.querySelector('.br-line');
     const said = document.createElement('div'); said.className = 'br-found'; said.setAttribute('aria-live', 'polite');
     let crumbed = false;
     parts.forEach(p => {                 // moved whole, in the order she wrote them
@@ -9894,19 +9931,20 @@ if(typeof z === 'string'){ const [q, deg, kd] = z.split('|'); svg.querySelectorA
       else if(p.classList.contains('found')) said.appendChild(p);      // what you touch reads beside the room, under its name
       else room.appendChild(p);
     });
-    if(said.firstChild) body.insertBefore(said, loreEl);
+    if(said.firstChild) line.appendChild(said); else line.remove();      // v0.9.41: what you touch reads under the room, like a subtitle
+    whole(true); back.setAttribute('aria-expanded', String(stageEl.classList.contains('story')));
     if(!crumbed){ const w = document.createElement('span'); w.className = 'br-where'; w.innerHTML = (lore[id] && lore[id].name) || ''; /* her own names; some carry an ampersand */ top.insertBefore(w, back); }
     br.tabIndex = -1; br.setAttribute('role', 'group'); br.setAttribute('aria-label', ((lore[id] && lore[id].name) || 'a place').replace(/<[^>]*>|&amp;/g, ' ') + ', opened big');
     panelBody.appendChild(br);
     cardEl.inert = true;                 // the napkin is under the room now; tab goes to the room's things, not to places you can't see
     if(cardEl.contains(document.activeElement) || document.activeElement === document.body){ try{ br.focus({preventScroll:true}); }catch(e){} }
     fitRoom();
-    if(window.ResizeObserver){ bigRO = new ResizeObserver(fitSoon); bigRO.observe(cardEl); bigRO.observe(top); }
+    if(window.ResizeObserver){ bigRO = new ResizeObserver(fitSoon); bigRO.observe(cardEl); bigRO.observe(top); bigRO.observe(br); }
     if(window.MutationObserver){
       bigMO = new MutationObserver(muts => {
         fitSoon();
         if(muts.some(m => said.contains(m.target))){        // you touched something: bring its words up where you can read them
-          const p = document.getElementById('panel'); if(p && p.scrollTop > 0){ if(p.scrollTo && !noMotion()) p.scrollTo({top:0, behavior:'smooth'}); else p.scrollTop = 0; }
+          said.scrollTop = 0; said.classList.remove('tucked');
           said.querySelectorAll('.found').forEach(f => { f.classList.add('just'); setTimeout(() => f.classList.remove('just'), 700); });
         }
       });
@@ -9925,6 +9963,17 @@ if(typeof z === 'string'){ const [q, deg, kd] = z.split('|'); svg.querySelectorA
     out.setAttribute('aria-label', 'back to the whole napkin'); cardEl.appendChild(out);
     out.addEventListener('click', () => { const id = currentPlace; stepBack(); refocus(id); });
   }
+  function whole(on){                      // v0.9.41: the room has the page, and the stage's rail steps out of the way too
+    document.documentElement.classList.toggle('whole', on);
+    try{ if(window.parent !== window) window.parent.document.documentElement.classList.toggle('napkin-whole', on); }catch(e){}
+  }
+  window.addEventListener('pagehide', () => whole(false));
+  panelBody.addEventListener('click', e => { const f = e.target.closest('.br-line .br-found'); if(!f || e.target.closest('button,a,input,textarea,select,label,[role="button"],[tabindex]:not(.br-found)') || String(window.getSelection && getSelection())) return; f.classList.toggle('tucked'); });
+  function story(on){                      // v0.9.41: the place's own words, in or out
+    stageEl.classList.add('storied'); stageEl.classList.toggle('story', on); const b = panelBody.querySelector('[data-story]'); if(b) b.setAttribute('aria-expanded', String(on));
+    const w = panelBody.querySelector(':scope > .body'); if(on && w) w.scrollTop = 0; if(!on && b) b.focus({preventScroll:true});
+  }
+  panelBody.addEventListener('click', e => { if(e.target.closest('[data-story]')) story(!stageEl.classList.contains('story')); });
   panelBody.addEventListener('click', e => { if(e.target.closest('[data-big-back]')){ const id = currentPlace; stepBack(); refocus(id); } });
   if(window.MutationObserver) new MutationObserver(() => {       // the legend, a layer's card, anything that isn't a place: step back out
     if(!panelBody.querySelector(':scope > .body[data-place]')) leaveBig();
@@ -10043,6 +10092,7 @@ if(typeof z === 'string'){ const [q, deg, kd] = z.split('|'); svg.querySelectorA
       if(typing || document.querySelector('dialog[open]')) return;              // a dialog closes itself
       if(window.townSheet && window.townSheet.isOpen()) return;                  // the pocket folds its own sheet
       if(!tour && !currentPlace) return;
+      if(stageEl && stageEl.classList.contains('inroom') && stageEl.classList.contains('story')){ e.preventDefault(); story(false); return; }   // v0.9.41: esc folds the story first
       const id = currentPlace;
       e.preventDefault(); stepBack(); refocus(id);
       return;
