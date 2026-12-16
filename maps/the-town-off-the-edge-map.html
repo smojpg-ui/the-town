@@ -1934,6 +1934,14 @@
     html:not(.pocket) .stage.inroom.story .bigroom{width:calc(100vw - var(--st,420px));}
     html:not(.pocket) .stage.walking #panelBody > .body{transform:translateX(102%);visibility:hidden;}
   }
+  /* flor, december 15: "can the labels be smoother? the ones that are like smooooooth?" the signs around a room are lettered now, like the ones on the jars */
+  @media(min-width:881px){
+    html:not(.pocket) .stage.inroom .br-top .crumbs,html:not(.pocket) .stage.inroom .br-top .crumbs *,html:not(.pocket) .stage.inroom .br-story,html:not(.pocket) .stage.inroom .br-back,
+    html:not(.pocket) .stage.inroom .br-room .scene .cap,html:not(.pocket) .stage.inroom .br-room .scene .cap *{font-family:'IM Fell English',Georgia,serif;font-style:italic;letter-spacing:.2px;text-transform:none;}
+    html:not(.pocket) .stage.inroom .br-top .crumbs,html:not(.pocket) .stage.inroom .br-top .crumbs *{font-size:17px;}
+    html:not(.pocket) .stage.inroom .br-story,html:not(.pocket) .stage.inroom .br-back{font-size:17px;padding:5px 14px 7px;border-radius:14px;}
+    html:not(.pocket) .stage.inroom .br-room .scene .cap,html:not(.pocket) .stage.inroom .br-room .scene .cap *{font-size:16px;line-height:1.35;}
+  }
   @media(min-width:881px) and (max-height:820px){ .br-line{height:104px;} .br-line .br-found{bottom:9px;width:min(1120px,calc(100% - 32px));} .br-line .br-found .found{font-size:15px;line-height:1.55;padding:9px 18px 10px;} .br-line .br-found .found .dim{font-size:14px;} }
   @media(min-width:881px) and (max-width:1100px){ .stage{--st:340px;} }
   @media(prefers-reduced-motion:reduce){ .bigroom,.br-out,.stage.inroom #panelBody > .body{animation:none!important;transition:none!important;} }
