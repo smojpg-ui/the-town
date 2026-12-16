@@ -212,3 +212,5 @@ Every creative call made while setting the stage, so none of them sneaks into ca
    - **checked:** every drawn thing tapped in the old version and the new, with matching counts. All 38 places open, no errors, no doubled ids. The wind was caught mid-gust in every room and looked at.
 
 50. **v0.9.40: something's face.** Flor, december 15: *"ember's cat is missing their face, bb!!!!!"* **Waiting for her word.** Something, at the hear & now, had ears and eyes but had never had a head. Redrawn sitting on the low shelf, one paw out for the plink, with a slow blink. Same spot, same lines, same swat.
+   - **the jars:** flor, the same night: *"the jars are also floating. \*gasps\* COULD THEY BE LIKE FLOATING?! or on shelves?!?!?!"* and *"i'm thinking of the boiler room in spirited away."* Both: a shelf of jars that stay put, and thirteen that drift. Behind it all, a dark wall of little drawers that climbs past the lamp, and now and then one glows. Our own drawing; nothing copied. Grey's, and hers to move.
+   - **left alone:** the labelled drawers, a hum, a laughter, the pearl, and the jar with no label, which is hers.

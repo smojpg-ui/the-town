@@ -315,7 +315,7 @@
              gone. also: "not everything has to lean, baby." so now some of
              it stands up. v0.9.39.
    dec 15    flor: "ember's cat is missing their face, bb!!!!!" Something has a
-             head now. v0.9.40.
+             head now. and the jars float on purpose. v0.9.40.
 
 ───────────────────────────────────────────────────────────────────────────
   STILL OPEN · still hers
@@ -1809,6 +1809,8 @@
   #hnSvg .hn-today-fill{transition:height .9s ease, y .9s ease;}
   #hnSvg .hn-eyes{transform-box:fill-box;transform-origin:50% 55%;animation:hnBlink 6.5s ease-in-out infinite;} @keyframes hnBlink{0%,82%,100%{transform:scaleY(1)}89%,92%{transform:scaleY(.08)}}
   @media(prefers-reduced-motion:reduce){#hnSvg .hn-eyes{animation:none;}}
+  #hnSvg .hn-fl{animation:hnFloat 6s ease-in-out infinite;} @keyframes hnFloat{0%,100%{transform:translate(0,2.2px) rotate(-3deg)}50%{transform:translate(0,-3px) rotate(3.5deg)}} #hnSvg.lift .hn-jars{animation:hnLift 1.9s ease-in-out;} @keyframes hnLift{0%,100%{transform:translateY(0)}45%{transform:translateY(-7px)}}
+  #hnSvg .hn-ajar{animation:hnAjar 19s ease-in-out infinite;} @keyframes hnAjar{0%,62%,100%{opacity:0;transform:translateY(0)}70%,88%{opacity:.85;transform:translateY(1.2px)}}
   #hnSvg .hn-cat{transform-box:fill-box;transform-origin:50% 100%;} #hnSvg.swat .hn-cat{animation:hnSwat .8s ease-in-out;} @keyframes hnSwat{0%,100%{transform:translateX(0)}40%{transform:translateX(5px)}}
   #hnSvg .hn-plink-fall{animation:hnFall 1.6s cubic-bezier(.3,.6,.4,1) forwards;} @keyframes hnFall{0%{transform:translate(0,0)}40%{transform:translate(10px,10px)}100%{transform:translate(calc(18px + var(--k,1) * 9px),52px)}}
   #hnSvg .hn-string{animation:hnString 3s linear infinite;} @keyframes hnString{to{stroke-dashoffset:-10}} #hnSvg.string .hn-string{animation-duration:.6s;}
@@ -7595,6 +7597,11 @@ ${bolts}
     now:[
       "the <em>now</em>, escaping. <span class='dim'>it does that. the shop bottles the present so you can hear it later, and the present objects, a little, every night, out the transom. that's the whole joke of the name.</span>"
     ],
+    float:[
+      "the ones that float. <span class='dim'>glass, a lid, a sound inside, and nothing holding any of it up. nobody at the desk noticed until flor did.</span>",
+      "<em>COULD THEY BE LIKE FLOATING?!</em> flor said, december 15, so now it's on purpose. <span class='dim'>the ones on the shelf could too. they like the shelf.</span>",
+      "each one hangs a little different. <span class='dim'>hold still and you'll see them breathe.</span>"
+    ],
     blank:[
       "a jar with no label. <span class='dim'>nothing in it yet, or everything. that part's yours.</span>"
     ]
@@ -7608,17 +7615,33 @@ ${bolts}
         '<circle cx="'+(x+8)+'" cy="'+(y+10.5)+'" r=".9" fill="#6f5128"/>'+
         '<text x="'+(x+8)+'" y="'+(y+6.2)+'" text-anchor="middle" font-family="Share Tech Mono" font-size="4.2" fill="#4a3a1a">'+labels[i]+'</text></g>';
     }).join('');
-    const jars = [[150,150,'#f3ecd9','.8'],[163,152,'#cfe3dc','.7'],[176,149,'#eab0c2','.6'],[189,151,'#f3d488','.7']]
-      .map(([x,y,c,o]) => '<rect x="'+(x-4)+'" y="'+(y-10)+'" width="8" height="12" rx="2" fill="'+c+'" fill-opacity="'+o+'" stroke="#8a6a34" stroke-width=".6"/><rect x="'+(x-2.6)+'" y="'+(y-12)+'" width="5.2" height="2.4" fill="#6f5128"/>').join('');
-    return `<svg id="hnSvg" viewBox="0 0 380 240" role="group" aria-label="A cutaway of the hear and now, the sound apothecary. Things to tap: the wall of little drawers, the ladder, the two jars on the top shelf, Ember at the counter, the big grey-blue jar, the bell over the door, the cat on the low shelf, the door to the space bar, the now escaping out the transom, and a jar with no label.">
+    /* v0.9.40. flor: "the jars are also floating. *gasps* COULD THEY BE LIKE FLOATING?! or on shelves?!?!?!" so: both.
+       a jar is [x, bottom, size, colour, what's in it]. the dark wall of drawers goes up past the lamp, further than anyone's climbed. */
+    const jar = ([x,y,s,c,w],fl,i) => '<g transform="translate('+x+' '+y+') scale('+s+')"><g'+(fl ? ' class="hn-fl" style="animation-duration:'+(5.5+i*37%10*.35).toFixed(1)+'s;animation-delay:-'+(i*1.7).toFixed(1)+'s"' : '')+'>'+
+      (fl ? '<circle cy="-7" r="12" fill="'+c+'" fill-opacity=".1"/><circle cy="-7" r="8.500" fill="'+c+'" fill-opacity=".13"/>' : '')+
+      '<path d="M-3,-12 q-2.200,.800 -2.200,3 V-1.800 q0,1.800 1.800,1.800 h6.800 q1.800,0 1.800,-1.800 V-9 q0,-2.200 -2.200,-3Z" fill="#f3ecd9" fill-opacity="'+(fl ? '.24' : '.14')+'" stroke="'+(fl ? '#d9b97a' : '#8a6a34')+'" stroke-width=".6"/>'+
+      '<path d="M-4.600,-5.500 q2.300,-1.200 4.600,0 t4.600,0 V-1.900 q0,1.300 -1.300,1.300 h-6.600 q-1.300,0 -1.300,-1.300Z" fill="'+c+'" fill-opacity="'+(fl ? '.8' : '.45')+'"/>'+
+      '<path d="M-3,-12 h6 v-2 q0,-.600 -.600,-.600 h-4.800 q-.600,0 -.600,.600Z" fill="#7d5a30" stroke="#4a3220" stroke-width=".3"/><path d="M-3.700,-8.800 v4.500" stroke="#fffaf0" stroke-opacity=".5" stroke-width=".5" stroke-linecap="round"/>'+(w||'')+'</g></g>';
+    const W = {note:'<path d="M-1,-5 V-9.500 l2.800,-.700" fill="none" stroke="#fffaf0" stroke-width=".6"/><circle cx="-1.700" cy="-4.800" r=".9" fill="#fffaf0"/>', star:'<path d="M0,-10 l.700,1.900 l1.900,.700 l-1.900,.700 l-.7,1.900 l-.7,-1.900 l-1.900,-.7 l1.900,-.7Z" fill="#fffaf0"/>', comma:'<path d="M1.400,-8 a1.500,1.500 0 1 0 -1.300,1.500 q-.1,1.300 -1.300,2 q2.700,-.7 2.600,-3.500Z" fill="#fffaf0"/>',
+      wave:'<path d="M-3,-8 q1.500,-1.500 3,0 t3,0" fill="none" stroke="#fffaf0" stroke-width=".6" stroke-linecap="round"/>', dots:'<circle cx="-1.600" cy="-7.500" r=".5" fill="#fffaf0"/><circle cx="1" cy="-9" r=".6" fill="#fffaf0"/><circle cx="1.800" cy="-6.800" r=".4" fill="#fffaf0"/>'};
+    const jars = [[181,128,1.200,'#e7b033',W.note],[194,108,1,'#cfe3dc',W.wave],[181,89,1.100,'#eab0c2',W.comma],[195,70,.900,'#f3d488',W.star]].map((a,i) => jar(a,1,i)).join('');
+    const drift = [[251,104,1,'#8fc3c9',W.dots],[268,86,1.150,'#e08a6a',W.star],[286,118,1.050,'#b9a0dc',W.note],[284,68,.850,'#cfe3dc',W.comma],[247,68,.800,'#f3d488',W.wave],[50,32,.850,'#eab0c2',W.star],[104,28,.950,'#8fc3c9',W.note],[316,26,.850,'#f3d488',W.dots],[350,30,1,'#e08a6a',W.comma]].map((a,i) => jar(a,1,i+4)).join('');
+    const kept = [[25,'#e7b033'],[36,'#8fc3c9'],[62,'#b9a0dc'],[73,'#e08a6a'],[85,'#cfe3dc'],[117,'#f3d488'],[126,'#eab0c2']].map(([x,c],i) => jar([x,45,[.85,.7,.8,.95,.75,.9,.7][i],c],0,i)).join('');
+    const cells = []; for(let y=-2;y<170;y+=11) for(let x=-3;x<380;x+=14) cells.push([x,y]);
+    const deep = '<g pointer-events="none"><path d="'+cells.map(([x,y]) => 'M'+x+','+y+'h12.400v9.400h-12.400Z').join('')+'" fill="#6b4c2c" fill-opacity=".34" stroke="#a37a3f" stroke-opacity=".34" stroke-width=".5"/><path d="'+cells.map(([x,y]) => 'M'+(x+5)+','+(y+5.500)+'h2.400').join('')+'" stroke="#d9a441" stroke-opacity=".5" stroke-width=".9" stroke-linecap="round"/>'+
+      [[151,86],[207,64],[235,86],[277,42],[291,130],[25,9],[81,9],[137,20],[319,9],[361,9],[179,20],[305,119]].map(([x,y],i) => '<g class="hn-ajar" style="animation-delay:-'+(i*2.3).toFixed(1)+'s"><path d="M'+x+','+y+'h12.400v9.400h-12.400Z" fill="#8a6238" stroke="#d9a441" stroke-width=".5"/><path d="M'+(x+.8)+','+(y+.8)+'h10.800" stroke="#ffe3a0" stroke-width="1.300"/><path d="M'+(x+4.500)+','+(y+6)+'h3.400" stroke="#f3d488" stroke-width="1" stroke-linecap="round"/></g>').join('')+
+      '<rect width="380" height="90" fill="url(#hnUp)"/></g>';
+    return `<svg id="hnSvg" viewBox="0 0 380 240" role="group" aria-label="A cutaway of the hear and now, the sound apothecary. Things to tap: the wall of little drawers, the ladder, the two jars on the top shelf, the jars that float, Ember at the counter, the big grey-blue jar, the bell over the door, the cat on the low shelf, the door to the space bar, the now escaping out the transom, and a jar with no label.">
 <defs>
   <linearGradient id="hnWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2d22"/><stop offset="1" stop-color="#5a4431"/></linearGradient>
+  <linearGradient id="hnUp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d1510" stop-opacity=".88"/><stop offset="1" stop-color="#1d1510" stop-opacity="0"/></linearGradient>
   <linearGradient id="hnFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a6a44"/><stop offset="1" stop-color="#5e4630"/></linearGradient>
   <radialGradient id="hnLamp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f6d67a" stop-opacity=".55"/><stop offset="1" stop-color="#f6d67a" stop-opacity="0"/></radialGradient>
   <radialGradient id="hnEmber" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f3a33b" stop-opacity=".95"/><stop offset=".6" stop-color="#bb3b2c" stop-opacity=".55"/><stop offset="1" stop-color="#bb3b2c" stop-opacity="0"/></radialGradient>
   <linearGradient id="hnPearl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8aa3ad"/><stop offset="1" stop-color="#4f6a74"/></linearGradient>
 </defs>
 <rect width="380" height="240" fill="url(#hnWall)"/>
+${deep}
 <rect y="176" width="380" height="64" fill="url(#hnFloor)"/>
 ${Array.from({length:8},(_,i)=>'<path d="M0,'+(184+i*7)+' H380" stroke="#3b2d22" stroke-opacity=".35" stroke-width=".6"/>').join('')}
 <!-- the lamp over the counter, and its pool -->
@@ -7631,9 +7654,11 @@ ${Array.from({length:8},(_,i)=>'<path d="M0,'+(184+i*7)+' H380" stroke="#3b2d22"
 <g class="hn-do" font-family="Share Tech Mono" font-size="5" fill="#9bc7d4"><text x="310" y="88">do</text><text x="330" y="78">do</text><text x="350" y="66">do</text></g>
 <path d="M306,46 q4,-6 8,0 q4,-6 8,0" fill="none" stroke="#fbf6e8" stroke-opacity=".35" stroke-width="1.2"/>
 <rect x="296" y="98" width="72" height="3.5" fill="#8a6a34"/>
+<path d="M16,45.500 h116" stroke="#8a6a34" stroke-width="2.400" stroke-linecap="round"/>${kept}
+<g pointer-events="none">${drift}</g>
 <!-- ★ the wall of little drawers -->
 <g class="hot" data-hot="drawers" tabindex="0" role="button" aria-label="The wall of little drawers, each labeled with a sound">
-  <rect x="18" y="52" width="112" height="90" fill="#6f5128" fill-opacity=".55" stroke="#8a6a34" stroke-width="1"/>
+  <rect x="18" y="52" width="112" height="90" fill="#4a3622" stroke="#8a6a34" stroke-width="1"/>
   ${drawers}
   <!-- the buoy's clonk, on the floor, because nobody could lift it -->
   <ellipse cx="46" cy="166" rx="12" ry="11" fill="#6f8a96" fill-opacity=".55" stroke="#8a6a34" stroke-width="1"/><rect x="41" y="152" width="10" height="4" fill="#6f5128"/>
@@ -7674,7 +7699,8 @@ ${Array.from({length:8},(_,i)=>'<path d="M0,'+(184+i*7)+' H380" stroke="#3b2d22"
 <!-- the counter -->
 <rect x="176" y="150" width="140" height="6" fill="#6f5128"/><rect x="180" y="156" width="132" height="22" fill="#5e4630" stroke="#3b2d22" stroke-width=".8"/>
 <path d="M184,160 h124 M184,172 h124" stroke="#8a6a34" stroke-opacity=".35" stroke-width=".6"/>
-${jars}
+<!-- ★ the ones that float -->
+<g class="hot" data-hot="float" tabindex="0" role="button" aria-label="The jars that float, up and down, beside the ladder"><g class="hn-jars">${jars}</g><rect class="hl" x="173" y="52" width="31" height="78" rx="3"/></g>
 <!-- ★ the jar with no label -->
 <g class="hot" data-hot="blank" tabindex="0" role="button" aria-label="A jar with no label">
   <rect x="200" y="138" width="9" height="13" rx="2" fill="#f3ecd9" fill-opacity=".3" stroke="#8a6a34" stroke-width=".7" stroke-dasharray="1.5 1"/><rect x="201.8" y="135.8" width="5.4" height="2.4" fill="#6f5128"/>
@@ -7760,7 +7786,7 @@ ${jars}
     const drawCap = () => { cap.innerHTML = 'tap things &middot; lamplit <button data-a="snd">&#9834; sound '+(st.sound?'on':'off')+'</button>'; };
     drawCap();
     const say = h => { box.innerHTML = h; };
-    say('<span class="dim">lamplit. the tea shop\'s steam goes past the window and the creek goes the wrong way under it. tap the drawers, the ladder, the two on the top shelf, the keeper, the big jar, the bell, the cat, the door. the one with no label is yours.</span>');
+    say('<span class="dim">lamplit. the tea shop\'s steam goes past the window and the creek goes the wrong way under it. tap the drawers, the ladder, the two on the top shelf, the ones that float, the keeper, the big jar, the bell, the cat, the door. the one with no label is yours.</span>');
     const pent = [57, 60, 62, 64, 67];   // under the pearl
     const MIN = ['eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','many'];
     const acts = {
@@ -7783,6 +7809,7 @@ ${jars}
         kick('string', 1400); play(() => Sound.thunk(.2)); say(HN_LINES.door[0]);
       },
       now(){ const n = next('now'); kick('escape', 2600); play(() => Sound.note(81, .05)); say(HN_LINES.now[n]); },
+      float(){ const n = next('float'); kick('lift', 2000); play(() => { [67,71,74,79].forEach((m,k) => setTimeout(() => Sound.note(m, .05), k*170)); }); say(HN_LINES.float[n]); },
       blank(){ const n = next('blank'); play(() => Sound.ding()); say(HN_LINES.blank[n]); }
     };
     scene.querySelectorAll('.hot').forEach(h => {
@@ -9641,7 +9668,7 @@ ${grass}
     const AIR = {
       barRoom:[[301,36,354,176,1.6,'h','.cl,.cr,.seam,.wabi > g'],[287,130,309,162,7,'g']], wingRoom:[[92,20,138,154,1.500,'h'],[242,20,288,154,1.500,'h'],[70,158,92,203,5,'g']],
       teaSvg:[[139,-2,247,33,1.500,'h'],[276,-2,294,24,10,'h'],[60,72,82,88,9,'h']],
-      hnSvg:[[248,-4,278,36,5,'h'],[338,112,360,128,8,'h']], wmSvg:[[330,126,372,160,5,'h'],[66,100,82,128,6,'g']],
+      hnSvg:['.hn-fl|9|h',[248,-4,278,36,5,'h'],[338,112,360,128,8,'h']], wmSvg:[[330,126,372,160,5,'h'],[66,100,82,128,6,'g']],
       boothSvg:[[134,20,150,74,10,'h']], lbSvg:[[136,180,150,213,11,'g'],[234,184,256,213,11,'g'],[95,179,140,213,3,'g']], lbDome:[],
       jewelSvg:[[188,108,202,131,16,'g'],[344,42,364,62,9,'h']], txSvg:[[282,102,337,180,2.200,'h'],[275,84,292,168,3.500,'h'],[318,88,346,118,6,'h']],
       stampSvg:[[30,104,48,120,9,'h'],[306,186,324,202,12,'g'],[232,78,266,106,3,'h'],[266,90,296,152,4,'H']],
